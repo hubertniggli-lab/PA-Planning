@@ -1,0 +1,173 @@
+# Konzept: Physikalischer Astro-Bildplaner, Standort-Optimizer & Synthetisches Vorschaubild
+
+> **Ziel:** Ein datengetriebenes, physikalisch kalibriertes Planungs- und Simulations-Tool für Deep-Sky-Aufnahmen (zugeschnitten auf die Schweiz/Alpen und das eigene Setup: *Vixen SD115SII f/7.7 + ZWO ASI6200MM Pro*), das aus `(Zielobjekt, Datum/Nacht, Kandidaten-Standorten, Gesamtbelichtungszeit)` den **optimalen Standort**, den **optimalen Filter- & Belichtungsplan**, das **erwartete End-SNR** und optional ein **synthetisches Vorschaubild** berechnet — und sich nach jeder realen Session automatisch anhand der eigenen Pipeline-Messungen (`LCAL`, `SFS`) selbst kalibriert.
+
+---
+
+## 1. Gesamtbild & Architektur
+
+Das System zerfällt in **sechs Bausteine**, die aufeinander aufbauen:
+
+```
+┌──────────────────────────────────────────────────────────────────────────┐
+│  EINGABEN: Zielobjekt (RA/Dec) · Datum/Nacht · Kandidaten-Standorte ·    │
+│            Gesamtzeit T_tot (z. B. 8 h) · Setup (Optik, Kamera, Filter)  │
+└───────────────────────────────────┬──────────────────────────────────────┘
+                                    ▼
+  [1] Ephemeriden & Geometrie       Objektbahn (Az, Alt, Airmass X),
+                                    Mondbahn (Phase α, Alt, Abstand ρ)
+                                    ▼
+  [2] Wetter, AOD & Hochnebel       Open-Meteo (ICON-CH1/CH2) + CAMS:
+                                    Wolken (L/M/H), RH, Taupunkt, AOD,
+                                    Hochnebel-Obergrenze h_fog, Wind/Seeing
+                                    ▼
+  [3] Richtungs-Lichtverschmutzung  NASA VIIRS DNB (2024/25) + swisstopo DEM:
+      & Mond-Streulicht             Azimut-/Höhen-Lichtglocken, Berg-Horizont,
+                                    Hochnebel-Dämpfung T_fog, Krisciunas-Mond
+                                    ▼
+  [4] Signal-, Rausch- & SNR-       Pixel-Etendue, Extinktion e^(-τ·X),
+      Engine (Setup-spezifisch)     exakte 6-Quellen-Varianz + Dithering
+                                    ▼
+  [5] Optimizer & Ranking           Standort-Ranking (äquiv. Belichtungszeit),
+                                    Sub-Belichtung t_sub, Filter-Zeitplan
+                                    ▼
+  [6] Synthetisches Vorschaubild    Gaia DR3 (Sterne) + Pan-STARRS / Legacy
+                                    Survey (Galaxien/Nebel) + PSF + Rauschen
+                                    ▼
+  [↻] Closed-Loop-Kalibrierung      Abgleich Forecast vs. reale Pipeline-Daten
+                                    (LCAL Sky Flux, SFS FWHM & Transparenz)
+```
+
+---
+
+## 2. Die physikalischen Modelle & offenen Datenquellen
+
+### 2.1 Ephemeriden & Himmelsgeometrie
+Für jeden Zeitschritt $t$ der Nacht (z. B. 10-Minuten-Raster zwischen astronomischer Abend- und Morgendämmerung):
+- **Zielobjekt:** Höhe $h_{\text{obj}}(t)$, Azimut $\text{Az}_{\text{obj}}(t)$, Luftmasse (Airmass nach Young 1994):
+  $$X(z) = \frac{1.002432\cos^2 z + 0.148386\cos z + 0.0096467}{\cos^3 z + 0.149864\cos^2 z + 0.0102963\cos z + 0.000303978}$$
+- **Mond:** Phasenwinkel $\alpha$ (Beleuchtung), Mondhöhe $h_{\text{moon}}(t)$ und Winkelabstand $\rho(t)$ zum Zielobjekt.
+- **Umsetzung:** Python `astropy` / `astroplan` (exakt, offline).
+
+### 2.2 Wetter, Transparenz (AOD), Luftfeuchte & Hochnebel
+**Datenquelle:** **Open-Meteo API** (kostenlos, ohne API-Key) mit direktem Zugriff auf das hochauflösende Schweizer Modell **MeteoSwiss ICON-CH1 / ICON-CH2** sowie die **CAMS Air-Quality API**.
+
+| Parameter | Quelle | Nutzen im Modell |
+|---|---|---|
+| `cloud_cover_low / mid / high` | ICON-CH / ECMWF | Unterscheidung Hochnebel (`low`) vs. Cirrus (`high`) |
+| `relative_humidity_2m`, `dew_point_2m` | ICON-CH | Dunst- und Tau-Risiko ($T - T_d$) für Optik/Heizband |
+| `aerosol_optical_depth` (`AOD` @ 550 nm), `dust` | CAMS Air Quality | Direkter Input für Extinktionskoeffizient $k_\lambda$ und Mie-Streuung |
+| Vertikale Profile (`1000–200 hPa`: $T, \text{RH}, \vec{v}$) | ICON-EU / ECMWF | Hochnebel-Obergrenze, Windscherung, *Bad Layers*, Jetstream |
+
+**Hochnebel-Erkennung (Schweizer Winter-Sonderfall):**
+- Eine geschlossene Hochnebeldecke im Mittelland zeigt sich durch `cloud_cover_low > 80 %` bei gleichzeitig klarem Mittel-/Oberhimmel (`mid/high ≈ 0 %`).
+- Die **Obergrenze $h_{\text{fog}}$** ergibt sich aus dem vertikalen Profil (scharfer Feuchteabfall von `RH ≈ 95–100 %` auf `< 40 %` plus Temperatur-Inversion $\partial T/\partial z > 0$).
+- Liegt ein Kandidaten-Standort sicher darüber ($h_{\text{site}} > h_{\text{fog}} + 150\,\text{m}$), ergeben sich **drei Vorteile gleichzeitig**:
+  1. **Lichtverschmutzungs-Dämpfung:** Alle VIIRS-Lichtquellen unterhalb von $h_{\text{fog}}$ werden mit einem Nebel-Transmissionsfaktor $T_{\text{fog}} \approx 0.10$–$0.20$ gewichtet (80–95 % Dämpfung $\rightarrow$ oft $+1.0$ bis $+1.5\,\text{mag/arcsec}^2$ dunklerer Himmel!).
+  2. **Extreme Transparenz:** Sehr trockene, aerosolarme Luft oberhalb der Inversion.
+  3. **Ruhiges Seeing:** Häufig stabile thermische Schichtung über der Inversion.
+  *(Hinweis: Bei hellem Mond wirkt die weiße Hochnebeldecke unterhalb als Reflektor mit Albedo $\sim 0.6$ — bei Neumond ist Hochnebel reines Gold.)*
+
+### 2.3 Seeing-Prognose (analog zu Meteoblue)
+Astronomisches Seeing entsteht durch Integration der Brechungsindex-Turbulenz $C_n^2(h)$ über die Luftsäule, skaliert mit der Airmass des Ziels:
+$$\text{FWHM}_{\text{seeing}}(t) \propto \lambda^{-1/5} \cdot X(t)^{3/5} \cdot \left(\int_0^\infty C_n^2(h)\,dh\right)^{3/5}$$
+
+Aus den **Open-Meteo Pressure-Level-Daten (`1000–200 hPa`)** lassen sich dieselben Indikatoren berechnen wie bei *Meteoblue Astronomy Seeing*:
+1. **Jetstream-Geschwindigkeit** bei `250–300 hPa` (kritisch ab `> 25–35 m/s`).
+2. **Vertikale Windscherung** $|\Delta \vec{v}/\Delta z|$ und **Temperaturgradienten** $\Delta T / \Delta z$ $\rightarrow$ Identifikation von **Bad Layers** ($|\Delta T/\Delta z| > 0.5\,\text{K}/100\,\text{m}$ + Scherung) und **Richardson-Zahl** $Ri < 0.25$ (Turbulenz-Kriterium).
+3. **Grenzschicht (Boundary Layer):** Bodenwind und nächtliche Abkühlung (`2 m` vs. `80/120 m`).
+
+**Ehrliche Grenze:** Wettermodelle (1–9 km Gitter) erkennen keine lokale Mikro-Turbulenz (Hangwinde am Pass, warme Dächer, Asphalt). Die Vorhersage liefert realistisch eine Genauigkeit von ca. `±0.5"–1.0"` — ideal für das Ranking von Nächten/Standorten und später an die eigenen `SFS`-FWHM-Messungen kalibrierbar.
+
+### 2.4 Richtungsabhängige Lichtverschmutzung (besser als Falchi 2016)
+Die klassische **Falchi World Atlas Karte (2016)** hat drei Schwachstellen: (1) nur Zenitwert, (2) Datenbasis von 2015, (3) der VIIRS-Satellit ist blind für blaues LED-Licht (`< 500 nm`).
+
+Unser eigenes Modell verbessert genau diese Punkte für die Schweiz:
+1. **Aktuelle NASA VIIRS Day/Night Band (DNB) GeoTIFFs** (jährliche/monatliche Composites, ~500 m Auflösung).
+2. **Azimutale Integration (Garstang/Cinzano-Streufunktion):** Für jeden Kandidaten-Standort werden die Lichtquellen im Umkreis von ~150 km nach **Azimut-Sektoren** (z. B. 10°-Schritte) und Entfernung gewichtet — unter Einbezug der tagesaktuellen `AOD` und der **Hochnebel-Maske** $T_{\text{fog}}$.
+3. **Digitales Höhenmodell (swisstopo `swissALTI3D` / SRTM):**
+   - Berechnet die **exakte Berg-Horizontmaske** (ist das Zielobjekt überhaupt sichtbar?).
+   - Berücksichtigt **Abschattung von Stadtlicht** durch dazwischenliegende Bergketten sowie die geringere Luftmasse in der Höhe.
+4. **OpenStreetMap (OSM):** Für die praktische Logistik (befahrbare Zufahrt, Park-/Ausstellplätze, Fahrzeit ab Wohnort, unmittelbare Bebauung/Wald).
+5. **LED-Blau-Korrektur:** Wird empirisch über die eigenen `LCAL`-Messungen in `B` und `L` nachkalibriert.
+
+### 2.5 Mondlicht-Streumodell (Krisciunas & Schaefer 1991)
+Für jede Stunde mit Mond über dem Horizont ($h_{\text{moon}} > 0$) wird das zusätzliche Streulicht $\Delta B_{\text{moon}}(\lambda, t)$ aus Mondphase $\alpha$, Mondhöhe, Zielhöhe und Winkelabstand $\rho(t)$ berechnet (inkl. Rayleigh- und Mie-Anteil skaliert mit `AOD` und Filter-Bandpass: in `B`/`L` drastisch, in `Hα` um Faktor $\sim 50\times$ schwächer).
+
+---
+
+## 3. Signal-, Rausch- & Belichtungs-Optimierung
+
+Mit dem berechneten Himmelsfluss $r_{\text{sky}}(\lambda, t)$ ($\text{e}^-/\text{s}/\text{px}$), dem extinktionsgedämpften Objektsignal $r_{\text{obj}}(\lambda, t)$ für eine gewählte Ziel-Oberflächenhelligkeit $\mu_{\text{obj}}$ (z. B. `23.5 mag/arcsec²` für äußere Spiralarme von M31) und dem exakten Sensor-/Kalibrierungs-Rauschmodell (Kapitel 4, Abschnitt 5) optimiert das Tool **drei Größen**:
+
+1. **Standort-Ranking (Äquivalente Belichtungszeit):**
+   - Vergleich z. B. *Rotkreuz (420 m)* vs. *Glaubenberg (1543 m)* vs. *Sörenberg* vs. *Klausen/Susten*:
+   - Ausgabe als intuitiver Faktor: *„1 h auf dem Glaubenberg entspricht heute Nacht 3.6 h in Rotkreuz für M31 (L-Filter)“* — plus Fahrzeit-Abwägung.
+2. **Optimale Sub-Belichtungszeit $t_{\text{sub}}$ pro Filter:**
+   - **Untergrenze:** Swamp Factor $\ge 10\times$–$20\times$ (Ausleserauschen vernachlässigbar).
+   - **Obergrenze:** Full-Well-Sättigung heller Sterne / Galaxienkern (`~51 000 e⁻` bei Gain 100) sowie Ausschussrisiko (Wind, Satelliten).
+   - *(Physikalische Regel: Im geswampten Bereich hängt das End-SNR bei fixen 8 h fast nur von der Gesamtzeit und dem Himmel ab, kaum noch von $t_{\text{sub}}$.)*
+3. **Optimaler Nacht-Zeitplan & Filter-Mix (größter echter Hebel!):**
+   - Legt **Schmalband (`Hα`/`SII`)** oder **`R`** automatisch in die Stunden mit Mond oder niedrigem Objektstand.
+   - Reserviert die dunkelsten Stunden um die **Kulmination** für **`L` und `B`** (am empfindlichsten auf Extinktion, Mond und Lichtverschmutzung).
+   - Optimiert das Verhältnis $T_L : T_R : T_G : T_B$ für gegebene Gesamtzeit $T_{\text{tot}}$.
+
+---
+
+## 4. Synthetisches Vorschaubild (End-to-End Image Simulator)
+
+Aufbauend auf exakt denselben physikalischen Parametern lässt sich vor der Session ein **kalibriertes synthetisches Rohbild bzw. ein synthetischer Stack** (z. B. *„Wie sieht M31 nach 2 h vs. 8 h aus?“*) erzeugen:
+
+### 4.1 Datenquellen für den „wahren Himmel“
+- **Sterne — Gaia DR3 (ESA TAP API, frei bis `G ≈ 20.5 mag`):**
+  - Exakte Positionen `(RA, Dec)` und kalibrierte Helligkeiten/Spektren (`G, BP, RP` $\rightarrow$ Umrechnung auf `B, G, R, L`).
+  - Ermöglicht exakte Vorhersage von Sternsättigung und Dynamikumfang.
+- **Galaxien & Breitband-Nebel — Photometrisch kalibrierte All-Sky-Surveys (frei über HiPS / Cutout-API):**
+  - **Pan-STARRS DR1** (`g, r, i, z`, `0.25"/px`, bis `-30°` Dec) oder **DESI Legacy Survey** (noch tiefer, direkt in kalibrierten Flusseinheiten `nanomaggies` bzw. `mag/arcsec²`).
+  - Für sehr helle Galaxienkerne (wie M31-Zentrum), die in tiefen Surveys saturiert sein können: automatischer HDR-Fallback auf **SDSS / 2MASS / DSS2**.
+- **Emissionsnebel (`Hα`) — VTSS / IPHAS / SHASSA:**
+  - Frei verfügbar (allerdings im All-Sky-Bereich gröber aufgelöst als Breitband; für grobe SNR-Abschätzung aber sehr hilfreich).
+
+### 4.2 Simulations-Pipeline (Vorwärtsmodell)
+1. **Projektion (WCS):** Reprojektion der Survey-Flusskarte + Gaia-Sterne auf das exakte Sensor-Gesichtsfeld (`9576 × 6388 px`, `0.87"/px`, gewünschte Kamera-Rotation).
+2. **Atmosphäre & Optik:**
+   - Multiplikation mit atmosphärischer Extinktion $10^{-0.4\,k_\lambda X(t)}$,
+   - Faltung mit der **Gesamt-PSF** ($\text{FWHM}_{\text{tot}} = \sqrt{\text{FWHM}_{\text{seeing}}^2 + \text{FWHM}_{\text{optics}}^2 + \text{FWHM}_{\text{guiding}}^2}$ als Moffat-Profil),
+   - Multiplikation mit der realen **Vignettierungskarte $V(x,y)$** aus dem eigenen `FLAT`-Step.
+3. **Skalierung auf Elektronen:** Umrechnung mit System-Throughput (Zero Point), Filter-Bandpass und Belichtungszeit $t_{\text{sub}}$.
+4. **Additiver Hintergrund & Rauschen:**
+   - Addition des berechneten **Sky Glow** (Standort + Azimut + Hochnebel + Mond) und Dunkelstroms $I_{\text{dark}} \cdot t_{\text{sub}}$,
+   - Ziehung von **Poisson-Photonenrauschen**, **Gauss-Ausleserauschen** ($\sigma_{\text{read}} = 1.034\,\text{e}^-$), **Master-Dark/Flat-Restrauschen** (inkl. Dithering) und **Full-Well-Clipping** bei `51 000 e⁻`.
+5. **Stacking-Simulation:** Überlagerung von $N$ Subs (oder analytische Skalierung für den $T_{\text{tot}}$-Stack) + automatischer STF-Stretch zum visuellen Vergleich (*2 h vs. 8 h*, *Rotkreuz vs. Glaubenberg*, *Neumond vs. Halbmond*).
+
+---
+
+## 5. Closed-Loop-Kalibrierung (Selbstlernendes Modell)
+
+Das Alleinstellungsmerkmal gegenüber jeder generischen App ist die direkte Rückkopplung mit deiner bestehenden PixInsight-Pipeline:
+
+1. **Vor der Session:** Das Tool speichert einen `forecast_snapshot.json` (Wetter, `AOD`, Hochnebel-Status, Jetstream, prognostizierter Sky Flux, prognostiziertes Seeing).
+2. **Nach der Session:** Die Pipeline liefert automatisch die **Ground Truth**:
+   - Aus **Step 2 (`LCAL`):** Gemessener `skyFlux_e_s_px` pro Filter, Zeitpunkt und Blickrichtung `(Az, Alt)`.
+   - Aus **Step 3 (`SFS`):** Gemessenes reales Stern-FWHM (Seeing + Optik + Guiding) und relative Stern-Transparenz (Zero-Point-Drift $\rightarrow$ reale Extinktion $k_\lambda$).
+3. **Kalibrierung (`site_calibration.json`):**
+   - Über 5–10 Sessions kalibriert das System automatisch:
+     - den echten **System-Zero-Point** pro Filter (ersetzt Schätzungen aus QE-Kurven),
+     - den **LED-Blau-Korrekturfaktor** gegenüber VIIRS,
+     - den realen **Hochnebel-Dämpfungsfaktor $T_{\text{fog}}$**,
+     - standortspezifisches **Mikro-Seeing** (z. B. Rotkreuz Garten vs. Alpenpass).
+
+---
+
+## 6. Realistische Ausbaustufen (Roadmap)
+
+Damit das Projekt überschaubar bleibt und sofort praktischen Nutzen bringt, bietet sich ein modularer Aufbau in **4 Phasen** an:
+
+- **Phase 1 — Exposure & Night-Schedule Optimizer (reines Python-Skript + HTML-Ansicht):**
+  - Ephemeriden (`astropy`), Krisciunas-&-Schaefer-Mondmodell, Open-Meteo (Wetter + `AOD` + Hochnebel + Seeing-Indizes), exakte SNR-Formel aus Kapitel 4 $\rightarrow$ optimaler Filter-Zeitplan & Sub-Belichtungszeiten für feste Standorte.
+- **Phase 2 — Standort-Vergleich mit VIIRS + Höhenmodell (`swisstopo` / SRTM):**
+  - Richtungsabhängige Lichtverschmutzung + Berg-Horizontmaske + Hochnebel-Dämpfung für eine definierte Favoritenliste (z. B. 5–10 Standorte rund um Rotkreuz / Zentralschweiz / Alpenpässe).
+- **Phase 3 — Closed-Loop-Kalibrierung aus `LCAL` & `SFS`:**
+  - Automatisches Einlesen der Pipeline-Reports (`pipeline_metrics.json`) zur fortlaufenden Verbesserung der Modellkonstanten.
+- **Phase 4 — Synthetisches Vorschaubild:**
+  - Anbindung an Gaia DR3 + Pan-STARRS/Legacy Survey HiPS-Cutouts + PSF/Vignettierungs-/Rausch-Vorwärtsmodell für realistische *„Was sehe ich nach X Stunden?“*-Previews.

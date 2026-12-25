@@ -1,0 +1,81 @@
+---
+title: "Workflow: Dreh und Schnitt"
+subtitle: "Strukturierter Produktionsablauf von der Messidee bis zum fertigen Video in DaVinci Resolve"
+updated: "2026-12-19"
+tags: [technik, workflow, dreh, schnitt, davinci-resolve]
+---
+
+<Summary
+  title="Produktionskette in 5 Phasen"
+  keyPoints={[
+    "Jede Episode durchläuft 5 wiederholbare Phasen: Vorbereitung → Nachtdreh → Mess-Auswertung → Rohschnitt & Story → Vektor-Grafik & Sound.",
+    "Fokus in der Nacht: Erst die wissenschaftliche Messung sichern, parallel schlanke A-/B-Roll drehen.",
+    "Deterministische Datenaufbereitung (FITS → ASTAP/Python → klare Grafiken) vor dem finalen Voiceover."
+  ]}
+>
+  Ein fester Workflow verhindert, dass im Dunkeln wichtige Einstellungen fehlen oder der Schnitt ausufert. Da 8–10 Videos pro Jahr geplant sind, bleibt für jede Episode ein entspannter <strong>5–6-Wochen-Zyklus</strong>.
+</Summary>
+
+## 1. Vorproduktion (Woche 1–2)
+
+1. **Episoden-Dossier anlegen:** Kopie von `04-projekte/_vorlage-episode.mdx` erstellen.
+2. **Leitfrage & Konflikt schärfen:** Was ist der überraschende Haken? Welcher reale physikalische Störeffekt taucht vermutlich auf?
+3. **Mess-Simulation vorab:** Prüfen, ob der Effekt mit `0,87"/px` sauber über dem Rauschen/Seeing liegt (inkl. nötiger Belichtungszeit, Filter, Sternfeld, Neumond-Fenster).
+4. **Haken-Szene planen:** Mitspieler briefen (nur das grobe Thema, **nicht** die Pointe – die Reaktion soll echt bleiben).
+5. **Shotlist auf 1 Seite reduzieren:** Maximal 8–10 Pflicht-Einstellungen für die Nacht.
+
+---
+
+## 2. Dreh (Woche 2–3)
+
+### Teil A: Einstieg & Rahmenhandlung (bei Tageslicht / Dämmerung)
+- **Akt 1 (Haken):** Gespräch mit Mitspieler – 2 Funkmikrofone (32-Bit-Float an!), Sony A7R VI auf Stativ.
+- **Akt 2 (Aufbruch):** 3–4 kurze B-Roll-Clips (Einladen, Hund, VW California startet, Fahrt/Ankunft) mit Sony A7R VI oder iPhone.
+
+### Teil B: Die Messnacht am Teleskop
+- **Priorität 1 – Messdaten sichern:** N.I.N.A.-Sequenz, exakte UTC-Zeitstempel, Kalibrierdaten (Darks/Flats, falls nötig), Plate-Solving-Check in ASTAP.
+- **Priorität 2 – Authentische Reaktionen:** Kurze, ehrliche O-Töne direkt am Laptop im warmen Camper-Licht, sobald die ersten Rohbilder hereinkommen (hier entsteht Akt 3: der echte Konflikt!).
+- **Priorität 3 – Denkpausen & Atmo:**
+  - 2–3 ruhige Stativ-Shots (Teleskop vor Sternenhimmel, Kaffee kochen, Hund im Camper).
+  - 30 Sekunden reiner Umgebungston.
+- **Sicherheit:** Kurz prüfen, ob rote Aufnahme-LED an den 32-Bit-Funksendern aktiv war und Fokus im Dunkeln saß.
+
+---
+
+## 3. Wissenschaftliche Auswertung (Woche 3–4)
+
+- **Rohdaten-Sicherung:** Einheitliche Ordnerstruktur pro Episode:
+  ```text
+  EP01_Polarstern/
+  ├── 01_Video_A1II/
+  ├── 02_Video_iPhone/
+  ├── 03_Audio_32bit/
+  ├── 04_Astro_FITS/
+  ├── 05_Auswertung/      # ASTAP-WCS, Skripte, Messwerte, Plots
+  ├── 06_Grafik_Vektor/   # Exports für DaVinci Fusion (SVG / PNG / ProRes)
+  └── 07_Resolve_Projekt/
+  ```
+- **Deterministische Analyse:** Plate-Solving mit ASTAP, mathematische Auswertung (z. B. Kreismittelpunkt, Korrektur von Refraktion/Aberration), Fehlerabschätzung notieren.
+- **Story-Check nach den Daten:** Erst wenn die echten Messwerte vorliegen, wird Akt 4 (Erklärung) endgültig ausformuliert – die Daten bestimmen die Geschichte, nicht umgekehrt.
+
+---
+
+## 4. Schnitt & Grafiken in DaVinci Resolve (Woche 4–5)
+
+1. **Audio zuerst (Radio Edit):** Synchronisieren der 32-Bit-Float-Spuren, Zusammenbau des roten Fadens (Akt 1–5) rein über Sprache und Atmo – funktioniert die Story schon beim Zuhören?
+2. **A-Roll & Denkpausen setzen:** Bewusst nach jedem Erklärblock 4–8 Sekunden Camper-/Nacht-Ruhe stehen lassen.
+3. **Visuelle Brücken (Fusion / Vektor-Overlays):**
+   - Echte kalibrierte Sternaufnahmen in 16:9 kadrieren.
+   - Feine weiße (`#f5f1e8`) und goldene (`#d6a55c`) Linien, Winkel und Zahlen darüber animieren.
+4. **Auflösung nachdrehen (Akt 5):** Falls noch nicht geschehen, kurzes Treffen mit dem Mitspieler aus Akt 1 mit dem echten Ergebnis auf Laptop/Tablet.
+5. **Color & Sound (Fairlight):**
+   - Konsistenter Warm-Kalt-Look (Camper warm vs. Nacht blau), saubere Rauschminderung auf High-ISO-Clips.
+   - Sprachpegel auf ca. `-14 LUFS` (YouTube-Standard), J-/L-Cuts mit Umgebungston, sparsamer Einsatz der 3–4 wiederkehrenden Klavier-/Ambient-Stücke.
+
+---
+
+## 5. Veröffentlichung & Archiv (Woche 5–6)
+
+- **Thumbnail & Titel finalisieren:** Neugieriger, sauberer Kontrast ohne Clickbait-Lüge (1 starkes Bild + max. 3–4 Worte oder ganz ohne Text).
+- **Kapitelmarken** in der Videobeschreibung setzen + kurze, transparente Angabe der Messmethode/Equipment.
+- **Lernnotiz im Episoden-Dossier:** Was hat beim Dreh gut geklappt? Was machen wir in der nächsten Nacht schlanker?

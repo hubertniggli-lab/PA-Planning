@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 2,
+  "statuses": [
+    "Idee",
+    "In Erarbeitung",
+    "Produktionsreif",
+    "In Umsetzung",
+    "Umgesetzt"
+  ],
+  "ideas": [
+    {
+      "id": "CAMPER",
+      "title": "Wie viel besser ist der Alpenhimmel wirklich?",
+      "hookQuestion": "Zuhause habe ich Nebel und Bortle-6-Lichtverschmutzung. Deshalb baue ich meinen VW-Bus selbst zum mobilen Observatorium um – und messe an M81, M82 & NGC 3077 exakt nach, wie viele Stunden Belichtungszeit mir der Alpenhimmel spart.",
+      "status": "In Erarbeitung",
+      "thumbnail": "ep24-thumbnail.png",
+      "videoDuration": "12:00",
+      "projectSlug": "04-projekte/camper",
+      "acts": {
+        "act1Hook": "Nebel und Lichtverschmutzung daheim (Bortle 6) vs. der Eigenausbau des VW-Bus zum mobilen Observatorium. Die ehrliche Frage: Lohnt sich der riesige Aufwand – oder ist es nur ein kleiner Unterschied?",
+        "act2Mission": "Kurzer Einblick in den Bus-Ausbau (Teleskop-Sicherung, Strom, Kälte, Hund), dann der harte Direktvergleich: M81, M82 & NGC 3077 (Ha-LRGB, je 1 Nacht, exakt gleiche Sequenz & Höhe) einmal daheim und einmal auf dem Alpenpass bei Leermond.",
+        "act3Conflict": "Im Hα-Schmalband auf M82s rote Jets ist der Unterschied erstaunlich klein – doch im breitbandigen L/RGB-Kanal versinken die äusseren Spiralarme daheim im Photonenrauschen des hellen Himmels.",
+        "act4Measurement": "Aus beiden linearen Stacks per ASTAP + Gaia DR3 die Himmelshelligkeit (mag/arcsec²), das SNR in M81s Spiralarmen und den Faktor '1 h Alpen = X h Zuhause' (typisch 6×–10×) exakt berechnen.",
+        "act5Resolution": "50/50-Splitscreen durch M81 + das fertige Alpen-Ha-LRGB-Hero-Bild: Schmalband rettet Nebel, aber für Galaxien und Tiefe braucht man dunklen Himmel – das mobile Observatorium ist bereit."
+      },
+      "condition": "Leermond nötig",
+      "gear": "Vixen SD115SII (Ha-LRGB)",
+      "season": "Staffel 1 · Folge #2 (Feb 2027)"
+    },
+    {
+      "id": "ASTEROID",
+      "title": "300 Asteroiden in einem Bild – dank diesem Trick",
+      "hookQuestion": "Ein scheinbar leeres Sternfeld auf der Ekliptik – doch in genau diesen 4 Stunden marschieren hunderte Asteroiden im Gleichschritt durchs Bild. Wie macht man diesen unsichtbaren Strom sichtbar?",
+      "status": "Idee",
+      "thumbnail": "ep25-thumbnail.png",
+      "videoDuration": "11:45",
+      "projectSlug": "04-projekte/asteroid",
+      "acts": {
+        "act1Hook": "Ruhiges, scheinbar leeres Sternfeld im Löwen/Jungfrau. Im normalen 4-h-Stack sieht man kaum etwas – doch in Wahrheit wandern hunderte Asteroiden gleichzeitig durchs Bild.",
+        "act2Mission": "1 Neumondnacht (KW10, ~08.03.2027) unter Bortle 2 mit Vixen RED (7,3 deg²) exakt auf die Ekliptik in Opposition (weg von der Milchstrasse): 240–300 × 60 s L-Filter.",
+        "act3Conflict": "Im normalen Sternen-Stack verschmiert jeder 20–21,5 mag-Asteroid über ~100 px (25–35\"/h Drift) und verschwindet komplett im Hintergrundrauschen.",
+        "act4Measurement": "Synthetic Tracking (Shift-and-Stack via Tycho Tracker / Python) auf die Oppositions-Drift → ~150–350+ scharfe Asteroiden bis 21,5 mag + MPC/SkyBot-Abgleich.",
+        "act5Resolution": "2-Stufen-Animation über dem fixen Sternfeld: erst die hellsten echten Rolling-Window-Crops, dann alle bis 21,5 mag als goldener Strom entlang der Ekliptik – gekreuzt von steilen Ausreissern."
+      },
+      "condition": "Leermond nötig",
+      "gear": "Vixen RED (L-Filter)",
+      "season": "Staffel 1 · Sep 2027"
+    },
+    {
+      "id": "POLARIS",
+      "title": "Wo ist wirklich Norden? Ich hab's gemessen",
+      "hookQuestion": "Wenn du dich nachts im Wald verirrst – woran erkennst du, wo wirklich Norden ist? Der Polarstern ist nämlich gar nicht die Mitte.",
+      "status": "In Erarbeitung",
+      "thumbnail": "ep01-thumbnail.png",
+      "videoDuration": "11:40",
+      "projectSlug": "04-projekte/polaris",
+      "acts": {
+        "act1Hook": "Alltagsfrage im Gespräch mit dem Mitspieler: „Wo ist nachts genau Norden?“ – Antwort: „Am Polarstern.“ Gegenbehauptung: Der Polarstern dreht sich selbst im Kreis – er ist gar nicht die Mitte.",
+        "act2Mission": "Nachführung am Himmelspol bewusst ausschalten, 1–2 Stunden unnachgeführt fotografieren und allein aus den eigenen Sternkreisbögen das echte Drehzentrum der Erde berechnen.",
+        "act3Conflict": "Erste Auswertung zeigt einen deutlichen Versatz – doch stimmt der Kreisfit oder hat sich das Stativ bewegt? Zudem hebt die Atmosphäre (Refraktion) den scheinbaren Pol um ~54″ (~62 px) nach oben.",
+        "act4Measurement": "Goldene Kreisbögen über den echten Sternspuren, Least-Squares-Kreisfit und Abstandsmessung zwischen Polaris und leerem Drehzentrum (~40′ / >2.700 px) – plus ehrlicher Blick auf Refraktion als Störeffekt.",
+        "act5Resolution": "Klares Schlussbild mit Polaris vs. echtem Himmelspol im leeren Raum, Rückkehr zum Mitspieler und ruhiger Ausblick auf EP 10: „Und das Beste – selbst dieser echte Pol bleibt nicht stehen.“"
+      },
+      "capture": {
+        "moon": "Egal (klappt auch bei Halb- oder Vollmond problemlos).",
+        "season": "Ganzjährig (zirkumpolar; ideal im Winter wegen langer dunkler Nächte).",
+        "setup": "Vixen SD115SII (~890 mm, 0,87\"/px) + ASI6200MM Pro, Nachführung AUS (optional 2. Kamera: Sony A7R VI + Tele für B-Roll-Sternspuren).",
+        "plan": "1–2 h unnachgeführte Serie (z. B. 10–15 kurze Frames über die Zeit verteilt oder 120 × 30 s L), Polaris & Himmelspol gemeinsam im Bild.",
+        "notes": "Stativ erschütterungsfrei, Fokus & exakte NTP-Zeit loggen. Mit ASTAP plate-solven → Least-Squares-Kreisfit auf das leere Drehzentrum."
+      },
+      "condition": "Mondhell OK",
+      "gear": "Vixen SD115SII / Tele",
+      "season": "Staffel 1 · Q1 2027"
+    },
+    {
+      "id": "GRUEN",
+      "title": "Ich suche den grünen Stern",
+      "hookQuestion": "Unsere Sonne hat ihr Strahlungsmaximum laut Wienschem Gesetz exakt im Grünen (~500 nm). Warum gibt es am gesamten Nachthimmel keinen einzigen grünen Stern – und wie messe ich mit 3 RGB-Filtern die echte Temperatur?",
+      "status": "Idee",
+      "thumbnail": "ep13-thumbnail.png",
+      "videoDuration": "11:40",
+      "projectSlug": "04-projekte/gruen",
+      "acts": {
+        "act1Hook": "Unsere Sonne (~5.800 K) leuchtet laut Wienschem Verschiebungsgesetz am stärksten im Grünen. Warum zeigt kein einziges Foto und kein Blick in den Himmel einen grünen Stern?",
+        "act2Mission": "Mit R-, G- und B-Filtern am Vixen SD115SII + ASI6200MM Pro ein buntes Sternfeld (z. B. Orion oder Doppelhaufen h & χ Persei) aufnehmen und gezielt den „grünsten“ Stern im Bild suchen.",
+        "act3Conflict": "Im Rohbild tauchen tatsächlich grünliche Sterne auf – reine Kalibrierungsartefakte (IMX455-QE fällt von ~92 % blau auf ~57 % rot, Filterbreiten, Luftstreuung). Auch angeblich grüne Sterne wie β Librae oder Antares B sind eine Farbkontrast-Täuschung im Auge.",
+        "act4Measurement": "Kalibrierung der eigenen RGB-Werte gegen Gaia DR3 im selben Feld: Alle echten Sterne liegen exakt auf der Planck-Kurve (Rot → Weiss → Blau) und meiden das grüne Loch komplett. Nebenprodukt: präzise Oberflächentemperaturen in Kelvin für jeden Stern im Foto.",
+        "act5Resolution": "Ein Schwarzer Strahler ist zu breitbandig, und unsere Augen mischen viel Grün + fast gleich viel Rot und Blau zu Weiss – die Planck-Kurve durch dein eigenes RGB-Diagramm beweist es. Epilog-Ausnahme: Weisse Zwerge mit extremen Kalzium-/Natrium-/Lithium-Absorptionslinien sind keine reinen Schwarzkörper und können tatsächlich grünlich wirken (Quelle: Peter Kroll, https://www.youtube.com/watch?v=4PoegEAb7Ec&t=268s)."
+      },
+      "capture": {
+        "moon": "Mondhell OK (helle Sterne; für maximale Farbtreue ohne Mondglocke noch besser).",
+        "season": "Herbst / Winter (Okt–März) ideal für Doppelhaufen h & χ Persei; Alternativ Winter Orion (Beteigeuze & Rigel per Tele).",
+        "setup": "Vixen SD115SII (~890 mm, 2,3° × 1,5°) + ASI6200MM Pro + R-, G-, B-Filter (optional Sony A7R VI + 50–85 mm für Orion-Übersicht).",
+        "plan": "Empfohlenes Ziel: Offener Doppelhaufen h & χ Persei (NGC 869 / 884) – passt perfekt ins Vollformat und mischt blaue & tiefrote Überriesen. Ca. 20–30 min pro RGB-Kanal mit kurzen Subs (15–30 s), damit keine hellen Sterne sättigen.",
+        "notes": "Sterne NICHT ausbrennen (sonst kippen R/G/B-Verhältnisse zu Weiss!). Kalibrierung gegen Gaia DR3 direkt im selben Bildfeld."
+      },
+      "condition": "Mondhell OK",
+      "gear": "Vixen SD115SII (RGB)",
+      "season": "Staffel 1 · Q1 2027"
+    },
+    {
+      "id": "MARS",
+      "title": "Ich habe Mars' Rückwärtsgang fotografiert",
+      "hookQuestion": "Stell dir vor, du wüsstest nichts von Kopernikus und würdest Mars 4 Monate lang selbst fotografieren. Warum bremst er auf deinem Foto ab, hält an – und fliegt rückwärts?",
+      "status": "Idee",
+      "thumbnail": "ep16-thumbnail.png",
+      "videoDuration": "11:15",
+      "projectSlug": "04-projekte/mars",
+      "acts": {
+        "act1Hook": "Antikes Rätsel direkt aus den eigenen Fotos: Über 4 Monate hinweg zeichnet Mars mitten vor den Sternen des Löwen eine Schleife – er scheint tatsächlich umzukehren. (Zeitkritisch: startet am 10. Januar 2027!)",
+        "act2Mission": "Alle 1–2 Wochen 5 Minuten Zeit mit der Sony A7R VI (50–85 mm): Rückläufig-Start am 10. Jan. 2027, Opposition am 19. Feb. 2027 (−1,2 mag, Löwe), Ende der Rückläufigkeit am 1. Apr. 2027 (nächste Chance erst 2029!).",
+        "act3Conflict": "Wer die Erde als ruhenden Mittelpunkt annimmt, muss absurde „Kreise auf Kreisen“ (Epizykel nach Ptolemäus) erfinden, um diese Schleife zu erklären.",
+        "act4Measurement": "ASTAP-Ausrichtung aller Aufnahmen über die Fixsterne im Löwen → leuchtende Mars-Schleife im Kompositbild. Auflösung: Das Autobahn-Überholmanöver (Erde innen schneller als Mars aussen) – plus grobe Abschätzung des Bahnverhältnisses Mars : Erde ≈ 1,5 : 1 aus der Schleifenbreite.",
+        "act5Resolution": "Das fertige Kompositbild aus dem Frühjahr 2027 zeigt genau jene eine Bahnkurve, die einst das geozentrische Weltbild zu Fall brachte."
+      },
+      "condition": "Mondhell OK",
+      "gear": "Sony A7R VI (50–85 mm)",
+      "season": "Staffel 1 · Q2 2027"
+    },
+    {
+      "id": "EKLIPTIK",
+      "title": "Wir fliegen schräg durch die Milchstrasse",
+      "hookQuestion": "Fast jeder stellt sich das Sonnensystem wie eine flache Münze vor, die sauber parallel durch die Scheibe der Milchstrasse schwimmt. Welchen Winkel misst man zwischen beiden Ebenen auf einem einzigen Alpenfoto?",
+      "status": "Idee",
+      "thumbnail": "ep19-thumbnail.png",
+      "videoDuration": "10:45",
+      "projectSlug": "04-projekte/ekliptik",
+      "acts": {
+        "act1Hook": "Alltagsbild im Kopf: Unsere Planetenbahn liegt flach in der Milchstrasse. Doch ein einziges dunkles Weitwinkelfoto aus den Alpen zeigt beide Scheiben gleichzeitig – gekreuzt wie ein gigantisches kosmisches X.",
+        "act2Mission": "1 klare, mondlose Nacht in den Schweizer Alpen (Bortle 2–3, Zodiakallicht-Saison Feb–Apr abends im Westen oder Sep–Nov morgens im Osten) mit der Sony A7R VI + Weitwinkel (14–24 mm).",
+        "act3Conflict": "Das schräge Leuchten des Zodiakallichts am Horizont sieht im Rohfoto fast aus wie Lichtverschmutzung aus dem nächsten Tal. Erst die Ausrichtung an den Sternen beweist, dass es exakt der Planetenebene folgt.",
+        "act4Measurement": "ASTAP-Plate-Solving des einzelnen Weitwinkelfotos, galaktische Ebene (b = 0°) und Ekliptik (β = 0°) einblenden und den Schnittwinkel direkt messen: ~60,2°! Ursache: Der zufällige Eigendrehimpuls unserer Urwolke vor 4,6 Mrd. Jahren.",
+        "act5Resolution": "3D-Aha-Moment: Die Erde kreist wie ein Korkenzieher (~60° gekippt), während unser Sonnensystem mit ~828.000 km/h durch die Milchstrasse rast – sichtbar in einem einzigen Foto."
+      },
+      "condition": "Leermond nötig",
+      "gear": "Sony A7R VI (14–24 mm)",
+      "season": "Staffel 1 · Q2 2027"
+    },
+    {
+      "id": "SEESONNE",
+      "title": "Was dieser Sonnenuntergang verrät",
+      "hookQuestion": "Warum ist das Spiegelbild der Sonne auf spiegelglattem Wasser nicht symmetrisch – und lässt sich aus diesem einen Foto tatsächlich der Erdradius berechnen?",
+      "status": "Idee",
+      "thumbnail": "ep06-thumbnail.png",
+      "videoDuration": "11:10",
+      "projectSlug": "04-projekte/seesonne",
+      "acts": {
+        "act1Hook": "Ruhiges Telefoto eines Sonnenuntergangs über dem See: Auf den ersten Blick ein normales Abendfoto – bis wir die Sonne nach unten spiegeln und bemerken, dass ein grosses Stück fehlt.",
+        "act2Mission": "Mit Sony A7R VI und Teleobjektiv an einem windstillen Abend über freiem Wasserhorizont fotografieren, Kamerahöhe h exakt mit dem Massband messen (Grundlage: Vanderbei, OPN 2008).",
+        "act3Conflict": "Wellen verziehen das Spiegelbild in die Länge, Rot- und Grünkanal überbelichten (Blooming), und bodennahe Refraktion kann den Horizont leicht anheben.",
+        "act4Measurement": "Blaukanal auswerten, echte Höhe über dem Horizont vs. verkürzte Spiegelbild-Tiefe vermessen und über die Kugelgeometrie den Erdradius bestimmen – ehrlich inklusive Fehlerabweichung.",
+        "act5Resolution": "Ohne Rakete und ohne Satellitenbild reicht ein einziger Sonnenuntergang, um die Krümmung der Erde sichtbar zu machen und ihre Grössenordnung selbst nachzurechnen."
+      },
+      "condition": "Tag / Dämmerung",
+      "gear": "Sony A7R VI + Tele",
+      "season": "Staffel 1 · Q2 2027"
+    },
+    {
+      "id": "SATELLIT",
+      "title": "Was 1 Mio. Satelliten mit meinem Foto machen",
+      "hookQuestion": "Die FCC hat SpaceX bis zu 1 Million Starmind-Satelliten genehmigt. Wie viele Spuren sind heute auf meinem Nachtfoto – und wie sieht exakt dasselbe Bild 2035 und 2040 aus?",
+      "status": "Idee",
+      "thumbnail": "ep07-thumbnail.png",
+      "videoDuration": "12:15",
+      "projectSlug": "04-projekte/satellit",
+      "acts": {
+        "act1Hook": "Aktuelle Schlagzeile: FCC genehmigt SpaceX bedingt bis zu 1 Mio. KI-Satelliten („Starmind“, 500–1.002 km). Doch wie sieht ein Nachthimmel heute wirklich aus – und wie nach einer Verfünfzigfachung?",
+        "act2Mission": "1 klare Nacht mit Sony A7R VI + Weitwinkel (oder Beifang aus EP 02): Exakt messen und zählen, wie viele echte Satellitenspuren pro Stunde heute durchs eigene Bild ziehen.",
+        "act3Conflict": "Naive Multiplikation täuscht! In 1.002 km Höhe ist der Erdschatten deutlich schmaler (im Sommer bei 47° N fast die ganze Nacht beleuchtet), und grosse Solar-/Radiatorflächen machen sie heller. Gleichzeitig bleibt offen, wie schnell 100.000 (2035) oder 1 Mio. (2040) überhaupt starten.",
+        "act4Measurement": "Das eigene ruhige Nachtfoto per Skript mit real gemessenen Bahnwinkeln ehrlich hochskalieren: Heute vs. 100.000 (2035) vs. 1 Mio. (2040) – im Vergleich blosses Auge, Einzelbild und 2-Stunden-Stack inkl. Sigma-Clipping-Grenze.",
+        "act5Resolution": "Nüchternes Fazit ohne Panikmache: Was Hobby-Astrofotografen abfedern können, wo Profis (Vera Rubin, Hubble) wirklich leiden – und ein archivierter Referenz-Snapshot 2027 für später."
+      },
+      "condition": "Mondhell OK",
+      "gear": "Sony A7R VI (14–24 mm)",
+      "season": "Staffel 1 · Q3 2027"
+    },
+    {
+      "id": "SOFI27",
+      "title": "Kann ich Einstein in 4 Minuten beweisen?",
+      "hookQuestion": "Am 2. August 2027 verdunkelt sich die Sonne für 4–6 Minuten über Südspanien und Nordafrika. Reicht ein einziger Versuch mit meinem Teleskop, um die Lichtablenkung von 1,75″ zu messen?",
+      "status": "Idee",
+      "thumbnail": "ep11-thumbnail.png",
+      "videoDuration": "14:20",
+      "projectSlug": "04-projekte/sofi27",
+      "acts": {
+        "act1Hook": "1919 reiste Arthur Eddington um die halbe Welt, um Einsteins Relativitätstheorie bei einer Sonnenfinsternis zu testen. Am 2. August 2027 gibt es die längste Totalität unserer Generation – wir haben exakt einen Versuch.",
+        "act2Mission": "VW-California-Roadtrip nach Südspanien/Tarifa (~4,5 min Totalität) mit Vixen SD115SII + ASI6200MM Pro (R-Filter gegen Korona-Streulicht). Vorbereitende Referenzaufnahme des Krebs-Sternfeldes bereits im Februar 2027.",
+        "act3Conflict": "Das Signal ist winzig (1,75″ ≈ 2,0 px am Sonnenrand, Newton 1,0 px; bei 2 R_☉ noch ~1,0 px). Die Sonne steht 2027 im sternarmen Krebs statt in den Hyaden, dazu drohen Hitze-Seeing, Fokusdrift oder eine einzige Wolke.",
+        "act4Measurement": "Dutzende Kurzbelichtungen während der Totalität (Vorbild: Donald G. Bruns 2017 mit 101-mm-Refraktor, ±3 % – https://arxiv.org/abs/1802.00343), ASTAP Plate-Solve gegen Gaia DR3 und Fit der radialen Verschiebung ∝ 1/r für Newton vs. Einstein.",
+        "act5Resolution": "Egal ob Einstein innerhalb weniger Prozent bestätigt wird oder das Wetter den Test kippt: ehrlicher Rückblick auf den Countdown eines Experiments ohne zweite Chance."
+      },
+      "condition": "Fixdatum",
+      "gear": "Vixen + Sony A7R VI",
+      "season": "Staffel 1 · 02.08.2027"
+    },
+    {
+      "id": "BARNARD1",
+      "title": "Kann man einen Stern wandern sehen?",
+      "hookQuestion": "Ich wette, dass dieser unscheinbare Punkt im September nicht mehr dort ist, wo ich ihn heute Nacht fotografiere. Bewegen sich Fixsterne doch?",
+      "status": "In Erarbeitung",
+      "thumbnail": "ep03-thumbnail.png",
+      "videoDuration": "11:20",
+      "projectSlug": "04-projekte/barnard1",
+      "acts": {
+        "act1Hook": "Juni-Abend am VW California: Wette mit dem Mitspieler, dass Barnards Stern bis September messbar weitergewandert ist. „Sterne bewegen sich doch nicht, darum heissen sie Fixsterne.“",
+        "act2Mission": "3–4 kurze Epochen zwischen Mai und Oktober am 890-mm-Teleskop (0,87\"/px). Vorhersage bei ~10,4\"/Jahr: ~4–6 Pixel Versatz nach Norden (in 6 Monaten exakt ~6,0 px).",
+        "act3Conflict": "Im Rohvergleich sieht man nichts: Rotation, Seeing und Verzerrung sind je grösser als ein Pixel. Skeptiker: „Woher weisst du, dass sich nicht dein Teleskop verschoben hat?“",
+        "act4Measurement": "30 ferne Referenzsterne als Zeugen (ASTAP): alle stehen still, nur Barnards Stern springt im Blink mit Pixelraster ~4–6 Kästchen nach Norden. Messwert vs. Gaia.",
+        "act5Resolution": "Wette eingelöst beim Mitspieler. Epilog: Ein winziger seitlicher Rest passt nicht zur Geraden. „Ich messe weiter.“ → EP 04."
+      },
+      "condition": "Mondhell OK",
+      "gear": "Vixen SD115SII",
+      "season": "Staffel 1 · Q4 2027"
+    },
+    {
+      "id": "M31GALAX",
+      "title": "Was steckt wirklich in meinem ersten Teleskopfoto?",
+      "hookQuestion": "Mein allererstes Foto mit dem eigenen Teleskop – aufgenommen bei starkem Mondlicht. Jeder sieht Andromeda, M32 und M110. Was kommt zum Vorschein, wenn wir Schicht für Schicht bis 19 mag nach hinten vermessen?",
+      "status": "In Erarbeitung",
+      "thumbnail": "ep08-thumbnail.png",
+      "videoDuration": "11:50",
+      "projectSlug": "04-projekte/m31galax",
+      "acts": {
+        "act1Hook": "Mein allererstes Teleskopfoto (bei starkem Mondlicht aufgenommen): Auf den ersten Blick Andromeda (M31) mit M32 und M110 – also 3 Galaxien. Behauptung: In genau diesem einen Bild steckt fast das ganze Universum.",
+        "act2Mission": "Den vorhandenen vollen Stack (bis ~19 mag) nicht ästhetisch bearbeiten, sondern mit ASTAP plate-solven und per Python gegen Gaia DR3, HyperLEDA/PGC, SIMBAD und Milliquas (Quasare) abgleichen.",
+        "act3Conflict": "Was ist echt und was ist Rauschen oder Täuschung? Viele Punkte entpuppen sich als Kugelsternhaufen von Andromeda selbst (z. B. G1 / Mayall II) – erst Katalogabgleich + SNR-Grenze trennen echte Hintergrundobjekte sauber.",
+        "act4Measurement": "Tiefenreise Schicht für Schicht: Milchstrassen-Sterne → Andromeda & ihre Kugelsternhaufen (2,5 Mio. Lj.) → Dutzende bestätigte Hintergrundgalaxien (hunderte Mio. Lj.) → der entfernteste Quasar im Bild (Milliarden Lichtjahre!).",
+        "act5Resolution": "Zoom zurück auf das allererste Mondlicht-Teleskopfoto: Vorne Andromeda, direkt dahinter Licht, das losflog, bevor die Erde existierte – als perfekter Auftakt für DIY-Astrophysik."
+      },
+      "condition": "Stack vorhanden",
+      "gear": "Vixen SD115SII (vorh.)",
+      "season": "Staffel 1 · Pilot #1 (Jan 2027)"
+    },
+    {
+      "id": "PYRAMID",
+      "title": "Wie die Ägypter ohne Polarstern Norden fanden",
+      "hookQuestion": "Die Cheops-Pyramide steht auf 3 Bogenminuten genau nach Norden – obwohl dort vor 4.500 Jahren gar kein Polarstern stand. Kann ich das Taumeln der Erde in einem Jahr selbst nachmessen?",
+      "status": "Idee",
+      "thumbnail": "ep05-thumbnail.png",
+      "videoDuration": "12:30",
+      "projectSlug": "04-projekte/pyramid",
+      "acts": {
+        "act1Hook": "Rückblick auf das Drehzentrum aus EP 01: Wir wollen das 25.800-Jahre-Taumeln der Erde (~23 px/Jahr) messen und fotografieren den Pol deshalb 1× pro Monat über ein ganzes Jahr.",
+        "act2Mission": "Pro Nacht 10 kurze, unnachgeführte Aufnahmen über 2–4 Stunden. Alle 10 Bilder in ASTAP plate-solven (absorbiert Optik + Refraktion) und per Python das eine stille Sensorpixel finden.",
+        "act3Conflict": "Der Twist: Statt einer geraden Wanderung von ~23 px zeichnen die 12 Monatspunkte eine riesige, offene Schleife (~47 px Durchmesser)! Messfehler – oder steckt echte Physik dahinter?",
+        "act4Measurement": "Die Schleife ist die jährliche Aberration (30 km/s Erdbahn / Lichtgeschwindigkeit, Bradley 1728). Dass sie sich nach 12 Monaten um ~23 px NICHT schließt, beweist die Präzession!",
+        "act5Resolution": "Ein einziger Jahres-Plot beweist gleich zwei fundamentale Bewegungen der Erde – das Taumeln der Achse und unsere Reise um die Sonne (mit einem ehrlichen Blick auf die 18,6-Jahres-Nutation)."
+      },
+      "condition": "Mondhell OK",
+      "gear": "Vixen SD115SII",
+      "season": "Staffel 2 · 2028"
+    },
+    {
+      "id": "BARNARD2",
+      "title": "Warum dieser Stern eine Kurve fliegt",
+      "hookQuestion": "Ich habe eineinhalb Jahre lang den schnellsten Stern am Himmel fotografiert. Er fliegt nicht geradeaus. Messfehler oder etwas viel Grösseres?",
+      "status": "Idee",
+      "thumbnail": "ep04-thumbnail.png",
+      "videoDuration": "12:40",
+      "projectSlug": "04-projekte/barnard2",
+      "acts": {
+        "act1Hook": "Im Camper am Laptop: Die Epochen von Barnards Stern liegen nicht auf einer Geraden, sondern auf einer Schlangenlinie. „Entweder stimmt mein Teleskop nicht, oder wir sehen etwas viel Grösseres.“",
+        "act2Mission": "Kurze Rückblende auf EP 03, dann neue Mission: mehr Epochen, auch kalte März-Morgen und Herbstabende, um zu prüfen, ob die Kurve echt ist.",
+        "act3Conflict": "Ernsthafte Fehlersuche: Refraktion, Bildfeldverzerrung, rote Sternfarbe. Nichts erklärt es, denn die Abweichung hat einen Rhythmus von genau einem Jahr. „Ein Messfehler wäre zufällig.“",
+        "act4Measurement": "Daumen-Trick → Erde als Augenpaar (März vs. Sept., 300 Mio. km). Gerade + Parallaxen-Ellipse = Schlangenlinie über den eigenen Punkten. π ≈ 0,55\" (±0,63 px) → d ≈ 6 Lichtjahre.",
+        "act5Resolution": "Zurück beim Mitspieler aus EP 03. Die Kurve gehört nicht dem Stern, sie ist der Fingerabdruck unserer eigenen Reise um die Sonne. Bessel 1838 als historischer Anker."
+      },
+      "condition": "Mondhell OK",
+      "gear": "Vixen SD115SII",
+      "season": "Staffel 2 · 2028"
+    },
+    {
+      "id": "CEPHEID",
+      "title": "Warum Edwin Hubble bei Andromeda falsch lag",
+      "hookQuestion": "1923 entdeckte Edwin Hubble in Andromeda einen einzelnen pulsierenden Stern (V1) und sprengte die Grenzen der Milchstrasse – lag bei der Entfernung aber fast um Faktor 3 daneben. Kann ich V1 selbst messen?",
+      "status": "Idee",
+      "thumbnail": "ep09-thumbnail.png",
+      "videoDuration": "12:50",
+      "projectSlug": "04-projekte/cepheid",
+      "acts": {
+        "act1Hook": "1923 fotografiert Edwin Hubble den äusseren Spiralarm von Andromeda – und ritzt mit rotem Stift „VAR!“ auf die Glasplatte. Doch seine berühmte Entfernung (~900.000 Lj.) war fast um Faktor 3 falsch.",
+        "act2Mission": "Vorab 1 Test-Stack auf M31-V1 (RA 00h41m27s, Dec +41°10′10″, 18,5–19,5 mag, P = 31,41 Tage) am Vixen SD115SII + ASI6200MM Pro. Dann 6–8 kurze Epochen à 30–60 min in L/G über ~5–6 Wochen im Herbst (Synergie mit EP 08!).",
+        "act3Conflict": "Das reine SNR reicht locker (SNR ~18–53, σ ≈ 0,02–0,06 mag bei >1 mag Amplitude). Die echten Gegner sind Crowding/Seeing, interstellarer Staub (~10–25 % Distanzfehler) und das Schweizer Herbstwetter.",
+        "act4Measurement": "Apertur-/Differenzphotometrie auf V1 gegen Gaia-DR3/APASS-Sterne, Lichtkurve falten (P ≈ 31,4 T) und über die Perioden-Leuchtkraft-Beziehung die Entfernung bestimmen – samt dem grossen Twist von Walter Baade (1952: Pop I vs. Pop II Cepheiden).",
+        "act5Resolution": "Warum selbst ein Faktor-3-Fehler von Hubble das Universum erst richtig öffnete – und unsere eigene Lichtkurve von M31-V1 als Stufe 2 der kosmischen Entfernungsleiter (direkt nach Barnards Parallaxe in EP 04)."
+      },
+      "condition": "Leermond nötig",
+      "gear": "Vixen SD115SII (L/G)",
+      "season": "Staffel 2 · 2028"
+    },
+    {
+      "id": "KREBS",
+      "title": "Warum sich diese Supernova beschleunigt",
+      "hookQuestion": "Chinesische Chronisten sahen die Explosion des Krebsnebels im Jahr 1054. Wenn man sein Wachstum auf meinem Foto zurückrechnet, landet man aber ~80 Jahre zu spät. Haben sie sich geirrt?",
+      "status": "Idee",
+      "thumbnail": "ep10-thumbnail.png",
+      "videoDuration": "11:30",
+      "projectSlug": "04-projekte/krebs",
+      "acts": {
+        "act1Hook": "Statt eines gewöhnlichen Supernova-Fotos ein Zeitraffer-Schock: Der Krebsnebel (M1) wächst so schnell, dass wir seine Ausdehnung direkt auf unserem eigenen 2027-Foto sehen können.",
+        "act2Mission": "M1 am Vixen SD115SII (~890 mm, 0,87\"/px, ~410 × 275 px) aufnehmen, mit ASTAP plate-solven und exakt über die frei verfügbare Palomar-Archivplatte (POSS-I, ~1953–1955) legen.",
+        "act3Conflict": "Über ~72 Jahre wächst M1 bei ~0,17–0,20″/Jahr um ~13″ (~15 px pro Seite, ~30 px Durchmesser!) – klar sichtbar im Blink-Vergleich. Doch rechnet man die Bewegung linear zurück, landet die Explosion erst um ~1130 n. Chr. statt 1054!",
+        "act4Measurement": "Ausrichtung über ferne Referenzsterne, Vektoren an markanten Hα-Filamenten messen und Ursprungsjahr bestimmen. Auflösung des Rätsels: Im Zentrum dreht sich ein Neutronenstern (Pulsar, 30×/s), dessen Wind die Gaswolke bis heute beschleunigt.",
+        "act5Resolution": "Das Jahr 1054 in den historischen Chroniken stimmte – genau die Abweichung in unserer eigenen Messung verrät den unsichtbaren Motor im Herzen des Krebsnebels."
+      },
+      "condition": "Leermond nötig",
+      "gear": "Vixen SD115SII (Hα/L)",
+      "season": "Staffel 2 · 2028"
+    },
+    {
+      "id": "LIBRAT",
+      "title": "Wir sehen mehr als die Hälfte des Mondes",
+      "hookQuestion": "Alle lernen: Der Mond dreht uns immer dieselbe Seite zu – wir sehen genau 50 %. Doch wenn man 12 Vollmonde übereinanderlegt, wackelt er und gibt bis zu ~59 % seiner Oberfläche frei.",
+      "status": "Idee",
+      "thumbnail": "ep15-thumbnail.png",
+      "videoDuration": "10:50",
+      "projectSlug": "04-projekte/librat",
+      "acts": {
+        "act1Hook": "Allgemeinwissen: Wir sehen immer exakt die Hälfte des Mondes (50 %). Doch in einem echten Jahres-Zeitraffer aus 12 Vollmonden tauchen am Rand plötzlich Krater auf – und verschwinden wieder.",
+        "act2Mission": "12 Monate lang einmal pro Vollmond 5 Minuten Zeit (Sony A7R VI + Tele oder Vixen SD115SII, wo der Vollmond ~2.150 px füllt) – das dankbarste Langzeitprojekt überhaupt.",
+        "act3Conflict": "Warum wirkt der Mond unruhig? Die eigene Rotation ist zwar konstant, aber seine Umlaufbahn um die Erde ist elliptisch (Kepler: schneller in Erdnähe, langsamer in Erdferne). Dazu kommen die Achsneigung (Libration in Breite) und unsere eigene Erddrehung.",
+        "act4Measurement": "Alle 12 Vollmonde exakt ausrichten und animieren: Das Wackeln (Libration) und das gleichzeitige Atmen der Grösse (~14 %, Perigäum/Supermond ~33,5′ vs. Apogäum/Mikromond ~29,4′ → ~30 % Helligkeitsunterschied!) machen die Exzentrizität direkt messbar: e = (d_max − d_min)/(d_max + d_min) ≈ 0,055 (Literatur: 0,0549). Gemessener Flächenanteil über ein Jahr: ~57–59 % (Lehrbuchwert über viele Zyklen: ~59 %).",
+        "act5Resolution": "Der hypnotische Vollmond-Zeitraffer mit eingeblendeter Rand-Zone zeigt, wie viel mehr vom Mond tatsächlich zu sehen ist – ruhig, anschaulich und komplett aus eigenen Fotos."
+      },
+      "condition": "Mondhell OK",
+      "gear": "Sony A7R VI + Tele",
+      "season": "Staffel 2 · 2028"
+    },
+    {
+      "id": "WOHNORT",
+      "title": "Kann ich meinen Wohnort aus einem Bild berechnen?",
+      "hookQuestion": "Statt 12 Morgen brauchst du nur 3 volle Tage (Juni, März/Sept., Dezember). Wie liest du aus den 3 Sonnenbögen gleichzeitig Erdachsneigung (23,4°), Breitengrad (47° N) und die 2,8× geringere Sonnenenergie im Winter ab?",
+      "status": "Idee",
+      "thumbnail": "ep20-thumbnail.png",
+      "videoDuration": "11:00",
+      "projectSlug": "04-projekte/wohnort",
+      "acts": {
+        "act1Hook": "Drei volle Sonnenbögen in einem einzigen Weitwinkelfoto: tief über dem Horizont im Dezember (~19,4°), mittelhoch im März/Sept. (~42,8°) und hoch über dem Kopf im Juni (~66,2°).",
+        "act2Mission": "Nur 3 klare Tage im Jahr vom exakt selben Standort (Sony A7R VI + Ultraweitwinkel/Fisheye nach Süden, Intervallaufnahme über den ganzen Tag, null Teleskop!).",
+        "act3Conflict": "Wolken im Tagesverlauf, Linsenverzeichnung am Rand bei sehr weiten Winkeln und das saubere Kalibrieren der vertikalen Höhenskala (Grad pro Pixel) über den Horizont.",
+        "act4Measurement": "Drei Befunde mit einfachster Geometrie: (1) Erdachsneigung ε = (h_Sommer − h_Winter) / 2 = (66,2° − 19,4°) / 2 = 23,4°. (2) Eigener Breitengrad φ = 90° − h_Äquinoktium = 90° − 42,8° = 47,2° N. (3) Energie pro m²: sin(66,2°) / sin(19,4°) ≈ 2,8× mehr Sonnenleistung im Sommer als im Winter! Plus Tageslänge direkt an den Punkten abzählbar.",
+        "act5Resolution": "Drei Tage eines Jahres in einem einzigen ruhigen Landschaftsbild – erklärt Erdachse, Wohnort, Tageslänge und Winterkälte ohne ein einziges Teleskop."
+      },
+      "condition": "Tag / Dämmerung",
+      "gear": "Sony A7R VI (UWW)",
+      "season": "Staffel 2 · 2028"
+    },
+    {
+      "id": "METEOR",
+      "title": "Sternschnuppen: Warum Fotos täuschen",
+      "hookQuestion": "Warum fliegen die Geminiden auf Fotos scheinbar auseinander, obwohl sie streng parallel sind – und woher stammen sie wirklich?",
+      "status": "In Erarbeitung",
+      "thumbnail": "ep02-thumbnail.png",
+      "videoDuration": "12:48",
+      "projectSlug": "04-projekte/meteor",
+      "acts": {
+        "act1Hook": "Blick mit Mitspieler auf ein Geminiden-Kompositbild: Es wirkt wie eine Explosion aus einem Punkt – dabei sind alle Bahnen streng parallel, und beim eigenen ersten Stack ging erst einmal alles schief.",
+        "act2Mission": "Mit VW California, Hund und Sony A7R VI (lichtstarkes Weitwinkel) 3–4 Stunden lang Meteore im Dauerfeuer aufnehmen und ihren Ursprung mathematisch aus den eigenen Bildern rückrechnen.",
+        "act3Conflict": "Legt man alle Meteore aus 4 Stunden naiv übereinander, treffen sich die Linien NICHT in einem Punkt – sie laufen kreuz und quer, weil sich der Himmel während der Nacht um ~60° weiterdreht.",
+        "act4Measurement": "VW-California-Schneefall-Analogie (parallele Bahnen → Fluchtpunkt), ASTAP-Plate-Solving pro Meteor und Rückprojektion auf die Sterne: Goldene Linien schneiden sich neben Castor, Fremdgänger werden als sporadische Meteore entlarvt, Ursprung ist der „Felskomet“ (3200) Phaethon.",
+        "act5Resolution": "Eigenes fertiges Kompositbild + goldener Radiant-Overlay, Rückkehr zum Mitspieler: Jeder Lichtblitz ist ein millimetergroßer Fels-Splitter eines sonnengegrillten Asteroiden."
+      },
+      "condition": "Leermond nötig",
+      "gear": "Sony A7R VI (14–24 mm)",
+      "season": "Staffel 2 · 2028"
+    },
+    {
+      "id": "GAUSS",
+      "title": "Reichen 3 Fotos, um eine Bahn zu berechnen?",
+      "hookQuestion": "1801 verschwand der neu entdeckte Zwergplanet Ceres hinter der Sonne und galt als verloren. Der 24-jährige Carl Friedrich Gauss fand ihn allein mit Mathematik wieder. Schaffe ich das mit 3 eigenen Fotos?",
+      "status": "Idee",
+      "thumbnail": "ep12-thumbnail.png",
+      "videoDuration": "12:20",
+      "projectSlug": "04-projekte/gauss",
+      "acts": {
+        "act1Hook": "1801: Giuseppe Piazzi entdeckt Ceres – dann verschwindet er nach einem winzigen Bahnbogen hinter der Sonne. Alle halten ihn für verloren, bis der 24-jährige Carl Friedrich Gauss seine Methode der Bahnbestimmung und kleinsten Quadrate erfindet und voraussagt, wo Ceres exakt wieder auftaucht.",
+        "act2Mission": "3 kurze Sessions à 15 min auf (1) Ceres (oder (4) Vesta) im Abstand von je 1–2 Wochen mit dem Vixen SD115SII (~890 mm, 0,87\"/px) – plus 1 Kontroll-Foto 4–6 Wochen später.",
+        "act3Conflict": "Die brutale Empfindlichkeit kleiner Bahnbögen: Winzige ±0,3″ Messfehler blähen sich zu grossen Unsicherheiten in Exzentrizität und Zukunftsposition auf – genau das Kernproblem moderner Planetary Defense in der ersten Woche nach einer Entdeckung.",
+        "act4Measurement": "ASTAP-Astrometrie der 3 Positionen (α, δ), eigene Python-Implementierung der Gauss-Bahnbestimmung (a, e, i, Ω, ω, M) und Vorhersage des exakten Treffpunkts für Nacht 4 – inkl. Bewunderung für die Eleganz von Gauss’ 1801er Trick.",
+        "act5Resolution": "Nacht 4: Teleskop blind auf die selbst berechnete Koordinate richten und abdrücken – sitzt Ceres im Fadenkreuz?"
+      },
+      "condition": "Mondhell OK",
+      "gear": "Vixen SD115SII",
+      "season": "Bonus · flexibel"
+    },
+    {
+      "id": "KOMET",
+      "title": "Warum dieser Kometenschweif seitwärts zeigt",
+      "hookQuestion": "Fast jeder glaubt, der Schweif eines Kometen ziehe wie Rauch hinter ihm her. Warum knickt er auf einer 8-Wochen-Aufnahme plötzlich um fast 90° zur Seite ab?",
+      "status": "Idee",
+      "thumbnail": "ep14-thumbnail.png",
+      "videoDuration": "11:20",
+      "projectSlug": "04-projekte/komet",
+      "acts": {
+        "act1Hook": "Alltagsbild im Kopf: Ein Komet rast durchs All wie eine Lokomotive – der Schweif zeigt nach hinten. Doch auf einer Zeitreihe (z. B. 10P/Tempel 2) knickt der Schweif ab Mitte August plötzlich quer zur Bahn weg.",
+        "act2Mission": "3–5 Aufnahmen eines aktuellen Kometen über 4–8 Wochen (Sony A7R VI + Tele oder Vixen SD115SII, 0,87\"/px) – als Spiegelbild zur Meteorschwarm-Rückprojektion aus EP 02.",
+        "act3Conflict": "Auf den Einzelbildern wirkt die Richtung des Schweifs beliebig – je nach Datum zeigt er mal nach oben, mal quer zur Flugrichtung, teils sogar fast voraus (und bei Bahnkreuzung erscheint perspektivisch ein „Gegenschweif“).",
+        "act4Measurement": "ASTAP-Plate-Solving aller 3–5 Epochen, Schweif-Achse in jedem Bild vermessen und als Linie rückwärts verlängern: Alle Linien schneiden die exakte Richtung der Sonne – Sonnenwind (gerader Ionenschweif) und Strahlungsdruck (gekrümmter Staubschweif) machen den Schweif zum kosmischen Windsack.",
+        "act5Resolution": "Fertiges Kompositbild mit der geschwungenen Kometenbahn und den goldenen Rückwärts-Vektoren Richtung Sonne – auf den ersten Blick gegen die Intuition, auf den zweiten reine Physik."
+      },
+      "condition": "Leermond nötig",
+      "gear": "Sony A7R VI + Tele",
+      "season": "Bonus · bei Komet"
+    },
+    {
+      "id": "STAUB10",
+      "title": "Was diese 10 Monde über unsere Luft verraten",
+      "hookQuestion": "In einer einzigen Stunde wechselt der aufgehende Vollmond von tiefrot zu weiss. Wie stark unterscheidet sich diese Farbkette zwischen einer klaren Nacht und einer Saharastaub-Nacht – und lässt sich daraus die Partikelgrösse in der Luft messen?",
+      "status": "Idee",
+      "thumbnail": "ep17-thumbnail.png",
+      "videoDuration": "10:40",
+      "projectSlug": "04-projekte/staub10",
+      "acts": {
+        "act1Hook": "Perspektivwechsel bei einer klassischen Mond-Kette: Der Mond verändert sich in dieser einen Stunde überhaupt nicht – wir fotografieren eigentlich einen Querschnitt durch unsere eigene Lufthülle.",
+        "act2Mission": "Zwei Vollmondaufgänge (1× klar, 1× Saharastaub) mit der Sony A7R VI + Teleobjektiv über je ~1 Stunde mit fixierter Belichtung, ISO, Blende, Brennweite und fixem Weissabgleich (14-Bit-RAW) aufnehmen.",
+        "act3Conflict": "Typische Belichtungsfalle: Ist der rote Mond am Horizont korrekt belichtet, brennt der weisse Mond oben komplett aus und verliert sein echtes R/G/B-Verhältnis. Zudem sind die untersten Monde durch Refraktion sichtbar abgeplattet (~15–20 %).",
+        "act4Measurement": "Aus ln(I) vs. Luftmasse X(h) die optische Dicke τ(λ) getrennt für R, G und B bestimmen und daraus den Ångström-Exponenten α berechnen: α ≈ 4 (reine Luft / Rayleigh 1/λ⁴), α ≈ 1,5–2 (Rauch/Dunst), α ≈ 0–0,5 (grober Saharastaub / Mie). Danach Direktvergleich mit MeteoSchweiz/AERONET – plus kurzer Bonus-Check von Abplattung und Mondgrösse (+1,5 % breiter in Höhe).",
+        "act5Resolution": "Beide Mond-Ketten nebeneinander (klar vs. Saharastaub): Ein stimmungsvolles Abendfoto wird zum echten Atmosphären-Messgerät über der Schweiz."
+      },
+      "condition": "Mondhell OK",
+      "gear": "Sony A7R VI + Tele",
+      "season": "Bonus · Vollmond"
+    },
+    {
+      "id": "ANALEMMA",
+      "title": "1 Jahr lang um 12:00 Uhr fotografiert",
+      "hookQuestion": "Warum ist der früheste Sonnenuntergang schon um den 11.–13. Dezember statt am 21. Dezember – und warum zeichnet die Sonne über 1 Jahr eine deutlich asymmetrische Acht an den Himmel?",
+      "status": "Idee",
+      "thumbnail": "ep21-thumbnail.png",
+      "videoDuration": "11:25",
+      "projectSlug": "04-projekte/analemma",
+      "acts": {
+        "act1Hook": "Das Dezember-Rätsel, das jeder spürt: Der früheste Sonnenuntergang liegt schon Mitte Dezember, der späteste Sonnenaufgang erst Anfang Januar. Dieselbe Ursache malt eine schiefe, ungleiche Acht an den Himmel.",
+        "act2Mission": "1 Jahr lang alle 7–10 Tage zur exakt selben Uhrzeit (z. B. 12:00 MEZ, ohne Sommerzeit-Umstellung!) mit Sonnenfilter und fixer Sony A7R VI fotografieren. 20–30 klare Punkte reichen für die volle Kurve.",
+        "act3Conflict": "Warum ist die obere Sommerschleife so viel kleiner als die untere Winterschleife? Und warum geht die wahre Sonne gegen eine perfekte Uhr bis zu ~14 min nach (Februar) und ~16 min vor (November)?",
+        "act4Measurement": "Aus der Breite der eigenen Acht die Zeitgleichung ablesen: Achsneigung (23,4°) erzeugt den symmetrischen Teil, die Ellipsenbahn der Erde (Perihel am ~3. Januar = am schnellsten!) dehnt die untere Winterschleife deutlich in die Breite.",
+        "act5Resolution": "Das eigene Jahres-Analemma über der Landschaft – die exakte Antwort, warum es im Dezember abends schon früher wieder hell bleibt, noch vor der Wintersonnenwende."
+      },
+      "condition": "Tag / Dämmerung",
+      "gear": "Sony A7R VI + Filter",
+      "season": "Bonus · 12:00 MEZ"
+    },
+    {
+      "id": "TRAILS",
+      "title": "Warum diese Sternspuren gerade sind",
+      "hookQuestion": "Jeder kennt Sternspuren als Kreise um den Polarstern. Was passiert aber, wenn du die Kamera Richtung Orion statt nach Norden drehst – und welche Grenze zeichnet sich mitten im Foto ab?",
+      "status": "Idee",
+      "thumbnail": "ep22-thumbnail.png",
+      "videoDuration": "10:30",
+      "projectSlug": "04-projekte/trails",
+      "acts": {
+        "act1Hook": "Kontrast zu EP 01: Statt der bekannten Kreise am Polarstern zeigt ein einziges Weitwinkelfoto Richtung Süden/Osten schnurgerade Linien – links krümmen sie sich nach oben, rechts nach unten.",
+        "act2Mission": "1 klare Winternacht mit der Sony A7R VI + Weitwinkel (14–24 mm) auf den Himmelsäquator (z. B. Orion-Gürtel) halten und 1–2 Stunden belichten.",
+        "act3Conflict": "Warum sind die Spuren im Zentrum gerade, an den Rändern aber gebogen? Auf einem flachen Sensor wird eine 3D-Himmelskugel gnomonisch abgebildet – genau wie Kegelschnitte (Ellipsen, Parabeln, Hyperbeln).",
+        "act4Measurement": "Krümmung der Spuren über das Bildfeld vermessen und per ASTAP den exakten Himmelsäquator (δ = 0°) als feine goldene Linie über das Foto legen: Er trennt Nord- und Südhimmel exakt dort, wo die Krümmung verschwindet.",
+        "act5Resolution": "Das fertige Nachtfoto als hyperbolische Sanduhr – mit dem eigenen Beweis, dass auch die „geraden“ Spuren nur ein Projektionseffekt unserer runden Erde sind."
+      },
+      "condition": "Mondhell OK",
+      "gear": "Sony A7R VI (14–24 mm)",
+      "season": "Bonus · Winternacht"
+    },
+    {
+      "id": "OZON",
+      "title": "Was 2 Stunden Dämmerung im Foto zeigen",
+      "hookQuestion": "Fast jeder erklärt das tiefe Blau kurz nach Sonnenuntergang allein mit Rayleigh-Streuung. Stimmt das – oder macht erst unsere Ozonschicht die Blaue Stunde wirklich blau?",
+      "status": "Idee",
+      "thumbnail": "ep23-thumbnail.png",
+      "videoDuration": "10:20",
+      "projectSlug": "04-projekte/ozon",
+      "acts": {
+        "act1Hook": "Ein eindrucksvolles Time-Slice-Foto zeigt 2 Stunden Dämmerung in 5 Schnitten – vom Gold des Sonnenuntergangs über tiefes Königsblau bis zur Sternennacht. Doch woher kommt genau dieses intensive Blau?",
+        "act2Mission": "1 Abend Aufwand (~2 h) mit der Sony A7R VI auf festem Stativ: von Sonnenuntergang (0°) bis zur astronomischen Nacht (−18°) mit fixierter Weissabgleichs-/Belichtungsreferenz fotografieren und als Time-Slice zusammensetzen.",
+        "act3Conflict": "Rayleigh-Streuung allein erklärt zwar den Taghimmel, liefert bei niedrigem Sonnenstand (−3° bis −7°) im Zenit aber nur ein fahles Gelb-Grau! Das satte Blau der Blauen Stunde fehlt.",
+        "act4Measurement": "Physikalische Auflösung (nach E. O. Hulburt 1953): Das streifende Dämmerungslicht durchquert eine lange Strecke durch die Stratosphäre (20–30 km). Dort absorbiert die Chappuis-Bande des Ozons (O₃) gezielt Gelb/Orange (500–700 nm) und erzeugt ~2/3 der tiefblauen Farbe. Im eigenen Time-Slice werden gleichzeitig die 3 Dämmerungsgrenzen (−6°, −12°, −18°) sichtbar.",
+        "act5Resolution": "Das fertige Time-Slice-Schnittbild: In den tiefblauen Streifen nach Sonnenuntergang fotografierst du buchstäblich unsere schützende Ozonschicht – klare Abgrenzung zu EP 17 (Saharastaub/Mie in den unteren Luftschichten)."
+      },
+      "condition": "Tag / Dämmerung",
+      "gear": "Sony A7R VI Stativ",
+      "season": "Bonus · jeder Abend"
+    },
+    {
+      "id": "MOND50",
+      "title": "28 Tage Mond zur selben Zeit fotografiert",
+      "hookQuestion": "Wenn man die Sonne 1 Jahr lang zur selben Uhrzeit fotografiert, zeichnet sie eine Acht. Was passiert, wenn man den Mond 29 Tage lang zur selben Uhrzeit fotografiert – und warum entsteht dabei keine geschlossene Acht?",
+      "status": "Idee",
+      "thumbnail": "ep18-thumbnail.png",
+      "videoDuration": "11:10",
+      "projectSlug": "04-projekte/mond50",
+      "acts": {
+        "act1Hook": "Fast jeder kennt die Sonnen-Acht (Analemma). Fotografiert man aber den Mond 29 Tage lang zur selben Uhrzeit vom selben Standort, entsteht keine Acht, sondern eine weit auseinandergezogene Welle quer über den Himmel.",
+        "act2Mission": "1 Monat lang täglich 1 Foto vom exakt selben Standort mit der Sony A7R VI + Weitwinkel – entweder zur selben Uhrzeit (Welle) oder mit dem Trick +50 Min. 29 Sek. später pro Tag (echtes Mondanalemma als geschlossene Schleife).",
+        "act3Conflict": "Warum braucht man die +50 Min. 29 Sek.? Weil der Mond inzwischen ~13° weitergewandert ist und die Erde länger drehen muss, um ihn wieder einzuholen. In der Schweiz kommt die Wetter-Realität dazu: 29 klare Tage am Stück sind extrem selten.",
+        "act4Measurement": "Vergleich von fester Uhrzeit (offene Kurve über den ganzen Himmel) vs. mittlerem Mondtag 24 h 50 m 29 s (geschlossene Tropfen-/Acht-Form): Auf & Ab entsteht durch die Bahnneigung, Links & Rechts durch Keplers Ellipsenbahn (selbe Physik wie bei EP 15!).",
+        "act5Resolution": "Das seltene Monats-Kompositbild über den Bergen – Keplers Gesetze sichtbar in einem einzigen Foto. (Ideenquelle / Referenz: https://www.reddit.com/r/NatureIsFuckingLit/comments/15qagnw/lunar_analemma_the_moon_viewed_at_a_fixed_point/)"
+      },
+      "condition": "Mondhell OK",
+      "gear": "Sony A7R VI (14–24 mm)",
+      "season": "Bonus · 29 Tage"
+    }
+  ]
+}

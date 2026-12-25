@@ -1,0 +1,24 @@
+{
+  "episode": "EP 15",
+  "output": "src/assets/images/ep15-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "syntheticMoonLibration": {
+    "seed": 20271215,
+    "cx": 862,
+    "cy": 336,
+    "radius": 210,
+    "starCount": 480
+  },
+  "text": {
+    "position": "bottom-left",
+    "x": 76,
+    "y": 566,
+    "size": 76,
+    "lineHeight": 82,
+    "eyebrow": "12 VOLLMONDE",
+    "eyebrowSize": 36,
+    "line1": "Nicht",
+    "line2": "50 %."
+  }
+}

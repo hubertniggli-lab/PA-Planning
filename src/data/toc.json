@@ -1,0 +1,278 @@
+{
+  "title": "AstroNotes",
+  "subtitle": "YouTube-Kanal Konzeption, Produktion & Astrophysik-Notizbuch",
+  "chapters": [
+    {
+      "id": "01-konzept",
+      "number": 1,
+      "title": "Konzept",
+      "description": "Positionierung, Zielgruppen, visuelle & akustische Ästhetik sowie die 5-Akt-Story-Formel des Kanals.",
+      "pages": [
+        {
+          "slug": "01-konzept/zielgruppe-und-positionierung",
+          "title": "Zielgruppe und Positionierung",
+          "subtitle": "Kanal-Konzept, wiederkehrende Rahmenhandlung, Mitspieler-Strategie und Jahres-Taktung"
+        },
+        {
+          "slug": "01-konzept/stil-und-wiedererkennung",
+          "title": "Stil und Wiedererkennung",
+          "subtitle": "Verbindung von Kino und Wissenschaft, visuelle Brücken, Camper-Studio und Sounddesign"
+        },
+        {
+          "slug": "01-konzept/story-formel",
+          "title": "Die 5-Akt-Story-Formel",
+          "subtitle": "Dramaturgisches Gerüst für 10–15 Minuten wissenschaftliches Storytelling am Teleskop"
+        },
+        {
+          "slug": "01-konzept/taktung-und-produktionsmix",
+          "title": "Taktung und Produktions-Mix",
+          "subtitle": "Realistischer Jahresrhythmus bei 8–10 Videos pro Jahr (1 Episode alle 5–6 Wochen)"
+        },
+        {
+          "slug": "01-konzept/meilensteine-kanalentwicklung",
+          "title": "Meilensteine der Kanalentwicklung",
+          "subtitle": "Pilotphase, Konsolidierung und Ausbau bis zu Experten-Gastauftritten"
+        }
+      ]
+    },
+    {
+      "id": "02-technik",
+      "number": 2,
+      "title": "Technik",
+      "description": "Schlankes Nacht-Dreh-Setup (Kamera, Funk-Audio, Licht), Astro-Basis und Schnitt-Workflow.",
+      "pages": [
+        {
+          "slug": "02-technik/video-und-audio-setup",
+          "title": "Video- und Audio-Setup",
+          "subtitle": "Sony A7R VI, iPhone B-Roll, 32-Bit-Float Funkmikrofone, Mini-LED und Deep-Sky-Ausrüstung"
+        },
+        {
+          "slug": "02-technik/workflow-dreh-und-schnitt",
+          "title": "Workflow: Dreh und Schnitt",
+          "subtitle": "Von der Nachtaufnahme über N.I.N.A./ASTAP-Auswertung bis zu DaVinci Resolve und Vektor-Overlays"
+        }
+      ]
+    },
+    {
+      "id": "03-planung",
+      "number": 3,
+      "title": "Planung",
+      "description": "Themen-Backlog, saisonale Fenster und mehrjährige Langzeitmessungen.",
+      "pages": [
+        {
+          "slug": "03-planung/ideensammlung",
+          "title": "Ideensammlung",
+          "subtitle": "YouTube-Feed-Übersicht und Status-Pipeline aus src/data/ideas.json"
+        },
+        {
+          "slug": "03-planung/publikationsdaten",
+          "title": "Publikationsdaten",
+          "subtitle": "Monatlicher Veröffentlichungsplan (1 Video/Monat) mit ≥ 1 Monat Puffer"
+        },
+        {
+          "slug": "03-planung/notwendiges-bildmaterial",
+          "title": "Notwendiges Bildmaterial",
+          "subtitle": "Arbeitsliste & To-Do-Übersicht aller benötigten Aufnahmen für N.I.N.A., Teleskop und Kamera"
+        },
+        {
+          "slug": "03-planung/jahresplan-und-langzeitmessungen",
+          "title": "Jahresplan und Langzeitmessungen",
+          "subtitle": "Jahreskalender 2027 (Leermonde & Photoshoot-Opportunitäten)"
+        }
+      ]
+    },
+    {
+      "id": "04-projekte",
+      "number": 4,
+      "title": "Projekte",
+      "description": "Episoden-Vorlage und konkrete Produktionsdossiers einzelner Videos.",
+      "pages": [
+        {
+          "slug": "04-projekte/_vorlage-episode",
+          "title": "Vorlage: Episode",
+          "subtitle": "Standard-Gerüst mit 5-Akt-Skript, Thumbnail-Konzept, physikalischem Kern und Nacht-Dreh-Checkliste"
+        },
+        {
+          "slug": "04-projekte/camper",
+          "title": "CAMPER · Wie viel besser ist der Alpenhimmel wirklich?",
+          "subtitle": "Ausbau des VW-Bus zum mobilen Observatorium und der quantitative Bortle-6-vs.-Bortle-2-Vergleich an M81, M82 & NGC 3077 (Ha-LRGB)."
+        },
+        {
+          "slug": "04-projekte/polaris",
+          "title": "POLARIS · Wo ist wirklich Norden? Ich hab's gemessen",
+          "subtitle": "Wenn du dich nachts im Wald verirrst – woran erkennst du, wo wirklich Norden ist? Der Polarstern ist nämlich gar nicht die Mitte."
+        },
+        {
+          "slug": "04-projekte/gruen",
+          "title": "GRUEN · Ich suche den grünen Stern",
+          "subtitle": "Unsere Sonne hat ihr Strahlungsmaximum laut Wienschem Gesetz exakt im Grünen (~500 nm). Warum gibt es am gesamten Nachthimmel keinen einzigen grünen Stern – und wie messe ich mit 3 RGB-Filtern die echte Temperatur?"
+        },
+        {
+          "slug": "04-projekte/mars",
+          "title": "MARS · Ich habe Mars' Rückwärtsgang fotografiert",
+          "subtitle": "Stell dir vor, du wüsstest nichts von Kopernikus und würdest Mars 4 Monate lang selbst fotografieren. Warum bremst er auf deinem Foto ab, hält an – und fliegt rückwärts?"
+        },
+        {
+          "slug": "04-projekte/ekliptik",
+          "title": "EKLIPTIK · Wir fliegen schräg durch die Milchstrasse",
+          "subtitle": "Fast jeder stellt sich das Sonnensystem wie eine flache Münze vor, die sauber parallel durch die Scheibe der Milchstrasse schwimmt. Welchen Winkel misst man zwischen beiden Ebenen auf einem einzigen Alpenfoto?"
+        },
+        {
+          "slug": "04-projekte/seesonne",
+          "title": "SEESONNE · Was dieser Sonnenuntergang verrät",
+          "subtitle": "Warum ist das Spiegelbild der Sonne auf spiegelglattem Wasser nicht symmetrisch – und lässt sich aus diesem einen Foto tatsächlich der Erdradius berechnen?"
+        },
+        {
+          "slug": "04-projekte/satellit",
+          "title": "SATELLIT · Was 1 Mio. Satelliten mit meinem Foto machen",
+          "subtitle": "Die FCC hat SpaceX bis zu 1 Million Starmind-Satelliten genehmigt. Wie viele Spuren sind heute auf meinem Nachtfoto – und wie sieht exakt dasselbe Bild 2035 und 2040 aus?"
+        },
+        {
+          "slug": "04-projekte/sofi27",
+          "title": "SOFI27 · Kann ich Einstein in 4 Minuten beweisen?",
+          "subtitle": "Am 2. August 2027 verdunkelt sich die Sonne für 4–6 Minuten über Südspanien und Nordafrika. Reicht ein einziger Versuch mit meinem Teleskop, um die Lichtablenkung von 1,75″ zu messen?"
+        },
+        {
+          "slug": "04-projekte/barnard1",
+          "title": "BARNARD1 · Kann man einen Stern wandern sehen?",
+          "subtitle": "Ich wette, dass dieser unscheinbare Punkt im September nicht mehr dort ist, wo ich ihn heute Nacht fotografiere. Bewegen sich Fixsterne doch?"
+        },
+        {
+          "slug": "04-projekte/m31galax",
+          "title": "M31GALAX · Was steckt wirklich in meinem ersten Teleskopfoto?",
+          "subtitle": "Mein allererstes Foto mit dem eigenen Teleskop – aufgenommen bei starkem Mondlicht. Schicht für Schicht von Andromeda bis zu fernen Galaxien und Quasaren."
+        },
+        {
+          "slug": "04-projekte/pyramid",
+          "title": "PYRAMID · Wie die Ägypter ohne Polarstern Norden fanden",
+          "subtitle": "Die Cheops-Pyramide steht auf 3 Bogenminuten genau nach Norden – obwohl dort vor 4.500 Jahren gar kein Polarstern stand. Kann ich das Taumeln der Erde in einem Jahr selbst nachmessen?"
+        },
+        {
+          "slug": "04-projekte/barnard2",
+          "title": "BARNARD2 · Warum dieser Stern eine Kurve fliegt",
+          "subtitle": "Ich habe eineinhalb Jahre lang den schnellsten Stern am Himmel fotografiert. Er fliegt nicht geradeaus. Messfehler oder etwas viel Grösseres?"
+        },
+        {
+          "slug": "04-projekte/cepheid",
+          "title": "CEPHEID · Warum Edwin Hubble bei Andromeda falsch lag",
+          "subtitle": "1923 entdeckte Edwin Hubble in Andromeda einen einzelnen pulsierenden Stern (V1) und sprengte die Grenzen der Milchstrasse – lag bei der Entfernung aber fast um Faktor 3 daneben. Kann ich V1 selbst messen?"
+        },
+        {
+          "slug": "04-projekte/krebs",
+          "title": "KREBS · Warum sich diese Supernova beschleunigt",
+          "subtitle": "Chinesische Chronisten sahen die Explosion des Krebsnebels im Jahr 1054. Wenn man sein Wachstum auf meinem Foto zurückrechnet, landet man aber ~80 Jahre zu spät. Haben sie sich geirrt?"
+        },
+        {
+          "slug": "04-projekte/librat",
+          "title": "LIBRAT · Wir sehen mehr als die Hälfte des Mondes",
+          "subtitle": "Alle lernen: Der Mond dreht uns immer dieselbe Seite zu – wir sehen genau 50 %. Doch wenn man 12 Vollmonde übereinanderlegt, wackelt er und gibt bis zu ~59 % seiner Oberfläche frei."
+        },
+        {
+          "slug": "04-projekte/wohnort",
+          "title": "WOHNORT · Kann ich meinen Wohnort aus einem Bild berechnen?",
+          "subtitle": "Statt 12 Morgen brauchst du nur 3 volle Tage (Juni, März/Sept., Dezember). Wie liest du aus den 3 Sonnenbögen gleichzeitig Erdachsneigung (23,4°), Breitengrad (47° N) und die 2,8× geringere Sonnenenergie im Winter ab?"
+        },
+        {
+          "slug": "04-projekte/meteor",
+          "title": "METEOR · Sternschnuppen: Warum Fotos täuschen",
+          "subtitle": "Warum fliegen die Geminiden auf Fotos scheinbar auseinander, obwohl sie streng parallel sind – und woher stammen sie wirklich?"
+        },
+        {
+          "slug": "04-projekte/gauss",
+          "title": "GAUSS · Reichen 3 Fotos, um eine Bahn zu berechnen?",
+          "subtitle": "1801 verschwand der neu entdeckte Zwergplanet Ceres hinter der Sonne und galt als verloren. Der 24-jährige Carl Friedrich Gauss fand ihn allein mit Mathematik wieder. Schaffe ich das mit 3 eigenen Fotos?"
+        },
+        {
+          "slug": "04-projekte/komet",
+          "title": "KOMET · Warum dieser Kometenschweif seitwärts zeigt",
+          "subtitle": "Fast jeder glaubt, der Schweif eines Kometen ziehe wie Rauch hinter ihm her. Warum knickt er auf einer 8-Wochen-Aufnahme plötzlich um fast 90° zur Seite ab?"
+        },
+        {
+          "slug": "04-projekte/staub10",
+          "title": "STAUB10 · Was diese 10 Monde über unsere Luft verraten",
+          "subtitle": "In einer einzigen Stunde wechselt der aufgehende Vollmond von tiefrot zu weiss. Wie stark unterscheidet sich diese Farbkette zwischen einer klaren Nacht und einer Saharastaub-Nacht – und lässt sich daraus die Partikelgrösse in der Luft messen?"
+        },
+        {
+          "slug": "04-projekte/analemma",
+          "title": "ANALEMMA · 1 Jahr lang um 12:00 Uhr fotografiert",
+          "subtitle": "Warum ist der früheste Sonnenuntergang schon um den 11.–13. Dezember statt am 21. Dezember – und warum zeichnet die Sonne über 1 Jahr eine deutlich asymmetrische Acht an den Himmel?"
+        },
+        {
+          "slug": "04-projekte/trails",
+          "title": "TRAILS · Warum diese Sternspuren gerade sind",
+          "subtitle": "Jeder kennt Sternspuren als Kreise um den Polarstern. Was passiert aber, wenn du die Kamera Richtung Orion statt nach Norden drehst – und welche Grenze zeichnet sich mitten im Foto ab?"
+        },
+        {
+          "slug": "04-projekte/ozon",
+          "title": "OZON · Was 2 Stunden Dämmerung im Foto zeigen",
+          "subtitle": "Fast jeder erklärt das tiefe Blau kurz nach Sonnenuntergang allein mit Rayleigh-Streuung. Stimmt das – oder macht erst unsere Ozonschicht die Blaue Stunde wirklich blau?"
+        },
+        {
+          "slug": "04-projekte/asteroid",
+          "title": "ASTEROID · 300 Asteroiden in einem Bild – dank diesem Trick",
+          "subtitle": "In einem scheinbar leeren Sternfeld auf der Ekliptik marschieren hunderte Asteroiden im Gleichschritt – sichtbar gemacht per Synthetic Tracking & Animation."
+        },
+        {
+          "slug": "04-projekte/mond50",
+          "title": "MOND50 · 28 Tage Mond zur selben Zeit fotografiert",
+          "subtitle": "Wenn man die Sonne 1 Jahr lang zur selben Uhrzeit fotografiert, zeichnet sie eine Acht. Was passiert, wenn man den Mond 29 Tage lang zur selben Uhrzeit fotografiert – und warum entsteht dabei keine geschlossene Acht?"
+        }
+      ]
+    },
+    {
+      "id": "backup",
+      "number": 5,
+      "title": "Backup",
+      "description": "Bisherige Astrophysik-, Sensorphysik- und Astro-Planner-Notizen (archiviert).",
+      "pages": [
+        {
+          "slug": "sony-imx455-sensor",
+          "title": "The Sony IMX455 Sensor",
+          "subtitle": "Full-frame 61 MP back-illuminated CMOS detector for astronomical imaging and photometry",
+          "formulaFile": "sony-imx455-sensor"
+        },
+        {
+          "slug": "noise",
+          "title": "Noise",
+          "subtitle": "Fundamental stochastic and readout noise sources in digital astronomical detectors",
+          "formulaFile": "noise"
+        },
+        {
+          "slug": "poisson-from-bose-einstein",
+          "title": "Derivation of Poisson Statistics from Bose-Einstein Statistics",
+          "subtitle": "How optical Poisson photon noise and the radio radiometer equation emerge from thermal Bose-Einstein statistics"
+        },
+        {
+          "slug": "photoelectrons-remain-poisson",
+          "title": "Why Photoelectrons Remain Strictly Poisson-Distributed",
+          "subtitle": "Thinning and superposition proofs showing that wavelength-dependent quantum efficiency preserves Poisson statistics"
+        },
+        {
+          "slug": "thermal-noise-is-poisson",
+          "title": "Why Thermal Dark Current Follows Poisson Statistics",
+          "subtitle": "Derivation of dark shot noise from microscopic postulates and when Random Telegraph Signal breaks stationarity"
+        },
+        {
+          "slug": "arrhenius-relation",
+          "title": "Origin of the Arrhenius Relation for Silicon Dark Current",
+          "subtitle": "Fermi-Dirac statistics, diffusion, and Shockley-Read-Hall generation in cooled CMOS and CCD detectors"
+        },
+        {
+          "slug": "quantum-efficiency-silicon",
+          "title": "Physics of Silicon Quantum Efficiency",
+          "subtitle": "Lambert-Beer optical absorption, penetration depth, bandgap cutoff, and thin-film etaloning in BSI silicon sensors"
+        },
+        {
+          "slug": "tec-efficiency",
+          "title": "Physics of Thermoelectric (Peltier) Sensor Cooling",
+          "subtitle": "Peltier heat pumping, Joule heating, conductive back-flow, and nonlinear TEC power draw in cooled cameras"
+        },
+        {
+          "slug": "astro-planner",
+          "title": "Physical Astro Imaging Planner & Site Optimizer",
+          "subtitle": "Konzept für Standort-Ranking, Hochnebel-/Seeing-Prognose, Filter-Zeitplan und synthetisches Vorschaubild"
+        }
+      ]
+    }
+  ]
+}

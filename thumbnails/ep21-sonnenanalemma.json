@@ -1,0 +1,22 @@
+{
+  "episode": "EP 21",
+  "output": "src/assets/images/ep21-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "syntheticAnalemma": {
+    "cx": 868,
+    "cy": 338,
+    "tiltDeg": -26
+  },
+  "text": {
+    "position": "bottom-left",
+    "x": 76,
+    "y": 566,
+    "size": 68,
+    "lineHeight": 74,
+    "eyebrow": "1 JAHR · 12:00 UHR",
+    "eyebrowSize": 34,
+    "line1": "Nicht",
+    "line2": "symmetrisch."
+  }
+}

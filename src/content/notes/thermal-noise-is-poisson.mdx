@@ -1,0 +1,126 @@
+---
+title: "Why Thermal Dark Current Follows Poisson Statistics: Derivation from Microscopic Postulates"
+tags: [astrophysics, sensor-physics, statistics, dark-current, poisson-process]
+---
+
+# Why Thermal Dark Current Follows Poisson Statistics
+
+Even in complete darkness, thermal vibrations (phonons) in a silicon image sensor spontaneously excite electrons across the bandgap into the conduction band. These dark electrons are physically indistinguishable from photoelectrons and accumulate linearly with exposure time $t_{\text{exp}}$ at a temperature-dependent rate $\mu_I(T)$.
+
+Why does the random number of accumulated dark electrons $K$ obey **Poisson statistics** with variance equal to its mean ($\sigma_{\text{th}}^2 = \mu_{\text{th}}$)? Below is the complete derivation from three elementary microscopic postulates.
+
+---
+
+## 1. Microscopic Physical Postulates
+
+Consider a single cooled pixel held at constant temperature $T$ below full-well saturation. Over any sufficiently small time slice $\Delta t$, thermal electron generation satisfies three properties:
+
+1. **Stationarity (Constant Rate $\lambda = \mu_I(T)$):**
+   The probability of generating one electron during an infinitesimal interval $\Delta t$ is proportional to $\Delta t$:
+   $$
+   P(1 \text{ electron in } \Delta t) = \lambda\,\Delta t + o(\Delta t)
+   $$
+   Because a pixel contains $\sim 10^{11}$ silicon atoms while generating only a handful of dark electrons per exposure, the reservoir of bound electrons is effectively inexhaustible and $\lambda$ remains constant.
+
+2. **Orderliness (No Simultaneous Events):**
+   The probability of two or more electrons being thermally excited within the same infinitesimal interval $\Delta t$ vanishes faster than $\Delta t$:
+   $$
+   P(\ge 2 \text{ electrons in } \Delta t) = o(\Delta t)
+   $$
+
+3. **Independence (Memorylessness):**
+   Counts in disjoint time intervals are statistically independent. Thermal phonon fluctuations in the crystal lattice decorrelate on timescales of $\tau_{\text{phonon}} \sim 10^{-13}\;\text{s}$, vastly shorter than any exposure time, so the generation of one electron does not affect the probability of subsequent excitations.
+
+---
+
+## 2. Derivation via the Poisson Limit Theorem
+
+Partition the total exposure time $t_{\text{exp}}$ into $M$ equal, disjoint time slices of duration $\Delta t = t_{\text{exp}} / M$. Define the expected mean number of dark electrons:
+
+$$
+\mu_{\text{th}} \equiv \lambda\, t_{\text{exp}} = \mu_I(T)\, t_{\text{exp}}
+$$
+
+In each time slice, the pixel undergoes an independent Bernoulli trial with success probability:
+
+$$
+p = \lambda\,\Delta t = \frac{\mu_{\text{th}}}{M}
+$$
+
+The total count $K$ of dark electrons accumulated across all $M$ slices therefore follows a **Binomial distribution** $B(M, \mu_{\text{th}} / M)$:
+
+$$
+P(K = k) = \binom{M}{k} \left(\frac{\mu_{\text{th}}}{M}\right)^k \left(1 - \frac{\mu_{\text{th}}}{M}\right)^{M - k}
+$$
+
+Rewrite this expression to isolate the $M$-dependent factors:
+
+$$
+P(K = k) = \left[\frac{M(M - 1)\cdots(M - k + 1)}{M^k}\right] \cdot \frac{\mu_{\text{th}}^k}{k!} \cdot \left(1 - \frac{\mu_{\text{th}}}{M}\right)^M \cdot \left(1 - \frac{\mu_{\text{th}}}{M}\right)^{-k}
+$$
+
+Now take the continuous-time limit $M \to \infty$ ($\Delta t \to 0$) for any fixed integer $k \ge 0$:
+
+1. **Combinatorial prefactor:**
+   $$
+   \frac{M(M - 1)\cdots(M - k + 1)}{M^k} = \prod_{j=0}^{k-1}\left(1 - \frac{j}{M}\right) \longrightarrow 1
+   $$
+
+2. **Exponential limit:**
+   $$
+   \left(1 - \frac{\mu_{\text{th}}}{M}\right)^M \longrightarrow e^{-\mu_{\text{th}}}
+   $$
+
+3. **Finite-power tail:**
+   $$
+   \left(1 - \frac{\mu_{\text{th}}}{M}\right)^{-k} \longrightarrow 1
+   $$
+
+Multiplying these limits yields the **Poisson distribution**:
+
+$$
+P(K = k) = \frac{\mu_{\text{th}}^k \, e^{-\mu_{\text{th}}}}{k!}, \qquad k = 0, 1, 2, \dots \qquad \blacksquare
+$$
+
+---
+
+## 3. Mean and Variance (Dark Shot Noise)
+
+From the Poisson distribution, both the expectation value and variance follow directly:
+
+### Mean
+
+$$
+\langle K \rangle = \sum_{k=0}^{\infty} k\,\frac{\mu_{\text{th}}^k e^{-\mu_{\text{th}}}}{k!}
+= \mu_{\text{th}} e^{-\mu_{\text{th}}} \sum_{k=1}^{\infty} \frac{\mu_{\text{th}}^{k-1}}{(k-1)!}
+= \mu_{\text{th}} e^{-\mu_{\text{th}}} e^{\mu_{\text{th}}} = \mu_{\text{th}}
+$$
+
+### Second Factorial Moment and Variance
+
+$$
+\langle K(K - 1) \rangle = \sum_{k=2}^{\infty} k(k - 1)\,\frac{\mu_{\text{th}}^k e^{-\mu_{\text{th}}}}{k!}
+= \mu_{\text{th}}^2 e^{-\mu_{\text{th}}} \sum_{k=2}^{\infty} \frac{\mu_{\text{th}}^{k-2}}{(k-2)!}
+= \mu_{\text{th}}^2
+$$
+
+Since $\langle K^2 \rangle = \langle K(K - 1) \rangle + \langle K \rangle = \mu_{\text{th}}^2 + \mu_{\text{th}}$:
+
+$$
+\sigma_{\text{th}}^2 = \langle K^2 \rangle - \langle K \rangle^2 = (\mu_{\text{th}}^2 + \mu_{\text{th}}) - \mu_{\text{th}}^2 = \mu_{\text{th}} = \mu_I(T)\, t_{\text{exp}}
+$$
+
+Hence the **thermal dark shot noise** (standard deviation) is:
+
+$$
+\sigma_{\text{th}} = \sqrt{\mu_I(T)\, t_{\text{exp}}}
+$$
+
+---
+
+## 4. When Does the Assumption Break Down?
+
+In real CMOS sensors, the primary physical departure from strict dark-current Poisson statistics is **Random Telegraph Signal (RTS) noise** ("blinking" hot pixels):
+
+* A microscopic crystal trap near a pixel's depletion region randomly captures and releases a carrier, causing the pixel's dark current rate $\lambda(t)$ to switch stochastically between two or more discrete levels.
+* This violates **Postulate 1 (Stationarity)**, producing bimodal, super-Poissonian dark fluctuations that cannot be fully removed by a static Master Dark alone and require **dithering + sigma-clipping** (or cosmetic correction) during image integration.

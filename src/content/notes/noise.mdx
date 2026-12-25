@@ -1,0 +1,32 @@
+---
+title: "Noise"
+subtitle: "Fundamental stochastic and readout noise sources in digital astronomical detectors"
+updated: "2026-12-09"
+---
+
+<Summary
+  title="Summary"
+  keyPoints={[
+    "Photon arrival follows Poisson statistics, imposing a fundamental shot-noise floor σ = √N.",
+    "Independent noise terms — signal shot, sky background, dark current, and readout — combine in quadrature.",
+    "Optimal sub-exposure duration balances sky-background dominance against saturation and tracking limits."
+  ]}
+>
+  Every astronomical measurement is ultimately bounded by stochastic fluctuations in photon arrival and detector readout electronics. Understanding how each noise contribution scales with exposure time and sensor gain allows us to optimize integration strategies and calibration workflows.
+</Summary>
+
+## Photon Shot Noise
+
+Even an ideal detector with zero dark current and zero readout electronics cannot eliminate the intrinsic randomness of light itself. Photons emitted by an astrophysical source arrive as independent discrete events governed by a Poisson distribution, whose standard deviation equals the square root of the mean photoelectron count:
+
+<Formula id="poisson-shot-noise" />
+
+Consequently, the signal-to-noise ratio of a pure shot-noise-limited measurement grows only as the square root of the accumulated signal (`SNR = √N`). Doubling the SNR therefore requires quadrupling the total integration time.
+
+## Combining Independent Noise Sources
+
+In a real cooled CMOS or CCD camera, photon shot noise from the target combines with shot noise from the sky background, thermal dark current fluctuations, and electronic readout noise. Because these processes are statistically uncorrelated, their variances add linearly:
+
+<Formula id="quadrature-noise" />
+
+Notice that the largest variance term quickly dominates the sum. Once the sky background variance `σ_sky²` exceeds `10 · σ_read²`, further lengthening individual sub-exposures yields diminishing SNR gains while increasing the risk of bright-star saturation.

@@ -1,0 +1,29 @@
+{
+  "page": "photoelectrons-remain-poisson",
+  "cards": [
+    {
+      "id": "binomial-thinning-poisson",
+      "tags": ["derivation", "statistics"],
+      "front": "<b>Theorem (Binomial Thinning):</b> If incident photons obey \\(N \\sim \\text{Poisson}(\\mu_p)\\) and each is detected independently with probability \\(\\eta\\), what are the distributions of detected electrons \\(K\\) and lost photons \\(L = N - K\\)?",
+      "back": "<ul><li>\\(K \\sim \\text{Poisson}(\\eta \\mu_p)\\)</li><li>\\(L \\sim \\text{Poisson}((1 - \\eta)\\mu_p)\\)</li><li>\\(K\\) and \\(L\\) are <b>statistically independent</b> (their joint distribution factorizes).</li></ul>"
+    },
+    {
+      "id": "poisson-superposition",
+      "tags": ["derivation", "statistics"],
+      "front": "What is the distribution of the sum of independent Poisson variables \\(X \\sim \\text{Poisson}(a)\\) and \\(Y \\sim \\text{Poisson}(b)\\)?",
+      "back": "\\[X + Y \\sim \\text{Poisson}(a + b)\\]<br>Proved by discrete convolution using the binomial theorem."
+    },
+    {
+      "id": "continuous-spectrum-qe",
+      "tags": ["formula", "concept"],
+      "front": "Why do photoelectrons from a broadband continuous spectrum \\(N_p(\\lambda)\\) with wavelength-dependent QE \\(\\eta(\\lambda)\\) still satisfy \\(\\sigma_e^2 = \\mu_e\\)?",
+      "back": "Partitioning the spectrum into narrow independent wavelength bins: binomial thinning keeps each bin Poisson with mean \\(\\eta(\\lambda_i)N_p(\\lambda_i)\\Delta\\lambda\\), and superposition sums them into a single Poisson distribution:<br>\\[\\mu_e = \\sigma_e^2 = \\int_0^{\\infty} N_p(\\lambda)\\,\\eta(\\lambda)\\,\\mathrm{d}\\lambda\\]"
+    },
+    {
+      "id": "fano-boundary-condition",
+      "tags": ["concept", "semiconductors"],
+      "front": "When does the strictly Poisson photoelectron proof break down in silicon detectors?",
+      "back": "In the <b>UV and X-ray regime</b> (\\(\\lambda \\ll 300\\,\\text{nm}\\), photon energy \\(> 3.35\\,\\text{eV}\\)), where a single photon creates multiple electron–hole pairs via impact ionization (quantum yield \\(Y > 1\\)). Fluctuations then require the <b>Fano factor</b> (\\(F \\approx 0.115\\) in Si). For optical/NIR (\\(\\lambda > 370\\,\\text{nm}\\)), single-electron conversion holds accurately."
+    }
+  ]
+}

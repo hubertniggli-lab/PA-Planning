@@ -1,0 +1,229 @@
+---
+title: "Photon Statistics: From Bose–Einstein to Optical Poisson Noise and the Radio Radiometer Equation"
+tags: [astrophysics, quantum-optics, statistics, noise, radio-astronomy]
+---
+
+# Photon Statistics: Optical (Particle) vs. Radio (Wave) Regime
+
+Why do optical telescopes count photons obeying **Poisson statistics** ($\sigma = \sqrt{\mu}$), while radio telescopes measure continuous wave fluctuations governed by the **radiometer equation** ($\sigma / \mu = 1 / \sqrt{\Delta\nu \, t_{\text{exp}}}$)?
+
+Both limits emerge from a **single quantum-statistical derivation** of thermal radiation (Einstein, 1909).
+
+---
+
+## 1. A Single Thermal Mode (Bose–Einstein Distribution)
+
+Consider a single electromagnetic mode of frequency $\nu$ (fixed polarization, fixed spatial coherence cell, and duration of one coherence time $\tau_c \sim 1 / \Delta\nu$) in thermal equilibrium with a blackbody radiator at temperature $T$.
+
+Each photon in this mode carries energy $E_\gamma = h\nu$. Because photons are **bosons**, any integer number $n \in \{0, 1, 2, \dots\}$ of photons can occupy the same mode, with total energy $E_n = n h\nu$ (omitting the constant zero-point energy $\tfrac{1}{2}h\nu$, which cancels in probabilities).
+
+By Boltzmann statistics, the probability of finding $n$ photons in the mode is proportional to the Boltzmann factor:
+
+$$
+P(n) = \frac{1}{Z}\, e^{-n h\nu / (k_B T)} = \frac{1}{Z}\, q^n, \qquad q \equiv e^{-h\nu / (k_B T)} \in (0, 1)
+$$
+
+### Partition Function $Z$
+
+Summing the geometric series gives the normalization constant (partition function):
+
+$$
+Z = \sum_{n=0}^{\infty} q^n = \frac{1}{1 - q}
+$$
+
+Hence the photon number in a single thermal mode follows a **geometric distribution**:
+
+$$
+P(n) = (1 - q)\, q^n
+$$
+
+---
+
+## 2. Mean Occupation Number and Variance
+
+### Mean $\bar{n}$ (Bose–Einstein Formula)
+
+Using the identity $n q^n = q \frac{\mathrm{d}}{\mathrm{d}q}(q^n)$:
+
+$$
+\bar{n} = \langle n \rangle = \frac{1}{Z} \sum_{n=0}^{\infty} n q^n = \frac{q}{Z}\frac{\mathrm{d}Z}{\mathrm{d}q} = q \frac{\mathrm{d}}{\mathrm{d}q} \ln Z
+$$
+
+With $\ln Z = -\ln(1 - q)$:
+
+$$
+\bar{n} = \frac{q}{1 - q} = \frac{1}{q^{-1} - 1} = \frac{1}{e^{h\nu / (k_B T)} - 1}
+$$
+
+Note the useful inverse relations:
+
+$$
+\frac{1}{1 - q} = 1 + \bar{n}, \qquad q = \frac{\bar{n}}{1 + \bar{n}}
+$$
+
+Substituting these into $P(n) = (1 - q) q^n$ yields the standard form of the single-mode **Bose–Einstein photon-count distribution**:
+
+$$
+P(n) = \frac{\bar{n}^n}{(1 + \bar{n})^{n + 1}}
+$$
+
+### Variance $\sigma_n^2$ (Einstein's Fluctuation Formula)
+
+Differentiating $\bar{n} = q \frac{\mathrm{d}}{\mathrm{d}q} \ln Z$ once more with respect to $q$ directly yields the variance:
+
+$$
+q \frac{\mathrm{d}\bar{n}}{\mathrm{d}q} = q \frac{\mathrm{d}}{\mathrm{d}q}\!\left(\frac{1}{Z}\sum_{n=0}^{\infty} n q^n\right) = \frac{1}{Z}\sum_{n=0}^{\infty} n^2 q^n - \left(\frac{1}{Z}\sum_{n=0}^{\infty} n q^n\right)^2 = \langle n^2 \rangle - \langle n \rangle^2 = \sigma_n^2
+$$
+
+Evaluating the derivative explicitly for $\bar{n} = \frac{q}{1 - q}$:
+
+$$
+\sigma_n^2 = q \frac{\mathrm{d}}{\mathrm{d}q}\!\left(\frac{q}{1 - q}\right) = \frac{q}{(1 - q)^2} = \underbrace{\frac{q}{1 - q}}_{\bar{n}} \cdot \underbrace{\frac{1}{1 - q}}_{1 + \bar{n}} = \bar{n}\,(1 + \bar{n})
+$$
+
+Thus, for a single thermal mode:
+
+$$
+\sigma_n^2 = \underbrace{\bar{n}}_{\text{particle (shot) term}} + \underbrace{\bar{n}^2}_{\text{wave (bunching) term}}
+$$
+
+---
+
+## 3. Summing Over $M$ Modes and Optical Dilution ($\epsilon$)
+
+A real telescope exposure does not observe a single mode at the stellar surface. Two physical effects modify the single-mode result:
+
+### A. Optical Loss, Efficiency, and Geometric Dilution ($\epsilon$)
+
+If each photon in a mode has an independent probability $\epsilon \in (0, 1]$ of actually reaching and being detected by the sensor (combining geometric dilution $\Omega_{\text{source}} / \Omega_{\text{beam}}$, atmospheric transmission, filter throughput, and quantum efficiency $\eta$), the detected photon count $k$ is a **binomial thinning** of $n$:
+
+$$
+P_{\text{det}}(k) = \sum_{n=k}^{\infty} \binom{n}{k} \epsilon^k (1 - \epsilon)^{n - k} P(n)
+$$
+
+A classic property of the geometric distribution is that binomial thinning preserves its exact functional form, merely scaling the mean occupation number to $\bar{n}_{\text{det}} = \epsilon \, \bar{n}$:
+
+$$
+P_{\text{det}}(k) = \frac{\bar{n}_{\text{det}}^k}{(1 + \bar{n}_{\text{det}})^{k + 1}}, \qquad \sigma_{k}^2 = \bar{n}_{\text{det}}\,(1 + \bar{n}_{\text{det}})
+$$
+
+### B. Integration Over $M$ Independent Modes
+
+During an exposure time $t_{\text{exp}}$ across a spectral passband $\Delta\nu$, a detector pixel integrates over $M$ statistically independent modes:
+
+$$
+M \approx M_{\text{pol}} \cdot M_{\text{spatial}} \cdot (\Delta\nu \, t_{\text{exp}})
+$$
+
+where $M_{\text{pol}} = 2$ for unpolarized light, $M_{\text{spatial}} = A\Omega / \lambda^2$ is the number of spatial coherence cells (etendue in units of $\lambda^2$), and $\Delta\nu \, t_{\text{exp}}$ is the number of temporal coherence intervals.
+
+Because the $M$ modes are independent, both means and variances add linearly. Defining the total expected photon count $\mu_p \equiv M \, \bar{n}_{\text{det}}$, the total photon count $K = \sum_{m=1}^{M} k_m$ follows a **Negative Binomial distribution**:
+
+$$
+P(K \mid M, \mu_p) = \binom{K + M - 1}{K} \left(\frac{M}{M + \mu_p}\right)^M \left(\frac{\mu_p}{M + \mu_p}\right)^K
+$$
+
+with exact mean and variance:
+
+$$
+\mu_p = M \, \bar{n}_{\text{det}}, \qquad \sigma_p^2 = M \, \bar{n}_{\text{det}}\,(1 + \bar{n}_{\text{det}}) = \mu_p\,(1 + \bar{n}_{\text{det}}) = \mu_p + \frac{\mu_p^2}{M}
+$$
+
+This single equation governs **all** thermal electromagnetic radiation across the entire spectrum.
+
+---
+
+## 4. Limit 1: Optical & Near-Infrared Astronomy ($\bar{n}_{\text{det}} \ll 1$)
+
+### Physical Numbers
+
+Consider visible light at $\lambda = 550\;\text{nm}$ ($\nu = 5.45 \times 10^{14}\;\text{Hz}$, $h\nu = 2.25\;\text{eV}$) emitted by a solar-type star ($T = 5800\;\text{K}$, $k_B T = 0.50\;\text{eV}$):
+
+$$
+\frac{h\nu}{k_B T} \approx 4.50 \quad \Longrightarrow \quad \bar{n} = \frac{1}{e^{4.50} - 1} \approx 0.011
+$$
+
+Furthermore, for an astronomical source observed through a telescope, the geometric dilution $\epsilon$ is tiny (a star fills only a minute fraction of the diffraction beam), and an optical broadband filter ($\Delta\lambda = 100\;\text{nm} \Rightarrow \Delta\nu \approx 10^{14}\;\text{Hz}$) over $t_{\text{exp}} = 1\;\text{s}$ spans $M \gtrsim 10^{14}$ modes. Consequently:
+
+$$
+\bar{n}_{\text{det}} = \frac{\mu_p}{M} \ll 10^{-8} \ll 1
+$$
+
+### Mathematical Convergence to the Poisson Distribution
+
+Taking the limit $M \to \infty$ with $\mu_p = M \, \bar{n}_{\text{det}}$ held fixed in the Negative Binomial distribution:
+
+1. $\displaystyle \binom{K + M - 1}{K} \frac{1}{M^K} = \frac{(M + K - 1)(M + K - 2)\cdots M}{K!\, M^K} \longrightarrow \frac{1}{K!}$
+2. $\displaystyle \left(\frac{M}{M + \mu_p}\right)^M = \left(1 + \frac{\mu_p}{M}\right)^{-M} \longrightarrow e^{-\mu_p}$
+3. $\displaystyle \left(\frac{M}{M + \mu_p}\right)^K \longrightarrow 1$
+
+Multiplying the three factors gives the **Poisson distribution**:
+
+$$
+P(K \mid \mu_p) = \frac{\mu_p^K \, e^{-\mu_p}}{K!}
+$$
+
+And the variance reduces to pure **photon shot noise**:
+
+$$
+\sigma_p^2 = \mu_p\,(1 + \bar{n}_{\text{det}}) \longrightarrow \mu_p \qquad \Longrightarrow \qquad \text{SNR}_{\text{opt}} = \frac{\mu_p}{\sigma_p} = \sqrt{\mu_p}
+$$
+
+---
+
+## 5. Limit 2: Radio Astronomy ($\bar{n}_{\text{det}} \gg 1$)
+
+### Physical Numbers
+
+Consider the neutral hydrogen $21\;\text{cm}$ line ($\nu = 1.42\;\text{GHz}$, $h\nu = 5.87 \times 10^{-6}\;\text{eV}$) from a source or receiver system with brightness/system temperature $T_{\text{sys}} = 100\;\text{K}$ ($k_B T_{\text{sys}} = 8.62 \times 10^{-3}\;\text{eV}$):
+
+$$
+\frac{h\nu}{k_B T_{\text{sys}}} \approx 6.8 \times 10^{-4} \ll 1
+$$
+
+Expanding the exponential in the **Rayleigh–Jeans limit** ($e^x - 1 \approx x$):
+
+$$
+\bar{n}_{\text{det}} \approx \frac{k_B T_{\text{sys}}}{h\nu} \approx 1470 \gg 1
+$$
+
+A single-dish radio telescope operates near the diffraction limit ($M_{\text{spatial}} = 1$) with a single linear or circular polarization ($M_{\text{pol}} = 1$), so the number of independent modes is simply $M = \Delta\nu \, t_{\text{exp}}$.
+
+### Mathematical Convergence to the Radiometer Equation
+
+When $\bar{n}_{\text{det}} \gg 1$, the wave-bunching term completely dominates the particle shot-noise term:
+
+$$
+\sigma_p^2 = \mu_p\,(1 + \bar{n}_{\text{det}}) \approx \mu_p \, \bar{n}_{\text{det}} = \frac{\mu_p^2}{M}
+$$
+
+Taking the square root gives the fractional intensity fluctuation (or equivalent system temperature uncertainty $\Delta T_{\text{rms}} / T_{\text{sys}}$):
+
+$$
+\frac{\sigma_p}{\mu_p} = \frac{\Delta T_{\text{rms}}}{T_{\text{sys}}} = \frac{1}{\sqrt{M}} = \frac{1}{\sqrt{\Delta\nu \, t_{\text{exp}}}}
+$$
+
+This is the fundamental **radiometer equation** of radio astronomy.
+
+### Underlying Continuous Distribution (Gamma / $\chi^2$)
+
+In the continuum limit $K \to \infty$ with $x \equiv K / \mu_p$ (normalized power) and fixed $M$, the Negative Binomial distribution converges to a **Gamma distribution** (equivalently, a scaled $\chi^2_{2M}$ distribution with $2M$ degrees of freedom—two quadrature field components $E_x, E_y$ per mode):
+
+$$
+p(x \mid M) = \frac{M^M}{\Gamma(M)}\, x^{M - 1} e^{-M x}, \qquad \langle x \rangle = 1, \qquad \mathrm{Var}(x) = \frac{1}{M}
+$$
+
+For a single mode ($M = 1$), this is an exponential distribution $p(x) = e^{-x}$ (classical speckle / Rayleigh-distributed field amplitude); for large $M = \Delta\nu \, t_{\text{exp}} \gg 1$, by the Central Limit Theorem it approaches a narrow Gaussian of width $1 / \sqrt{\Delta\nu \, t_{\text{exp}}}$.
+
+---
+
+## 6. Summary Comparison
+
+| Property | Optical / NIR Astronomy | Radio Astronomy |
+| :--- | :--- | :--- |
+| Photon energy vs. thermal energy | $h\nu \gg k_B T$ | $h\nu \ll k_B T$ (Rayleigh–Jeans) |
+| Mode occupation $\bar{n}_{\text{det}}$ | $\ll 1$ (typically $< 10^{-8}$) | $\gg 1$ (typically $10^2\text{–}10^6$) |
+| Dominant noise term in $\sigma_p^2 = \mu_p(1 + \bar{n}_{\text{det}})$ | Particle shot noise ($\mu_p$) | Wave bunching noise ($\mu_p^2 / M$) |
+| Photon-count distribution | **Poisson**: $P(K) = \frac{\mu_p^K e^{-\mu_p}}{K!}$ | **Gamma / $\chi^2_{2M}$** (Gaussian for $M \gg 1$) |
+| Fractional noise ($\sigma_p / \mu_p$) | $1 / \sqrt{\mu_p}$ | $1 / \sqrt{\Delta\nu \, t_{\text{exp}}}$ (Radiometer eq.) |
+| Physical picture | Independent discrete photon arrivals | Classical interfering electromagnetic waves |

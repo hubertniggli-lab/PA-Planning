@@ -1,0 +1,23 @@
+{
+  "episode": "EP 17",
+  "input": "src/assets/images/ep17-moonrise-base.jpg",
+  "output": "src/assets/images/ep17-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "cropPosition": "centre",
+  "grade": {
+    "brightness": 0.96,
+    "saturation": 1.06
+  },
+  "text": {
+    "position": "top-left",
+    "x": 76,
+    "y": 148,
+    "size": 74,
+    "lineHeight": 80,
+    "eyebrow": "10 MONDE · 1 STUNDE",
+    "eyebrowSize": 34,
+    "line1": "Pure",
+    "line2": "Luft?"
+  }
+}

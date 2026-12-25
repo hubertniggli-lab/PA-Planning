@@ -1,0 +1,56 @@
+---
+title: "SATELLIT · Was 1 Mio. Satelliten mit meinem Foto machen"
+subtitle: "Die FCC hat SpaceX bis zu 1 Million Starmind-Satelliten genehmigt. Wie viele Spuren sind heute auf meinem Nachtfoto – und wie sieht exakt dasselbe Bild 2035 und 2040 aus?"
+updated: "2026-12-24"
+episode: 6
+status: "Idee"
+tags: [projekte, ep06]
+---
+
+<YouTubePreview
+  name="ep07-thumbnail.png"
+  title="Was 1 Mio. Satelliten mit meinem Foto machen"
+  duration="12:15"
+  channel="AstroNotizen"
+/>
+
+<Summary
+  title="Episoden-Steckbrief (SATELLIT)"
+  keyPoints={["Bedingung: Mondhell OK","Saison / Fenster: Staffel 1 · Q3 2027","Setup: Sony A7R VI (14–24 mm)"]}
+>
+  <strong>Leitfrage:</strong> Die FCC hat SpaceX bis zu 1 Million Starmind-Satelliten genehmigt. Wie viele Spuren sind heute auf meinem Nachtfoto – und wie sieht exakt dasselbe Bild 2035 und 2040 aus?
+</Summary>
+
+## 1. Rahmen & Bedingungen
+
+| Feld | Inhalt |
+| --- | --- |
+| **Episode / Titel** | `SATELLIT:` **Was 1 Mio. Satelliten mit meinem Foto machen** |
+| **Status** | `Idee` |
+| **Bedingung** | `Mondhell OK` |
+| **Saison / Fenster** | Staffel 1 · Q3 2027 |
+| **Setup** | Sony A7R VI (14–24 mm) |
+| **Ziel-Länge** | `12:15` |
+
+## 2. 5-Akt-Übersicht
+
+- **Akt 1 · Haken:** Aktuelle Schlagzeile: FCC genehmigt SpaceX bedingt bis zu 1 Mio. KI-Satelliten („Starmind“, 500–1.002 km). Doch wie sieht ein Nachthimmel heute wirklich aus – und wie nach einer Verfünfzigfachung?
+- **Akt 2 · Mission:** 1 klare Nacht mit Sony A7R VI + Weitwinkel (oder Beifang aus EP 02): Exakt messen und zählen, wie viele echte Satellitenspuren pro Stunde heute durchs eigene Bild ziehen.
+- **Akt 3 · Konflikt:** Naive Multiplikation täuscht! In 1.002 km Höhe ist der Erdschatten deutlich schmaler (im Sommer bei 47° N fast die ganze Nacht beleuchtet), und grosse Solar-/Radiatorflächen machen sie heller. Gleichzeitig bleibt offen, wie schnell 100.000 (2035) oder 1 Mio. (2040) überhaupt starten.
+- **Akt 4 · Messung:** Das eigene ruhige Nachtfoto per Skript mit real gemessenen Bahnwinkeln ehrlich hochskalieren: Heute vs. 100.000 (2035) vs. 1 Mio. (2040) – im Vergleich blosses Auge, Einzelbild und 2-Stunden-Stack inkl. Sigma-Clipping-Grenze.
+- **Akt 5 · Auflösung:** Nüchternes Fazit ohne Panikmache: Was Hobby-Astrofotografen abfedern können, wo Profis (Vera Rubin, Hubble) wirklich leiden – und ein archivierter Referenz-Snapshot 2027 für später.
+
+## 3. Bildmaterial & Aufnahme-Plan *(Standard-Format)*
+
+| Feld | Vorgabe für `SATELLIT` |
+| --- | --- |
+| **Ziel / Blickrichtung** | **Norden / Nordwesten** (`~15°–55°` Höhe) mit **festem, schönem Vordergrund** (Berg-/See-/Baum-Silhouette – bei allen 3 Jahreszeiten identisch!) |
+| **Die 3 Nächte (Extreme!)** | **1. Winter (`KW01`, `Jan/Feb 27`)** *(max. Sonnentiefe `~65°` → `~8–9 h` geschützt; Wetter-Backup bis `Feb 27`)*<br/>**2. Frühling (`KW12`, `~20.03.27`)** *(`42,8°` → Tagundnachtgleiche, deckt physikalisch auch den Herbst ab!)*<br/>**3. Sommer (`KW25`, `~21.06.27`)** *(`19,4°` → **Worst Case**, `500–1.002 km` die ganze Nacht beleuchtet!)* |
+| **Bedingung / Mond** | **`50%` OK** *(Satelliten sind `2–6 mag` hell und auch bei Halbmond sauber zählbar; kein `0%`-Leermond nötig!)* |
+| **Setup & Brennweite** | **`Sony A7R VI` + `14–24 mm` (`f/1.8–f/2.8`)**, festes Stativ, **keine** Nachführung nötig *(Kauf-Tipp: dasselbe Weitwinkel wie `EKLIPTIK`!)* |
+| **Aufnahme-Sequenz** | **Pro Nacht `2,5–3 h` Dauer-Serie** ab Dämmerung Richtung Mitternacht: **`300–360 × 30 s`** *(lückenlos, `32 s`-Intervall)* **oder** **`~180–210 × 30 s`** *(`60 s`-Intervall = `30 s` Pause, halber Speicherbedarf)*; `ISO 800–1600`, `RAW`, `Long Exposure NR = AUS`, `IBIS = AUS` |
+| **Zeitaufwand / Nacht** | **`~3,5 h` pro Nacht × `3` Nächte** *(gesamt **`~10,5 h` brutto**; `~30 min` Aufbau + `2,5–3 h` Serie)* |
+| **Publikation** | **`Aug 2027`** *(`2 Mon.` Puffer nach `KW25` Jun 27; alternativ `Sep 27`, falls `SOFI27` geschoben wird)* |
+| **Beifang-Bonus** | Aussortierte `Vixen`-Subs mit Satellitenspuren aus **`POLARIS` / `GRUEN` / `KREBS`** als Teleskop-Gegenbeispiel mitnehmen *(0 extra Aufwand!)* |
+| **Auswertung / Tool** | **ASTAP** (WCS auf 1 Frame) + **Python-Skript** (Flugzeuge rausfiltern, echte `2027`-Rate messen, **`2035` (`100k`)** & **`2040` (`1 Mio.`)** auf dasselbe Foto simulieren) |
+| **Wichtig** | **Flugzeuge nicht mitzählen!** Blinkende/gestrichelte Spuren (Positionslichter) und parallele Doppelspuren sauber aussortieren – nur echte, durchgehende Satellitenstriche zählen! |

@@ -1,0 +1,147 @@
+---
+title: "BARNARD1 · Kann man einen Stern wandern sehen?"
+subtitle: "Teleskop-Episode (Barnards Stern): Eigenbewegung über 7 Monate (Mär–Okt), ~7,0 Pixel Versatz und die Frage, wer sich eigentlich bewegt"
+updated: "2026-12-24"
+episode: 3
+status: "In Erarbeitung"
+tags: [projekte, episode-03, barnards-stern, eigenbewegung, astrometrie, teleskop]
+---
+
+<YouTubePreview
+  name="ep03-thumbnail.png"
+  title="Kann man einen Stern wandern sehen?"
+  duration="11:20"
+  channel="AstroNotizen"
+/>
+
+<Summary
+  title="Episoden-Steckbrief (BARNARD1)"
+  keyPoints={[
+    "YouTube-Titel (35 Zeichen): 'Kann man einen Stern wandern sehen?' · Thumbnail-Text: 'BARNARDS STERN · Test: 1 Sommer.'",
+    "Setup: Vixen SD115SII ohne Reducer (~890 mm, 0,87\"/px, R-Filter), 4 kurze Epochen à ~1 h brutto zwischen März und Oktober 2027 → ~7,0 Pixel Versatz (und gleichzeitig Basis-Extreme für BARNARD2!).",
+    "Konflikt (Akt 3): Wie beweist man, dass sich der STERN bewegt – und nicht Kamera, Montierung oder Optik? Antwort: 30 ferne Referenzsterne als unbestechliche Zeugen."
+  ]}
+>
+  <strong>Episode 1 von 2 zu Barnards Stern.</strong> BARNARD1 ist in sich abgeschlossen: Sie beweist die Eigenbewegung mit eigenen Daten in einem Sommer. Ein kleiner, unerklärter Seitwärts-Rest in den Daten wird ganz am Ende als leiser Epilog angedeutet und in <a href="/notes/04-projekte/barnard2/">BARNARD2 · Warum dieser Stern eine Kurve fliegt</a> nach 1,5 Jahren Messreihe aufgelöst.
+</Summary>
+
+## 1. Rahmen & Verpackung
+
+| Feld | Inhalt |
+| --- | --- |
+| **Episode / YouTube-Titel** | `BARNARD1:` **Kann man einen Stern wandern sehen?** *(35 Zeichen)* |
+| **Status** | `In Erarbeitung` |
+| **Ziel-Länge** | `10–12 Minuten` |
+| **Ziel-Veröffentlichung** | `Nov 2027` (`1 Mon.` Puffer nach `KW40`) |
+| **Setup** | `Vixen` ohne Reducer (`~890 mm`, `0,87"/px`, **`R`-Filter**, N.I.N.A., ASTAP) + `Sony A7R VI` für Camper- & Nacht-Atmo |
+| **Mitspieler** | Vertraute Person aus dem Umfeld (Wette im Juni, Auflösung im Herbst) |
+| **Fenster** | **Option A:** `KW10` (März) bis `KW40` (Oktober) 2027 – 7 Monate = **`~7,0 px`** (Schlangenträger, $\delta \approx +4{,}7^\circ$) |
+
+### Titel, Bildtext & Bild (Entwurf)
+- **Titel:** **`Kann man einen Stern wandern sehen?`** stellt die Frage.
+- **Bildtext:** **`Test: 1 Sommer.`** betont das offene Experiment und die überraschend kurze Zeitspanne, ohne die Frage direkt zu spoilern. Das Eyebrow `BARNARDS STERN` gibt Suchenden und Hobby-Astronomen den Anker.
+- **Bild (Entwurf):** Ruhiges Sternfeld, ein unscheinbarer rötlicher Stern links mit Goldring. Eine große goldene **Zoom-Lupe** mit **Pixelraster** zeigt die Position im **Mai** (gestrichelter Geist) und im **September** (leuchtender Stern), verbunden durch einen goldenen Pfeil über ~4 Kästchen. Klein: `1 KÄSTCHEN = 1 PIXEL`.
+  - *Ehrlichkeit:* Der Versatz im Raster ist massstabsgetreu (Mai → Sept. ≈ 4 px; in 6 Monaten ≈ 6,0 px).
+  - *Upgrade nach Dreh:* Hintergrund durch das eigene Teleskopfeld ersetzen (oder Camper + Teleskop im warmen Licht links, Lupe rechts im Himmel).
+  - Generator: `thumbnails/ep03-barnards-stern.json` → `npm run thumbnail -- thumbnails/ep03-barnards-stern.json`
+
+---
+
+## 2. Physikalischer Kern & Messdesign
+
+### 2.1 Barnards Stern (GJ 699)
+- Roter Zwerg M4V im Schlangenträger, $m_V \approx 9{,}5\;\text{mag}$, $\alpha = 17^\text{h}57^\text{m}48{,}5^\text{s}$, $\delta = +04^\circ41'36''$ (J2000).
+- Entfernung $d \approx 1{,}83\;\text{pc} \approx 5{,}96\;\text{Lj}$.
+- **Grösste Eigenbewegung am ganzen Himmel**, fast genau nach Norden ($\text{PA} \approx 356^\circ$):
+
+$$\mu \approx 10{,}4''/\text{Jahr} \quad\Rightarrow\quad \frac{10{,}4''}{0{,}87''/\text{px}} \approx 12\;\text{px/Jahr}$$
+
+### 2.2 Was misst unser Setup in einem Sommer?
+
+| Zeitraum | Versatz | Auf dem Sensor (`0,87"/px`) |
+| --- | --- | --- |
+| 1 Monat | $\approx 0{,}87''$ | $\approx 1\;\text{px}$ |
+| Mai → Sept. (4 Mon.) | $\approx 3{,}5''$ | $\approx 4\;\text{px}$ |
+| Mai → Okt. (5 Mon.) | $\approx 4{,}33''$ | $\approx 5{,}0\;\text{px}$ |
+| **6 Monate (Halbjahr)** | **$\approx 5{,}20''$** | **$\approx 6{,}0\;\text{px}$** *(+ max. $1{,}26\;\text{px}$ Parallaxe quer)* |
+
+Mit Subpixel-Zentroiden ($\sigma \approx 0{,}05\text{–}0{,}1\;\text{px}$ pro Epoche bei 40–60 gestackten Frames) ist schon der Mai→Juni-Schritt signifikant. Mai → Sept. ist im Blink-Vergleich **mit blossem Auge** sichtbar.
+
+### 2.3 Der Konflikt: Wer bewegt sich wirklich?
+Zwischen den Epochen ändern sich Kamera-Rotation, Fokus, Temperatur, Seeing und die Höhe über dem Horizont. Ein Skeptiker kann sagen: „Dein Teleskop hat sich verschoben, nicht der Stern.“
+
+**Lösung:** relative Astrometrie.
+1. ASTAP löst jede Epoche (WCS) und richtet alle Bilder auf die **Hintergrundsterne** aus.
+2. Rund 30 ferne Referenzsterne (typisch Hunderte bis Tausende Lichtjahre entfernt) bleiben auf $< 0{,}1\;\text{px}$ genau stehen. Sie sind die **Zeugen**.
+3. Nur Barnards Stern wandert, und zwar in die von Gaia vorhergesagte Richtung und um den vorhergesagten Betrag.
+
+### 2.4 Der leise Rest (Brücke zu `BARNARD2`)
+Legt man eine Gerade durch die Epochen (`KW10`–`KW40`), bleibt ein kleiner seitlicher Rest von einigen Zehntel Pixeln. In `BARNARD1` wird er **nicht** erklärt, nur bemerkt. Er ist die Parallaxe und das Thema von `BARNARD2`.
+
+### 2.5 Benötigte Vektor-Animationen
+1. **Blink-Vergleich** Mai ↔ Sept. mit Zoom-Lupe und Pixelraster (identisch zum Thumbnail-Motiv).
+2. **Zeugen-Animation:** feine Goldringe um 30 Referenzsterne, alle mit `Δ = 0,0 px`, nur Barnards Stern mit Pfeil.
+3. **Massstab:** Auto an der Leitplanke vs. Flugzeug am Horizont, also warum nahe Sterne schneller über den Himmel ziehen.
+
+---
+
+## 3. 5-Akt-Skript-Gerüst (Ziel: 10–12 Min.)
+
+### Akt 1 – Der Haken (`0:00 – 1:00`)
+- **Ort:** Warmer Juni-Abend, du lädst das Teleskop in den VW California.
+- **Dialog:**
+  - *Mitspieler:* „Was ist heute dran, eine Galaxie?“
+  - *Ich:* „Nein. Ein einziger, ganz unscheinbarer Punkt.“ (zeigt aufs Tablet)
+  - *Ich:* „Ich wette mit dir, dass er bis September nicht mehr dort ist, wo ich ihn heute Nacht fotografiere.“
+  - *Mitspieler:* „Sterne bewegen sich doch nicht. Darum heissen sie ja Fixsterne.“
+  - *Ich:* „Genau darum geht die Wette.“
+
+### Akt 2 – Die Mission (`1:00 – 3:00`)
+- **Messziel:** Barnards Stern in 3–4 Epochen zwischen Mai und Oktober fotografieren und die Bewegung in Pixeln messen. Vorhersage: ~4–5 Pixel.
+- **Rahmenhandlung:** Fahrt, Hund, Aufbau, Teleskop schwenkt in den Schlangenträger. Kurze Sessions (20–30 Min.) reichen, weil der Stern hell genug ist.
+- **Epochen-Montage:** Jahreszeitenwechsel sichtbar machen (Juni: grünes Gras, T-Shirt; September: Jacke, Tau, früherer Sonnenuntergang).
+
+### Akt 3 – Der Konflikt (`3:00 – 6:30`)
+- **Erster Blick im Camper:** Mai- und September-Bild nebeneinander. Alles ist verdreht, anders hell, anders scharf. Man sieht erst einmal **gar nichts**.
+- **Der Skeptiker-Einwand:** Der Mitspieler (oder du selbst): „Und woher weisst du, dass sich nicht einfach dein Teleskop verschoben hat?“
+- **Stolperstein:** Kamera-Rotation, Bildfeldverzerrung, Seeing. Jede davon ist allein grösser als ein Pixel.
+- **Denkpause (6–8 s):** Surrende Montierung, Hund, Kaffee.
+
+### Akt 4 – Erklärung & Messung (`6:30 – 10:00`)
+- **Schritt 1 – Zeugen befragen:** ASTAP richtet alle Epochen an 30 fernen Sternen aus. Goldene Ringe: alle stehen still.
+- **Schritt 2 – Der Blink:** Zoom-Lupe mit Pixelraster. Barnards Stern springt um ~4 Kästchen nach Norden.
+- **Schritt 3 – Warum gerade er?** 5,96 Lichtjahre nah und ~140 km/s schnell. Alle Sterne bewegen sich, aber nur die nahen und schnellen sieht man so früh.
+- **Messwert vs. Gaia:** eigene `"/Jahr` neben dem Katalogwert.
+
+### Akt 5 – Auflösung (`10:00 – 11:30`)
+- **Wette eingelöst:** Zurück beim Mitspieler mit dem Blink auf dem Tablet. Echte Reaktion.
+- **Schlussgedanke:** „Fixsterne“ heissen nur so, weil ein Menschenleben zu kurz ist. Wer zweimal genau hinschaut, sieht: Da oben steht nichts still.
+- **Epilog (letzte 15 s, leise):** „Eigentlich war ich fertig. Aber ein winziges Detail in den Daten passt nicht. Er weicht ein kleines bisschen zur Seite aus. Ich messe weiter.“ → Brücke zu `BARNARD2`.
+
+---
+
+## 4. Bildmaterial & Aufnahme-Plan *(Option A · Standard-Format)*
+
+| Feld | Vorgabe für `BARNARD1` |
+| --- | --- |
+| **Ziel / Koordinaten** | **Barnards Stern (GJ 699)** · `RA 17:57:48.5`, `Dec +04:41:36` (`9,5 mag`, roter Zwerg M4V, `~10,4″/Jahr` ≈ `12 px/Jahr`) |
+| **Die 4 Epochen (Option A)** | **E1 · `KW10` (Mär 27):** Morgenhimmel `~05:15 MEZ` (`~39°` Höhe) – Start + 1. Parallaxen-Extrem (`BARNARD2`)<br/>**E2 · `KW22` (Jun 27):** Mitternacht (`47,5°` Maximalhöhe) – `~3,0 px` Versatz + Akt-1-Wette<br/>**E3 · `KW33` (Aug 27):** Abend `~21:30 MESZ` (`47,5°` Maximalhöhe) – `~5,3 px`, **kein Tarifa-Konflikt (`KW31`)**<br/>**E4 · `KW42` (Okt 27):** Abend `~20:00 MESZ` (`~37°` Höhe, nach Sardinien-Ferien) – **`~7,4 px` Gesamtversatz** + 2. Parallaxen-Extrem (`BARNARD2`) |
+| **Bedingung / Mond** | **`100%` Vollmond OK!** *(Bei `9,5 mag` im `R`-Filter völlig problemlos – spart Neumondnächte für Deep-Sky)* |
+| **Location** | **`Zuhause / Garten`** *(kein dunkler Alpenpass nötig; freier Südhorizont ab `~35°` reicht)* |
+| **Setup & Filter** | **`Vixen` ohne Reducer** (`890 mm`, `0,87″/px`) + `ASI6200MM Pro` + **strikt `R`-Filter** *(eliminiert chromatische atmosphärische Dispersion bei `39°` Höhe auf `< 0,01–0,02 px`!)* |
+| **Sequenz je Epoche** | **`60 × 30 s`** (`30 min` Belichtung, `Gain 0`, **nicht sättigen!**), identisches Zielzentrum & möglichst gleicher Kamerawinkel, NTP-Zeitstempel (`DATE-OBS`), aktuelle Flats/Darks |
+| **Zeitaufwand** | **`~1,0 h` brutto × `4` Epochen** = **`4,0 h` gesamt** |
+
+### Film-Shots
+- [ ] Akt-1-Wette (Juni, warmes Licht am Camper)
+- [ ] Jahreszeiten-Kontrast für die Epochen-Montage
+- [ ] Camper-O-Ton beim ersten Blink
+- [ ] 30 s Atmo, Denkpausen (Hund, Kaffee, Montierung)
+
+---
+
+## 5. Nachbereitung & Messwerte *(nach den Epochen ausfüllen)*
+- *Epochen (Datum, HFR, Frames):* …
+- *Versatz Barnards Stern (px / ″) vs. Gaia:* …
+- *Streuung der Referenzsterne (px):* …
+- *Seitlicher Rest zur Geraden (→ `BARNARD2`):* …

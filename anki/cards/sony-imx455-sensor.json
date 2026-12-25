@@ -1,0 +1,35 @@
+{
+  "page": "sony-imx455-sensor",
+  "cards": [
+    {
+      "id": "specs-core",
+      "tags": ["sensor", "specs"],
+      "front": "What are the key physical & readout specifications of the monochrome <b>Sony IMX455</b> sensor (format, pixel pitch, ADC)?",
+      "back": "<ul><li><b>Format:</b> 35 mm full-frame (36.0 × 24.0 mm, 43.3 mm diagonal), 9576 × 6388 px (~61.2 MP)</li><li><b>Pixel pitch:</b> 3.76 µm square BSI pixels</li><li><b>ADC:</b> Native 16-bit column-parallel readout (0–65,535 ADU)</li><li><b>Dark current:</b> ~0.002 e⁻/px/s at −10 °C, zero amp glow</li></ul>"
+    },
+    {
+      "id": "plate-scale",
+      "tags": ["formula", "optics"],
+      "front": "Give the formula for angular pixel plate scale \\(\\theta_{\\text{px}}\\) from pixel pitch \\(p\\) (µm) and focal length \\(f\\) (mm).",
+      "back": "\\[\\theta_{\\text{px}} = 206.265 \\cdot \\frac{p}{f} \\quad [\\text{arcsec/px}]\\]<br>For the IMX455 (\\(p = 3.76\\,\\mu\\text{m}\\)) at \\(f = 1000\\,\\text{mm}\\): \\(\\theta_{\\text{px}} \\approx 0.78''/\\text{px}\\)."
+    },
+    {
+      "id": "dual-conversion-gain",
+      "tags": ["concept", "sensor"],
+      "front": "How does <b>Dual Conversion Gain (LCG vs. HCG)</b> work on the Sony IMX455, and when is each mode preferred?",
+      "back": "The pixel's floating-diffusion capacitance switches between two states:<br><ul><li><b>LCG (Gain 0):</b> ~51,400 e⁻ full well, ~3.5 e⁻ read noise — best for broadband (LRGB) under bright skies or high-contrast targets.</li><li><b>HCG (e.g. Gain 100 on ASI6200):</b> ~15–20 ke⁻ full well, read noise drops sharply to ~1.5 e⁻ — ideal for narrowband and dark skies.</li></ul>"
+    },
+    {
+      "id": "dynamic-range",
+      "tags": ["formula", "sensor"],
+      "front": "How is sensor <b>Dynamic Range</b> in photographic stops defined mathematically?",
+      "back": "\\[\\mathrm{DR}_{\\text{stops}} = \\log_2\\!\\left(\\frac{N_{\\mathrm{FW}}}{\\sigma_{\\mathrm{read}}}\\right)\\]<br>Where \\(N_{\\mathrm{FW}}\\) is full-well capacity (e⁻) and \\(\\sigma_{\\mathrm{read}}\\) is RMS readout noise (e⁻). On the IMX455, both LCG and HCG preserve ~13.4–14 stops."
+    },
+    {
+      "id": "detector-snr",
+      "tags": ["formula", "snr"],
+      "front": "Write the standard point-source CCD/CMOS <b>Signal-to-Noise Ratio</b> equation over an aperture of \\(n_{\\text{px}}\\) pixels.",
+      "back": "\\[\\mathrm{SNR} = \\frac{S}{\\sqrt{S + n_{\\text{px}}\\left(B_{\\text{sky}} + I_{\\text{dark}}\\,t_{\\text{exp}} + \\sigma_{\\text{read}}^2\\right)}}\\]<br>\\(S\\): source signal (e⁻), \\(B_{\\text{sky}}\\): sky background per pixel (e⁻), \\(I_{\\text{dark}}\\): dark current (e⁻/px/s), \\(\\sigma_{\\text{read}}\\): read noise (e⁻)."
+    }
+  ]
+}

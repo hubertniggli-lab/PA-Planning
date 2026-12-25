@@ -1,0 +1,150 @@
+---
+title: "BARNARD2 · Warum dieser Stern eine Kurve fliegt"
+subtitle: "Langzeit-Episode (Barnards Stern): 1,5 Jahre Messreihe, die Schlangenlinie der Parallaxe und die Entfernung zu einem Stern aus eigenen Bildern"
+updated: "2026-12-21"
+episode: 4
+status: "Idee"
+tags: [projekte, episode-04, barnards-stern, parallaxe, eigenbewegung, astrometrie, langzeitmessung]
+---
+
+<YouTubePreview
+  name="ep04-thumbnail.png"
+  title="Warum dieser Stern eine Kurve fliegt"
+  duration="12:40"
+  channel="AstroNotizen"
+/>
+
+<Summary
+  title="Episoden-Steckbrief (BARNARD2)"
+  keyPoints={[
+    "YouTube-Titel (36 Zeichen): 'Warum dieser Stern eine Kurve fliegt' · Thumbnail-Text: 'BARNARDS STERN · Kein Messfehler.'",
+    "Messreihe: 6–8 Epochen von März 2027 bis September 2028 → ~18 px Vorwärtsbewegung mit ±0,6 px seitlicher Schlangenlinie.",
+    "Auflösung: Nicht der Stern macht die Kurve, sondern die Erde auf ihrer Bahn um die Sonne. Aus der Amplitude folgt direkt die Entfernung (~6 Lichtjahre)."
+  ]}
+>
+  <strong>Episode 2 von 2 zu Barnards Stern</strong> und das erste Flaggschiff-Langzeitprojekt des Kanals. Sie baut auf den Epochen von <a href="/notes/04-projekte/barnard1/">BARNARD1 · Kann man einen Stern wandern sehen?</a> auf, muss aber auch für neue Zuschauer ohne Vorwissen funktionieren.
+</Summary>
+
+## 1. Rahmen & Verpackung
+
+| Feld | Inhalt |
+| --- | --- |
+| **Episode / YouTube-Titel** | `BARNARD2:` **Warum dieser Stern eine Kurve fliegt** *(36 Zeichen)* |
+| **Status** | `Idee` *(Langzeit-Messreihe startet Frühling 2027)* |
+| **Ziel-Länge** | `11–14 Minuten` |
+| **Ziel-Veröffentlichung** | Spätherbst 2028 |
+| **Setup** | Deep-Sky-Teleskop (`~890 mm`, `0,87"/px`, N.I.N.A., ASTAP) |
+| **Mitspieler** | Gleiche Person wie in `BARNARD1` (Wiedererkennung), später optional Experte einer Sternwarte |
+
+### Titel, Bildtext & Bild
+- **Titel:** **`Warum dieser Stern eine Kurve fliegt`** behauptet eine Anomalie und weckt die Warum-Frage.
+- **Bildtext:** **`Kein Messfehler.`** schliesst die naheliegende Skeptiker-Erklärung aus und macht die Anomalie ernst. Eyebrow: `BARNARDS STERN`.
+- **Bild:** Die Positionen des Sterns aus mehreren Epochen auf einer **sichtbaren Schlangenlinie**, daneben die **gerade** Linie, die man erwarten würde. Der Stern verfehlt die Gerade sichtbar.
+
+> **Achtung:** Der Thumbnail-Entwurf basiert auf der Grafik des Princeton Astronomy Club (siehe Abb. 1) und dient **nur der Planung**. Für die Veröffentlichung wird er durch eine Darstellung aus **eigenen Messdaten** ersetzt (Urheberrecht). Generator: `thumbnails/ep04-barnard-kurve.json`.
+
+### Visuelle Referenz
+
+<InlineImage
+  name="Barnard_Schlangenlinie.png"
+  alt="Gestapelte, zehnfach hochgerechnete Aufnahme von Barnards Stern aus drei Nächten über 15 Monate mit Parallaxen-Fit (gelb) und heliozentrischer Geraden (cyan)"
+  figure={1}
+  caption="Barnards Stern in drei Nächten über 15 Monate (2012-06-21, 2013-06-06, 2013-09-05). Die Bilder wurden an den Hintergrundsternen ausgerichtet und gestapelt. Gelb: bester Fit inklusive Parallaxe, cyan: rein heliozentrische (gerade) Eigenbewegung. Genau diese Schlangenlinie wollen wir mit eigenen Daten zeigen."
+  credit="Princeton Astronomy Club"
+  source="https://princetonastronomy.com/2013/10/01/observing-barnards-star/"
+/>
+
+---
+
+## 2. Physikalischer Kern & Messdesign
+
+### 2.1 Zwei Bewegungen überlagert
+1. **Eigenbewegung** (geradlinig, fast genau nach Norden):
+
+$$\mu \approx 10{,}4''/\text{Jahr} \approx 12\;\text{px/Jahr}$$
+
+2. **Jährliche Parallaxe** (periodisch, 1 Jahr): Die Erde läuft auf einer Bahn mit $1\;\text{AE}$ Radius um die Sonne. Von dort sieht man den nahen Stern vor dem fernen Hintergrund leicht hin- und herpendeln:
+
+$$\pi = \frac{1\;\text{AE}}{d} \approx 0{,}547'' \quad\Rightarrow\quad 2\pi \approx 1{,}09'' \approx 1{,}26\;\text{px (Spitze-Spitze)}$$
+
+Barnards Stern liegt nahe der Ekliptik (ekliptikale Länge $\lambda \approx 269^\circ$, Breite $\beta \approx +28^\circ$). Die Parallaxen-Ellipse hat daher eine Halbachse von $\pi \approx 0{,}55''$ in Ost-West-Richtung und $\pi \sin\beta \approx 0{,}26''$ in Nord-Süd-Richtung. Weil die Eigenbewegung nach Norden zeigt, wirkt die Ost-West-Pendelung **quer zur Flugbahn**. So entsteht die Schlangenlinie.
+
+### 2.2 Zeitliche Struktur
+- **Maximale seitliche Auslenkung:** um **März** und um **September** (Sonne ±90° vom Stern), jeweils in entgegengesetzte Richtungen.
+- **Nulldurchgänge:** um **Juni** (Opposition, beste Sichtbarkeit) und um Dezember (Konjunktion, nicht beobachtbar).
+- Über **1,5 Jahre** (März 2027 → September 2028) entstehen **vier Extrempunkte**: ~18 px vorwärts mit ±0,63 px seitlich.
+
+### 2.3 Messbarkeit
+- Zentroid-Genauigkeit pro Epoche (40–60 gestackte Frames, relative Astrometrie gegen ~30 Referenzsterne): $\sigma \approx 0{,}05\text{–}0{,}1\;\text{px}$.
+- Amplitude $\pm 0{,}63\;\text{px}$ → pro Extrempunkt **6–12 σ**. Über 6–8 Epochen gefittet ergibt sich ein Parallaxen-Nachweis mit **> 15 σ**.
+- **Fit-Modell** (pro Epoche $t_i$): Position = Startpunkt + $\mu \cdot t_i$ + $\pi \cdot \vec{P}(t_i)$. $\vec{P}$ ist der bekannte Parallaxenfaktor aus der Erdbahn. Freie Parameter: Startpunkt, $\mu_\alpha$, $\mu_\delta$, $\pi$.
+- **Ergebnis:** $d = 1/\pi$, mit Fehlerbalken. Ziel: $\pi$ auf ±10 % genau, also Entfernung $6 \pm 0{,}6\;\text{Lj}$.
+
+### 2.4 Störeffekte (Akt-3-Material)
+- **Differentielle Refraktion** (anders hoch am Himmel im März-Morgen vs. Juni-Mitternacht vs. September-Abend): Barnards Stern ist rot, die Referenzsterne im Mittel blauer. Die Farbabhängigkeit verschiebt die Position. Gegenmittel: Aufnahmen nahe Meridian, `R`- oder `I`-Filter, Farbterm im Fit.
+- **Bildfeldverzerrung:** Referenzsterne nahe am Ziel wählen, Polynom-WCS in ASTAP.
+- **Seeing / Fokus:** viele kurze Subframes stacken, HFR-Kriterium.
+
+### 2.5 Benötigte Vektor-Animationen
+1. **Die Gerade, die nicht passt:** gestrichelte Gerade durch die Epochen, Punkte weichen sichtbar ab.
+2. **Draufsicht Sonnensystem:** Erde an 4 Positionen (März, Juni, Sept., Dez.), Sichtlinien zum nahen Stern vor fernem Hintergrund. Daumen-Trick (Daumen abwechselnd mit linkem/rechtem Auge anpeilen) als Alltagsanalogie.
+3. **Überlagerung:** Gerade + Ellipse = Schlangenlinie, Schritt für Schritt aufgebaut.
+4. **Von Pixeln zu Lichtjahren:** $0{,}63\;\text{px} \to 0{,}55'' \to 1{,}83\;\text{pc} \to 6\;\text{Lj}$.
+
+---
+
+## 3. 5-Akt-Skript-Gerüst (Ziel: 11–14 Min.)
+
+### Akt 1 – Der Haken (`0:00 – 1:00`)
+- **Ort:** Warmes Licht im Camper, Laptop.
+- *Ich (stirnrunzelnd):* „Ich habe eineinhalb Jahre lang denselben Stern fotografiert, den schnellsten am ganzen Himmel. Er bewegt sich, das war klar. Aber schau mal genau hin.“
+- Zoom auf die Punkte, die nicht auf der Geraden liegen.
+- *Ich:* „Er fliegt nicht geradeaus. Entweder stimmt etwas mit meinem Teleskop nicht, oder wir sehen gerade etwas viel Grösseres.“
+
+### Akt 2 – Die Mission (`1:00 – 3:00`)
+- Rückblende in 20 Sekunden: Wette und Sommer-Messung aus EP 03 (funktioniert auch ohne EP 03).
+- **Neue Mission:** Herausfinden, ob die Kurve echt ist. Dafür braucht es mehr Epochen, auch im unbequemen März-Morgen und im Herbst.
+- Rahmenhandlung: kalter März-Morgen vor der Dämmerung, Hund in Decke, VW California mit beschlagenen Scheiben.
+
+### Akt 3 – Der Konflikt (`3:00 – 7:00`)
+- **Ernsthafte Fehlersuche:** Ist es Refraktion (anderer Höhenwinkel)? Verzerrung? Die Farbe des roten Sterns?
+- Jede Hypothese wird geprüft und reicht nicht: Die Abweichung hat ein **Muster mit einem Jahr Periode**.
+- *Schlüsselsatz:* „Ein Messfehler wäre zufällig. Das hier ist ein Rhythmus.“
+- **Denkpause:** Sternenhimmel, Montierung, Hund.
+
+### Akt 4 – Erklärung & Messung (`7:00 – 11:30`)
+- **Schritt 1 – Daumen-Trick:** Daumen vor dem Gesicht, linkes/rechtes Auge abwechselnd. Der Daumen springt vor dem Hintergrund.
+- **Schritt 2 – Die Erde als Augenpaar:** März und September liegen 300 Mio. km auseinander. Draufsicht-Animation.
+- **Schritt 3 – Überlagerung:** Gerade Eigenbewegung + jährliche Pendelung = Schlangenlinie, live über den eigenen Messpunkten aufgebaut.
+- **Schritt 4 – Entfernung:** Aus $0{,}55''$ folgt $d \approx 6\;\text{Lj}$, gemessen mit eigenem Teleskop vom Campingplatz aus. Vergleich mit Gaia.
+
+### Akt 5 – Auflösung (`11:30 – 13:30`)
+- **Rückkehr zum Mitspieler** aus EP 03: „Erinnerst du dich an die Wette? Es geht weiter.“
+- **Schlussgedanke:** Die Kurve gehört gar nicht dem Stern. Sie ist der Fingerabdruck unserer eigenen Reise um die Sonne, geschrieben in einen Punkt sechs Lichtjahre entfernt.
+- *Historischer Anker (1 Satz):* Friedrich Bessel gelang 1838 mit genau dieser Methode die erste Sternentfernung überhaupt.
+
+---
+
+## 4. Mess-Plan (Langzeit)
+
+| Epoche | Zeitfenster | Rolle in der Kurve | Sichtbarkeit |
+| --- | --- | --- | --- |
+| E1 | März 2027 | Extrem A | Morgenhimmel vor Dämmerung |
+| E2 | Mai 2027 | Übergang | Morgen / 2. Nachthälfte |
+| E3 | Juni 2027 | Nulldurchgang | Kulmination um Mitternacht |
+| E4 | Ende Sept. 2027 | Extrem B | Abendhimmel |
+| E5 | März 2028 | Extrem A | Morgenhimmel |
+| E6 | Juni 2028 | Nulldurchgang | Mitternacht |
+| E7 | Ende Sept. 2028 | Extrem B | Abendhimmel |
+
+- E2–E4 werden zusammen mit **EP 03** gewonnen.
+- Pro Epoche lieber 2 Nächte einplanen (Wetter-Backup).
+- Aufnahmeparameter wie in EP 03 (`L`/`R`, 15–30 s Subs, 40–60 Frames, NTP-Zeit, gleiches Zielzentrum).
+
+---
+
+## 5. Nachbereitung & Messwerte *(laufend ausfüllen)*
+- *Epochen-Log (Datum, Höhe, HFR, Frames):* …
+- *Fit-Ergebnis $\mu_\alpha$, $\mu_\delta$, $\pi$ (± σ):* …
+- *Abgeleitete Entfernung vs. Gaia:* …
+- *Thumbnail aus eigenen Daten erstellt:* …

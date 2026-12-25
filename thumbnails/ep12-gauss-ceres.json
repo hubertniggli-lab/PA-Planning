@@ -1,0 +1,34 @@
+{
+  "episode": "EP 12",
+  "output": "src/assets/images/ep12-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "syntheticStarfield": {
+    "seed": 18010101,
+    "starCount": 900
+  },
+  "vectors": {
+    "orbitArc": {
+      "cx": 826,
+      "cy": 348,
+      "rx": 312,
+      "ry": 186,
+      "rotateDeg": -18,
+      "arcStartDeg": -156,
+      "arcEndDeg": -104,
+      "pointDegs": [-154, -129, -104],
+      "predictDeg": 16
+    }
+  },
+  "text": {
+    "position": "bottom-left",
+    "x": 76,
+    "y": 566,
+    "size": 76,
+    "lineHeight": 82,
+    "eyebrow": "GAUSS · 1801",
+    "eyebrowSize": 36,
+    "line1": "3 Punkte",
+    "line2": "reichen?"
+  }
+}

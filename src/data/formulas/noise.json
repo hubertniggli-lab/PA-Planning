@@ -1,0 +1,56 @@
+{
+  "page": "noise",
+  "formulas": [
+    {
+      "id": "poisson-shot-noise",
+      "title": "Photon Shot Noise",
+      "latex": "\\sigma_{\\text{shot}} = \\sqrt{N}",
+      "note": "Arises directly from the discrete quantum arrival statistics of photons following a Poisson distribution.",
+      "variables": [
+        {
+          "symbol": "\\sigma_{\\text{shot}}",
+          "meaning": "Standard deviation of photon arrival fluctuations",
+          "unit": "\\text{e}^-"
+        },
+        {
+          "symbol": "N",
+          "meaning": "Mean number of detected photoelectrons",
+          "unit": "\\text{e}^-"
+        }
+      ]
+    },
+    {
+      "id": "quadrature-noise",
+      "title": "Total Noise Added in Quadrature",
+      "latex": "\\sigma_{\\text{total}} = \\sqrt{\\sigma_{\\text{shot}}^2 + \\sigma_{\\text{sky}}^2 + \\sigma_{\\text{dark}}^2 + \\sigma_{\\text{read}}^2}",
+      "note": "Independent stochastic noise components combine by summing their variances rather than their amplitudes.",
+      "variables": [
+        {
+          "symbol": "\\sigma_{\\text{total}}",
+          "meaning": "Combined RMS noise per pixel",
+          "unit": "\\text{e}^-"
+        },
+        {
+          "symbol": "\\sigma_{\\text{shot}}",
+          "meaning": "Target signal shot noise",
+          "unit": "\\text{e}^-"
+        },
+        {
+          "symbol": "\\sigma_{\\text{sky}}",
+          "meaning": "Sky background shot noise",
+          "unit": "\\text{e}^-"
+        },
+        {
+          "symbol": "\\sigma_{\\text{dark}}",
+          "meaning": "Dark current shot noise",
+          "unit": "\\text{e}^-"
+        },
+        {
+          "symbol": "\\sigma_{\\text{read}}",
+          "meaning": "Electronic amplifier and ADC readout noise",
+          "unit": "\\text{e}^-"
+        }
+      ]
+    }
+  ]
+}

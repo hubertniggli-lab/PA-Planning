@@ -1,0 +1,61 @@
+{
+  "episode": "EP 03",
+  "output": "src/assets/images/ep03-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "syntheticStarfield": {
+    "seed": 20270605,
+    "starCount": 1000,
+    "emptyZones": [
+      {
+        "x": 300,
+        "y": 210,
+        "r": 30
+      }
+    ],
+    "targetStar": {
+      "x": 300,
+      "y": 210,
+      "haloColor": "#ff9a4f",
+      "coreColor": "#ffe2bf"
+    }
+  },
+  "vectors": {
+    "loupe": {
+      "x": 900,
+      "y": 345,
+      "r": 255,
+      "cell": 48,
+      "labelSize": 32,
+      "source": {
+        "x": 300,
+        "y": 210,
+        "r": 30
+      },
+      "from": {
+        "x": 912,
+        "y": 441,
+        "label": "MAI",
+        "labelDx": 52
+      },
+      "to": {
+        "x": 900,
+        "y": 249,
+        "label": "SEPT.",
+        "labelDx": 66
+      },
+      "caption": "1 KÄSTCHEN = 1 PIXEL"
+    }
+  },
+  "text": {
+    "position": "bottom-left",
+    "x": 76,
+    "y": 556,
+    "size": 88,
+    "lineHeight": 92,
+    "eyebrow": "BARNARDS STERN",
+    "eyebrowSize": 36,
+    "line1": "Test:",
+    "line2": "1 Sommer."
+  }
+}

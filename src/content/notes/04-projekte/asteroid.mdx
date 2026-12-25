@@ -1,0 +1,56 @@
+---
+title: "ASTEROID · 300 Asteroiden in einem Bild – dank diesem Trick"
+subtitle: "In einem scheinbar leeren Sternfeld auf der Ekliptik marschieren hunderte Asteroiden im Gleichschritt – warum man sie im normalen Stack nicht sieht und wie Synthetic Tracking sie sichtbar macht"
+updated: "2026-12-24"
+episode: 9
+status: "Idee"
+tags: [projekte, asteroid, ekliptik, synthetic-tracking, vixen-red]
+---
+
+<YouTubePreview
+  name="ep25-thumbnail.png"
+  title="300 Asteroiden in einem Bild – dank diesem Trick"
+  duration="11:45"
+  channel="AstroNotizen"
+/>
+
+<Summary
+  title="Episoden-Steckbrief (ASTEROID)"
+  keyPoints={[
+    "Ziel: ~150–350+ Hauptgürtel-Asteroiden bis ~21,5 mag in EINEM einzigen 7,3 deg²-Feld (Vixen RED, 1 Neumondnacht).",
+    "Physik-Konflikt (Akt 3): Im normalen 4-h-Stack verschmieren alle schwachen Asteroiden über ~100 px und verschwinden im Rauschen.",
+    "Auflösung: Synthetic Tracking (Shift-and-Stack) + 2-Stufen-Animation der 'unsichtbaren Autobahn' über dem fixen Sternfeld."
+  ]}
+>
+  <strong>Leitfrage:</strong> Wie viele Asteroiden verstecken sich gleichzeitig in einem einzigen, scheinbar leeren Ausschnitt des Nachthimmels – und wie macht man einen unsichtbaren Strom aus hunderten Felsen mit dem eigenen Teleskop sichtbar?
+</Summary>
+
+## 1. Rahmen & Bedingungen
+
+| Feld | Inhalt |
+| --- | --- |
+| **Episode / Titel** | `ASTEROID:` **300 Asteroiden in einem Bild – dank diesem Trick** *(Arbeitstitel, Zahl nach echter Messung anpassen!)* |
+| **Thumbnail** | Eyebrow **`EKLIPTIK · 1 NACHT`** · Text **`Der unsichtbare Strom.`** |
+| **Status** | `Idee` *(geplant für `Sep 27`, direkt nach `OZON`)* |
+| **Bedingung** | **`0%` Leermond + Bortle 2** *(zwingend für `21,0–21,5 mag`!)* |
+| **Setup** | **`Vixen RED`** (`0,7×`-Reducer, `623 mm`, `f/5.4`, **`7,3 deg²`**, `1,24″/px`) + `ASI6200MM Pro` (`L`-Filter) |
+| **Ziel-Länge** | `~11:45` |
+
+## 2. 5-Akt-Übersicht
+
+- **Akt 1 · Haken:** Ein ruhiges, scheinbar leeres Sternfeld im Löwen/Jungfrau. Auf dem normalen 4-Stunden-Foto siehst du fast nichts – doch in Wirklichkeit ziehen in genau diesen 4 Stunden **hunderte Asteroiden** quer durchs Bild.
+- **Akt 2 · Mission:** **1 Neumondnacht** (`KW10`, `~08.03.2027`, Wetter-Backup `KW14`) unter Bortle 2 mit **`Vixen RED`** (`7,3 deg²`) exakt auf die **Ekliptik ($\beta = 0^\circ$) in Opposition** (weg von der Milchstrasse, Oppositionseffekt `+0,3–0,5 mag`) belichten: **`240–300 × 60 s` `L`-Filter**.
+- **Akt 3 · Konflikt:** Im normalen Sternen-Stack tauchen nur ein paar helle `15–17 mag`-Striche auf! Warum? Bei `~25–35″/h` Oppositions-Drift verschmiert jeder `20–21,5 mag`-Asteroid über `~100 Pixel` und ersäuft komplett im Hintergrundrauschen.
+- **Akt 4 · Messung (*Synthetic Tracking*):** Per `Tycho Tracker` oder eigenem Python-Skript alle `300` Frames mit der mittleren Oppositions-Drift (**Shift-and-Stack**) überlagern → plötzlich ploppen **~150–350+ scharfe Lichtpunkte** bis `~21,5 mag` aus dem Rauschen! Abgleich gegen `MPC` / `SkyBot` (Bonus: ist sogar ein unentdeckter Asteroid dabei?).
+- **Akt 5 · Auflösung (Die Animation!):** Über dem ruhigen, fixen Sternen-Stack schalten sich die Schichten nacheinander zu: erst die `~15` hellsten (echte Rolling-Window-Crops), dann alle bis `20 mag`, dann alle bis `21,5 mag` als feine goldene Punkte mit exakt ihrer gemessenen Geschwindigkeit – ein unsichtbarer Fluss im Gleichschritt entlang der Ekliptik, gekreuzt von wenigen steilen Ausreissern.
+
+## 3. Bildmaterial & Aufnahme-Plan *(Standard-Format)*
+
+| Feld | Vorgabe für `ASTEROID` |
+| --- | --- |
+| **Ziel-Region** | **Ekliptik ($\beta = 0^\circ$) exakt in Opposition** – **`KW10` (`~08.03.2027`)** im **Löwen / Jungfrau** (`RA ~11h 15m, Dec +5°`, `~47,5°` Höhe, **weit weg von der Milchstrasse!**) · *Wetter-Backup:* `KW14` (`~06.04.2027`, Jungfrau, `~37°` Höhe) |
+| **Bedingung / Mond** | **`0%` Leermond** + **Bortle 2** (`Alpen / Dunkel`) – zwingend für `21,0–21,5 mag`! |
+| **Setup & Orientierung** | **`Vixen RED`** (`0,7×`-Reducer, `623 mm`, `f/5.4`, `3,31° × 2,21°` = **`7,3 deg²`**, `1,24″/px`) · **Lange Sensorseite exakt entlang der Ekliptik** ausrichten! |
+| **Filter & Sequenz** | **Nur `L`-Filter:** **`240–300 × 60 s`** (`4–5 h` netto, **`Gain 100`**, Dithering alle 5 Frames) → in `60 s` wandert ein Asteroid nur `~0,5″ (< 0,4 px)` und bleibt punktscharf! |
+| **Zeitaufwand** | **`~5,0 h` brutto an `1` Nacht** (`KW10`, `6 Mon.` Puffer bis `Pub Sep 27`) |
+| **Auswertung & Animation** | **1.** Normaler Sternen-Stack (fixer Hintergrund) · **2.** `20–30 min` Rolling-Window-Stacks (echter Zeitraffer der helleren `15–19,5 mag`-Asteroiden) · **3.** Voller `4–5 h` **Shift-and-Stack** (`Tycho Tracker` / Python + `SkyBot`/`MPC`-Abgleich) · **4.** 2-Stufen-Animation in Python (`astropy` + `ffmpeg`) |

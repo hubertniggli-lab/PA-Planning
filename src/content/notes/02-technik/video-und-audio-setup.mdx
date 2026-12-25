@@ -1,0 +1,71 @@
+---
+title: "Video- und Audio-Setup"
+subtitle: "Schlanke, nacht-taugliche Dreh-Ausrüstung neben der Deep-Sky-Astrofotografie"
+updated: "2026-12-19"
+tags: [technik, video, audio, licht, astro-setup]
+---
+
+<Summary
+  title="Setup-Philosophie"
+  keyPoints={[
+    "So schlank wie möglich: Das Filmen darf die eigentliche astronomische Messung in der Nacht niemals ausbremsen.",
+    "Sony A7R VI als lichtstarke Hauptkamera + iPhone für spontane B-Roll; 32-Bit-Float Funkmikrofone verhindern Clipping ohne Auspegel-Stress.",
+    "Deterministische Astro-Basis: ~890 mm Brennweite, 0,87\"/px Auflösung, N.I.N.A. & ASTAP."
+  ]}
+>
+  Nachts bei Kälte zählt jede Minute. Die Video- und Audio-Ausrüstung ist deshalb bewusst <strong>kompakt, fehlertolerant und schnell einsatzbereit</strong> gewählt, sodass auch beim Solo-Dreh mit Hund und Teleskop verlässliches Material entsteht.
+</Summary>
+
+## 1. Video-Ausrüstung
+
+| Gerät | Rolle | Einsatzbereich & Vorteile |
+| --- | --- | --- |
+| **Sony A7R VI** + lichtstarkes Objektiv | A-Roll & Nachtaufnahmen | Hauptkamera für Interviews/Mitspieler, Camper-Studio, Low-Light-Aufnahmen am Teleskop und Zeitraffer |
+| **iPhone** | Spontane B-Roll | Schnelle Detailaufnahmen (Aufbau, Hund, Kaffee, Display-Blicke, Fahrt/Einladen), wenn die A1 II auf dem Stativ steht |
+| **Kompaktes Stativ / Klemme** | Stabilisierung | Fixe Einstellungen im VW California und ruhige Nacht-Totale ohne Umbau-Aufwand |
+
+### Praktische Kamera-Richtlinien für die Nacht
+- **Konstantes Bildprofil:** Einheitlicher Weißabgleich pro Szene (draußen kühl ~`4000–4500 K`, im Camper warm ~`3200–3600 K`), um den Warm-Kalt-Kontrast konsistent zu halten.
+- **Ruhe im Bild:** Lieber wenige, sauber kadrierte Stativ-Einstellungen als unruhige Handkamera im Dunkeln.
+
+---
+
+## 2. Audio-Ausrüstung
+
+- **System:** 2-Personen-Funkmikrofon (z. B. **DJI Mic 2** oder **Røde Wireless PRO**).
+- **Muss-Features:**
+  - **Interne 32-Bit-Float-Aufnahme** direkt im Sender → kein Übersteuern bei spontanem Lachen oder Wind, kein ständiges Nachpegeln im Dunkeln.
+  - **Zwei Sender** → einer für mich, einer für den Mitspieler (saubere Trennung im Schnitt).
+  - **Fell-Windschutz („Deadcat“)** → Pflicht für nächtliche Berg- und Pass-Standorte.
+- **Atmo-Ton nicht vergessen:** Pro Location 20–30 Sekunden reinen Umgebungston (Wind, Montierung, Camper) aufnehmen – unverzichtbar für weiche J-/L-Cuts im Schnitt.
+
+---
+
+## 3. Licht (Minimal & Nachtsicht-kompatibel)
+
+- **1× kompaktes, stark dimmbares Mini-LED** mit:
+  - **Warmweiß (dimmbar bis 1 %):** Für das gemütliche „Camper-Studio“ (Gesicht + Laptop-Szene) ohne harte Schatten.
+  - **Rotlicht-Modus:** Für Aufnahmen direkt am Teleskop, ohne die Dunkeladaption zu zerstören und ohne Streulicht auf Nachbar-Setups zu werfen.
+- **Befestigung:** Kleine Klemme oder Mini-Stativ (schnell an Camper-Schrank, Tisch oder Stativbein klemmbar).
+
+---
+
+## 4. Schnitt & Postproduktion
+
+- **Schnittprogramm:** **DaVinci Resolve** (Windows).
+- **Vorteile für diesen Kanal:**
+  - Sauberes Color Management & Low-Light-Rauschreduktion für Nachtmaterial der Sony A7R VI.
+  - Integriertes **Fusion** für minimalistische weiße/goldene Vektor-Animationen direkt über den eigenen Astro-Aufnahmen.
+  - **Fairlight** für klares Sprach-Mastering und sanftes Sounddesign.
+
+---
+
+## 5. Astronomische Mess-Basis
+
+| Komponente | Spezifikation / Software | Relevanz für Kanal-Experimente |
+| --- | --- | --- |
+| **Optik** | Deep-Sky-Refraktor, **~890 mm Brennweite** | Hohe Winkelauflösung bei noch gut handhabbarem Gesichtsfeld |
+| **Abbildungsmaßstab** | **0,87″/Pixel** (Full-Frame CMOS, IMX455) | Macht selbst Effekte von wenigen Bogensekunden (Refraktion, Aberration, Eigenbewegung) direkt in Pixeln messbar |
+| **Aufnahme-Steuerung** | **N.I.N.A.** | Automatisierte Sequenzen, präzise Zeitstempel (UTC) in den FITS-Headern |
+| **Astrometrie / Plate-Solving** | **ASTAP** | Reproduzierbare WCS-Lösungen (J2000) als Fundament für exakte Winkel- und Positionsmessungen |
+| **Auswertung** | **Deterministische Skripte / Pipeline** | Nachvollziehbare, überprüfbare Berechnungen – keine geschätzten Zahlen, sondern echte Messwerte |

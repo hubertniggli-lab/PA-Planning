@@ -1,0 +1,26 @@
+{
+  "episode": "EP 16",
+  "output": "src/assets/images/ep16-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "syntheticStarfield": {
+    "seed": 20270219,
+    "starCount": 900
+  },
+  "vectors": {
+    "marsLoop": {
+      "cx": 845,
+      "cy": 388
+    }
+  },
+  "text": {
+    "position": "bottom-left",
+    "x": 76,
+    "y": 626,
+    "size": 72,
+    "lineHeight": 78,
+    "eyebrow": "MARS · LÖWE",
+    "eyebrowSize": 36,
+    "line1": "Unmöglich?"
+  }
+}

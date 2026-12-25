@@ -1,0 +1,646 @@
+---
+import rawCalendar from '../data/calendar-2027.json';
+
+interface NewMoonEntry {
+  date: string;
+  time: string;
+  note: string;
+}
+
+interface ShootOpportunity {
+  id: string;
+  shortLabel: string;
+  project: string;
+  projectSlug?: string | null;
+  category: string;
+  stars: number;
+  startDate: string;
+  endDate: string;
+  dateText: string;
+  details: string;
+}
+
+interface CalendarData {
+  year: number;
+  location: string;
+  newMoons: NewMoonEntry[];
+  opportunities: ShootOpportunity[];
+}
+
+const cal = rawCalendar as CalendarData;
+
+const MONTH_NAMES = ['JAN', 'FEB', 'MÄR', 'APR', 'MAI', 'JUN', 'JUL', 'AUG', 'SEP', 'OKT', 'NOV', 'DEZ'];
+const DAY_SHORT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+
+function toIso(year: number, monthIdx: number, day: number): string {
+  const m = String(monthIdx + 1).padStart(2, '0');
+  const d = String(day).padStart(2, '0');
+  return `${year}-${m}-${d}`;
+}
+
+function daysBetween(isoA: string, isoB: string): number {
+  const a = Date.UTC(Number(isoA.slice(0, 4)), Number(isoA.slice(5, 7)) - 1, Number(isoA.slice(8, 10)));
+  const b = Date.UTC(Number(isoB.slice(0, 4)), Number(isoB.slice(5, 7)) - 1, Number(isoB.slice(8, 10)));
+  return Math.round((a - b) / 86400000);
+}
+
+const newMoonMap = new Map<string, NewMoonEntry>();
+for (const nm of cal.newMoons) {
+  newMoonMap.set(nm.date, nm);
+}
+
+function findPhotoWindow(iso: string): NewMoonEntry | null {
+  for (const nm of cal.newMoons) {
+    const diff = Math.abs(daysBetween(iso, nm.date));
+    if (diff <= 5) return nm;
+  }
+  return null;
+}
+
+function findOpportunities(iso: string): ShootOpportunity[] {
+  return cal.opportunities.filter((o) => iso >= o.startDate && iso <= o.endDate);
+}
+
+interface DayCell {
+  valid: boolean;
+  iso?: string;
+  day?: number;
+  weekday?: string;
+  isWeekend?: boolean;
+  isNewMoon?: boolean;
+  newMoon?: NewMoonEntry | null;
+  inPhotoWindow?: boolean;
+  photoWindow?: NewMoonEntry | null;
+  opps?: ShootOpportunity[];
+  topOpp?: ShootOpportunity | null;
+}
+
+const rows = MONTH_NAMES.map((label, monthIdx) => {
+  const daysInMonth = new Date(Date.UTC(cal.year, monthIdx + 1, 0)).getUTCDate();
+  const cells: DayCell[] = [];
+
+  for (let day = 1; day <= 31; day++) {
+    if (day > daysInMonth) {
+      cells.push({ valid: false });
+      continue;
+    }
+    const iso = toIso(cal.year, monthIdx, day);
+    const dow = new Date(Date.UTC(cal.year, monthIdx, day)).getUTCDay();
+    const nm = newMoonMap.get(iso) ?? null;
+    const pw = findPhotoWindow(iso);
+    const opps = findOpportunities(iso);
+    const topOpp =
+      opps.length > 0 ? [...opps].sort((a, b) => b.stars - a.stars)[0] : null;
+
+    cells.push({
+      valid: true,
+      iso,
+      day,
+      weekday: DAY_SHORT[dow],
+      isWeekend: dow === 0 || dow === 6,
+      isNewMoon: Boolean(nm),
+      newMoon: nm,
+      inPhotoWindow: Boolean(pw),
+      photoWindow: pw,
+      opps,
+      topOpp,
+    });
+  }
+
+  return { label, monthIdx, cells };
+});
+
+const defaultOpp = cal.opportunities[0];
+const topHighlights = cal.opportunities.filter((o) => o.stars >= 2);
+const oppsByIdJson = JSON.stringify(
+  Object.fromEntries(cal.opportunities.map((o) => [o.id, o])),
+);
+---
+
+<section class="wallchart" data-wallchart data-opps={oppsByIdJson} aria-label={`Kompakter Jahreskalender ${cal.year}`}>
+  <div class="wc-topbar">
+    <div class="wc-topbar__left">
+      <span class="wc-title">Jahresübersicht {cal.year}</span>
+      <span class="wc-loc">{cal.location}</span>
+    </div>
+
+    <div class="wc-legend">
+      <span class="lg-item"><span class="lg-swatch lg-swatch--window"></span>Fotofenster (&plusmn;5 T)</span>
+      <span class="lg-item"><span class="lg-swatch lg-swatch--nm"></span>Leermond</span>
+      <span class="lg-item"><span class="lg-swatch lg-swatch--s3"></span>★★★ Top</span>
+      <span class="lg-item"><span class="lg-swatch lg-swatch--s2"></span>★★☆ Gut</span>
+      <span class="lg-item"><span class="lg-swatch lg-swatch--s1"></span>★☆☆ Mond/tief</span>
+    </div>
+  </div>
+
+  <!-- Compact 12 x 31 Year-at-a-Glance Matrix (fits on 1 screen!) -->
+  <div class="wc-scroll">
+    <div class="wc-grid" role="grid" aria-label="12 Monate x 31 Tage Kalender">
+      <div class="wc-row wc-row--head" role="row">
+        <div class="wc-month-cell wc-month-cell--head" role="columnheader"></div>
+        {
+          Array.from({ length: 31 }, (_, i) => (
+            <div class="wc-day-head" role="columnheader">
+              {i + 1}
+            </div>
+          ))
+        }
+      </div>
+
+      {
+        rows.map((row) => (
+          <div class="wc-row" role="row">
+            <div class="wc-month-cell" role="rowheader">
+              {row.label}
+            </div>
+            {row.cells.map((cell) => {
+              if (!cell.valid) {
+                return <div class="wc-cell wc-cell--empty" aria-hidden="true" />;
+              }
+
+              const opp = cell.topOpp;
+              const classes = ['wc-cell'];
+              if (cell.isWeekend) classes.push('is-weekend');
+              if (cell.inPhotoWindow) classes.push('is-window');
+              if (cell.isNewMoon) classes.push('is-newmoon');
+              if (opp) classes.push(`has-opp`, `opp-s${opp.stars}`);
+
+              const titleParts = [`${cell.weekday}, ${cell.day}.${row.monthIdx + 1}.${cal.year}`];
+              if (cell.isNewMoon && cell.newMoon) {
+                titleParts.push(`Leermond (${cell.newMoon.time})`);
+              } else if (cell.inPhotoWindow) {
+                titleParts.push('Fotofenster');
+              }
+              if (opp) {
+                titleParts.push(`${opp.project} (${'★'.repeat(opp.stars)}${'☆'.repeat(3 - opp.stars)})`);
+              }
+
+              return (
+                <button
+                  type="button"
+                  class={classes.join(' ')}
+                  title={titleParts.join(' · ')}
+                  data-wc-cell
+                  data-opp-id={opp ? opp.id : ''}
+                  data-iso={cell.iso}
+                  data-nm-label={
+                    cell.isNewMoon && cell.newMoon
+                      ? `Leermond: ${cell.weekday}, ${String(cell.day).padStart(2, '0')}.${String(row.monthIdx + 1).padStart(2, '0')}.${cal.year}, ${cell.newMoon.time} · ${cell.newMoon.note}`
+                      : cell.inPhotoWindow && cell.photoWindow
+                        ? `Fotofenster um Leermond ${cell.photoWindow.date.slice(8, 10)}.${cell.photoWindow.date.slice(5, 7)}. (${cell.photoWindow.note})`
+                        : ''
+                  }
+                  aria-label={titleParts.join(', ')}
+                >
+                  {cell.isNewMoon ? (
+                    <span class="cell-nm-dot" aria-hidden="true" />
+                  ) : opp ? (
+                    <span class="cell-star" aria-hidden="true">
+                      {opp.stars === 3 ? '★' : opp.stars === 2 ? '◆' : '·'}
+                    </span>
+                  ) : cell.isWeekend ? (
+                    <span class="cell-we-dot" aria-hidden="true" />
+                  ) : null}
+                </button>
+              );
+            })}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Clickable quick-jump chips for Top Opportunities -->
+  <div class="wc-chips" aria-label="Wichtigste Photoshoot-Fenster 2027">
+    {
+      topHighlights.map((opp, idx) => (
+        <button
+          type="button"
+          class={`wc-chip wc-chip--s${opp.stars} ${idx === 0 ? 'is-selected' : ''}`}
+          data-wc-chip={opp.id}
+        >
+          <span class="wc-chip__stars">{'★'.repeat(opp.stars)}{'☆'.repeat(3 - opp.stars)}</span>
+          <span>{opp.shortLabel}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <!-- Compact 1-bar live detail inspector -->
+  <div class="wc-inspector" data-wc-inspector>
+    <div class="wc-inspector__head">
+      <span class="wc-inspector__stars" data-ins-stars>
+        {'★'.repeat(defaultOpp.stars)}{'☆'.repeat(3 - defaultOpp.stars)}
+      </span>
+      <span class="wc-inspector__title" data-ins-title>
+        {defaultOpp.projectSlug ? (
+          <a href={`/notes/${defaultOpp.projectSlug}`}>{defaultOpp.project} &rarr;</a>
+        ) : (
+          defaultOpp.project
+        )}
+      </span>
+      <span class="wc-inspector__date" data-ins-date>{defaultOpp.dateText}</span>
+    </div>
+    <p class="wc-inspector__details" data-ins-details>{defaultOpp.details}</p>
+  </div>
+</section>
+
+<script>
+  interface OppItem {
+    id: string;
+    project: string;
+    projectSlug?: string | null;
+    stars: number;
+    dateText: string;
+    details: string;
+  }
+
+  function initWallcharts() {
+    document.querySelectorAll<HTMLElement>('[data-wallchart]').forEach((root) => {
+      if (root.dataset.wcInit === 'true') return;
+      root.dataset.wcInit = 'true';
+
+      const raw = root.dataset.opps;
+      if (!raw) return;
+      const opps: Record<string, OppItem> = JSON.parse(raw);
+
+      const starsEl = root.querySelector<HTMLElement>('[data-ins-stars]');
+      const titleEl = root.querySelector<HTMLElement>('[data-ins-title]');
+      const dateEl = root.querySelector<HTMLElement>('[data-ins-date]');
+      const detailsEl = root.querySelector<HTMLElement>('[data-ins-details]');
+      const chips = root.querySelectorAll<HTMLButtonElement>('[data-wc-chip]');
+      const cells = root.querySelectorAll<HTMLButtonElement>('[data-wc-cell]');
+
+      function showOpp(id: string) {
+        const opp = opps[id];
+        if (!opp) return;
+
+        if (starsEl) {
+          starsEl.textContent = '★'.repeat(opp.stars) + '☆'.repeat(3 - opp.stars);
+        }
+        if (titleEl) {
+          if (opp.projectSlug) {
+            titleEl.innerHTML = `<a href="/notes/${opp.projectSlug}">${opp.project} &rarr;</a>`;
+          } else {
+            titleEl.textContent = opp.project;
+          }
+        }
+        if (dateEl) dateEl.textContent = opp.dateText;
+        if (detailsEl) detailsEl.textContent = opp.details;
+
+        chips.forEach((c) => c.classList.toggle('is-selected', c.dataset.wcChip === id));
+        cells.forEach((c) => c.classList.toggle('is-highlighted', c.dataset.oppId === id));
+      }
+
+      function showMoonInfo(iso: string, label: string) {
+        if (starsEl) starsEl.textContent = '●';
+        if (titleEl) titleEl.textContent = label.startsWith('Leermond') ? 'Leermond-Termin' : 'Neumond-Fotofenster';
+        if (dateEl) dateEl.textContent = iso;
+        if (detailsEl) detailsEl.textContent = label;
+        chips.forEach((c) => c.classList.remove('is-selected'));
+        cells.forEach((c) => c.classList.toggle('is-highlighted', c.dataset.iso === iso));
+      }
+
+      chips.forEach((chip) => {
+        const id = chip.dataset.wcChip;
+        if (!id) return;
+        chip.addEventListener('click', () => showOpp(id));
+        chip.addEventListener('mouseenter', () => showOpp(id));
+      });
+
+      cells.forEach((cell) => {
+        const id = cell.dataset.oppId;
+        const nmLabel = cell.dataset.nmLabel;
+        const iso = cell.dataset.iso || '';
+
+        const activate = () => {
+          if (id) {
+            showOpp(id);
+          } else if (nmLabel) {
+            showMoonInfo(iso, nmLabel);
+          }
+        };
+
+        cell.addEventListener('click', activate);
+        cell.addEventListener('mouseenter', () => {
+          if (id) showOpp(id);
+        });
+      });
+
+      // Highlight initial default opportunity on the grid
+      const firstChip = chips[0]?.dataset.wcChip;
+      if (firstChip) showOpp(firstChip);
+    });
+  }
+
+  initWallcharts();
+</script>
+
+<style is:inline>
+  .wallchart {
+    margin: 1.25rem 0 2.25rem;
+    padding: 1rem 1.1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-base);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+  }
+
+  .wc-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .wc-topbar__left {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.65rem;
+  }
+
+  .wc-title {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+  }
+
+  .wc-loc {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .wc-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    color: var(--text-secondary);
+  }
+
+  .lg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+  }
+
+  .lg-swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  .lg-swatch--window {
+    background: rgba(81, 183, 73, 0.28);
+    border: 1px solid rgba(81, 183, 73, 0.55);
+  }
+
+  .lg-swatch--nm {
+    border-radius: 999px;
+    background: #0a0b0f;
+    border: 1.5px solid #92df8b;
+  }
+
+  .lg-swatch--s3 {
+    background: var(--accent-gold);
+  }
+
+  .lg-swatch--s2 {
+    background: rgba(214, 165, 92, 0.25);
+    border: 1px solid var(--accent-gold);
+  }
+
+  .lg-swatch--s1 {
+    background: rgba(235, 224, 206, 0.14);
+    border: 1px solid rgba(235, 224, 206, 0.35);
+  }
+
+  .wc-scroll {
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+  }
+
+  .wc-grid {
+    display: grid;
+    gap: 3px;
+    min-width: 760px;
+  }
+
+  .wc-row {
+    display: grid;
+    grid-template-columns: 2.6rem repeat(31, minmax(0, 1fr));
+    gap: 3px;
+    align-items: center;
+  }
+
+  .wc-month-cell {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+    text-align: left;
+  }
+
+  .wc-day-head {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    text-align: center;
+    padding-bottom: 2px;
+  }
+
+  .wc-cell {
+    appearance: none;
+    height: 22px;
+    width: 100%;
+    padding: 0;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.045);
+    background: rgba(255, 255, 255, 0.02);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: default;
+    position: relative;
+    transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .wc-cell--empty {
+    border-color: transparent;
+    background: transparent;
+    pointer-events: none;
+  }
+
+  .wc-cell.is-weekend {
+    background: rgba(255, 255, 255, 0.055);
+  }
+
+  .wc-cell.is-window {
+    background: rgba(81, 183, 73, 0.19);
+    border-color: rgba(81, 183, 73, 0.34);
+    cursor: pointer;
+  }
+
+  .wc-cell.is-window.is-weekend {
+    background: rgba(81, 183, 73, 0.28);
+  }
+
+  .wc-cell.has-opp {
+    cursor: pointer;
+  }
+
+  .wc-cell.opp-s3 {
+    background: var(--accent-gold);
+    border-color: #f4d394;
+    color: #111115;
+  }
+
+  .wc-cell.opp-s2 {
+    background: rgba(214, 165, 92, 0.28);
+    border-color: var(--accent-gold);
+    color: var(--accent-gold-soft);
+  }
+
+  .wc-cell.opp-s1 {
+    background: rgba(235, 224, 206, 0.12);
+    border-color: rgba(235, 224, 206, 0.32);
+    color: var(--text-secondary);
+  }
+
+  .wc-cell.is-highlighted {
+    transform: scale(1.12);
+    z-index: 3;
+    box-shadow: 0 0 0 1.5px #ffffff, 0 0 10px rgba(214, 165, 92, 0.65);
+  }
+
+  .cell-nm-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: #0b0d0e;
+    border: 1.5px solid #96e38f;
+  }
+
+  .wc-cell.opp-s3 .cell-nm-dot {
+    border-color: #111115;
+  }
+
+  .cell-star {
+    font-size: 0.68rem;
+    line-height: 1;
+    font-weight: 700;
+  }
+
+  .cell-we-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .wc-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.85rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .wc-chip {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-elevated);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .wc-chip:hover,
+  .wc-chip.is-selected {
+    border-color: var(--accent-gold);
+    background: rgba(214, 165, 92, 0.15);
+    color: var(--text-bright);
+  }
+
+  .wc-chip__stars {
+    color: var(--accent-gold);
+    font-size: 0.66rem;
+  }
+
+  .wc-inspector {
+    margin-top: 0.75rem;
+    padding: 0.75rem 0.95rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-warm);
+    background: linear-gradient(135deg, rgba(214, 165, 92, 0.08), rgba(20, 20, 25, 0.92));
+  }
+
+  .wc-inspector__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem 0.85rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .wc-inspector__stars {
+    color: var(--accent-gold);
+    font-size: 0.84rem;
+    letter-spacing: 0.05em;
+  }
+
+  .wc-inspector__title {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-bright);
+  }
+
+  .wc-inspector__title a {
+    color: var(--text-bright);
+    border-bottom: 1px solid rgba(214, 165, 92, 0.4);
+  }
+
+  .wc-inspector__title a:hover {
+    color: var(--accent-gold-soft);
+  }
+
+  .wc-inspector__date {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent-gold-soft);
+  }
+
+  .wc-inspector__details {
+    margin: 0 !important;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+  }
+
+  @media (max-width: 720px) {
+    .wc-inspector__date {
+      margin-left: 0;
+    }
+  }
+</style>

@@ -1,0 +1,79 @@
+---
+title: "CAMPER · Wie viel besser ist der Alpenhimmel wirklich?"
+subtitle: "Folge #2: Ausbau des VW-Bus zum mobilen Observatorium – und der harte, quantitative Bortle-6-vs.-Bortle-2-Beweis an M81, M82 und NGC 3077"
+updated: "2026-12-24"
+episode: 2
+status: "In Erarbeitung"
+tags: [projekte, camper, bortle, m81, m82, lichtverschmutzung, lrgb]
+---
+
+import stellariumM81 from '../../../assets/images/camper-m81-stellarium.jpg';
+
+<YouTubePreview
+  name="ep24-thumbnail.png"
+  title="Wie viel besser ist der Alpenhimmel wirklich?"
+  duration="12:00"
+  channel="AstroNotizen"
+/>
+
+<Summary
+  title="Episoden-Steckbrief (CAMPER · Folge #2)"
+  keyPoints={[
+    "Kein Vanlife-Video, sondern DIY-Astrophysik: Warum ich meinen VW-Bus zum mobilen Observatorium ausbaue – und wie gross der Bortle-Gewinn wirklich ist.",
+    "Direktvergleich an M81, M82 & NGC 3077 (Ha-LRGB, je 1 Nacht Zuhause vs. Alpen bei exakt gleicher Sequenz und Höhe).",
+    "Messbeweis: Himmelshelligkeit (mag/arcsec²), SNR in den äusseren Spiralarmen & Äquivalenzfaktor ('1 h Alpen = X h Zuhause') + Hα-Gegenprobe."
+  ]}
+>
+  <strong>Logische Brücke nach <a href="/notes/04-projekte/m31galax/">M31GALAX</a>:</strong> In Folge 1 haben wir gesehen, was schon bei hellem Mondlicht von zuhause aus geht. Jetzt bauen wir das mobile Observatorium, fahren raus aus Nebel und Lichtverschmutzung in die Alpen – und messen nach, ob sich der ganze Aufwand wirklich lohnt.
+</Summary>
+
+## 1. Rahmen & Bedingungen
+
+| Feld | Inhalt |
+| --- | --- |
+| **Episode / Titel** | `CAMPER:` **Wie viel besser ist der Alpenhimmel wirklich?** |
+| **Thumbnail** | Split-Screen durch den Kern von `M81`: links `ZUHAUSE · BORTLE 6`, rechts `ALPEN · BORTLE 2` (+ VW California & Teleskop) · Eyebrow **`BORTLE 6 → 2`** · Text **`Lohnt sich der Aufwand?`** |
+| **Status** | `In Erarbeitung` *(Folge #2 · Pub `Feb 27`)* |
+| **Bedingung** | **`0%` Leermond** *(damit ausschliesslich die künstliche Lichtverschmutzung gemessen wird!)* |
+| **Setup** | `Vixen` ohne Reducer (`890 mm`, `0,87″/px`, `2,32° × 1,55°`) + `ASI6200MM Pro` (`Ha-LRGB`) + `Sony A7R VI` für Ausbau & Camper-Atmo |
+| **Ziel-Länge** | `~12:00` |
+
+## 2. 5-Akt-Übersicht
+
+- **Akt 1 · Haken:** Zuhause über dem Mittelland: Nebel, Strassenlaternen (`Bortle 6`). Ich baue meinen VW-Bus selbst zum mobilen Observatorium um, um mit Teleskop und Hund in die dunklen Alpen (`Bortle 2`) zu fliehen. Die ehrliche Frage: *Ist das ein riesiger Aufwand für ein bisschen mehr Kontrast – oder verändert es wirklich alles?*
+- **Akt 2 · Mission:** Die **4 realen Outdoor-Hürden** auf dem Weg zum Alpenhimmel spürbar machen (`~2–3 min`, ruhig & authentisch statt Werkstatt-Tutorial):
+  1. **Mobilität & Sicherung:** Wie Teleskop, Montierung und Hund schlaglochfest im selbst ausgebauten VW-Bus mitreisen.
+  2. **Strom im Nirgendwo:** Gekühlte Kamera, Montierung, N.I.N.A.-Mini-PC und Tauheizband über `6 h` bei Frost autark betreiben (LiFePO₄ / Watt-Anzeige).
+  3. **Kälte & Tau:** Reif am Tubus, steife Kabel draussen vs. warmer Bus + Hund + Kaffee drinnen.
+  4. **Wind auf dem Pass:** Kurzer Blick auf den **PHD2-Guiding-Graph** bei einer Böe – und warum der Bus gezielt als **Windschutz** geparkt wird.
+  Danach das harte Experiment: **Exakt dasselbe Galaxien-Trio (`M81`, `M82`, `NGC 3077`)** mit **identischer Belichtungssequenz** einmal **zuhause** und einmal **auf dem Alpenpass** bei Leermond aufnehmen.
+- **Akt 3 · Konflikt:** Im reinen Schmalband (`Hα` auf M82s roten Superwind-Filamenten) ist der Unterschied zwischen Zuhause und Alpen überraschend klein! Braucht man den Bus also gar nicht? Doch im breitbandigen **`L/RGB`-Kanal** der Galaxien-Spiralarme schlägt das Photonenrauschen des hellen Himmels erbarmungslos zu.
+- **Akt 4 · Messung:** Aus den beiden linearen Stacks (bei identischer Höhe `~55°–70°`) drei harte Messgrössen bestimmen:
+  1. **Himmelshelligkeit** in `mag/arcsec²` (direkt aus dem Hintergrund-ADU gegen `Gaia DR3`-Sterne kalibriert)
+  2. **SNR in den äusseren Spiralarmen von `M81`** und Hintergrundrauschen $\sigma_{\text{BG}}$
+  3. **Äquivalente Belichtungszeit** ($\text{SNR} \propto \sqrt{t / S_{\text{Himmel}}}$): **„1 Stunde Alpen = `X` Stunden Zuhause“** *(typisch Faktor `6×–10×`!)*
+- **Akt 5 · Auflösung:** Der 50/50-Splitscreen durch `M81` + das fertige `Ha-LRGB`-Alpen-Hero-Bild (`M81`, `M82`, `NGC 3077`): Schmalband rettet Emissionsnebel – aber für Galaxien, Staub und echte Tiefe führt kein Weg am dunklen Himmel vorbei. Das mobile Observatorium ist startklar für alle kommenden Abenteuer.
+
+## 3. Bildmaterial & Aufnahme-Plan *(Standard-Format)*
+
+<figure style="margin: 1rem 0;">
+  <img
+    src={stellariumM81.src}
+    alt="Stellarium-Framing von M81, M82 und NGC 3077 im Vixen SD115SII Vollformat (Drehung 341 Grad)"
+    style="width: 100%; border-radius: 0.75rem; border: 1px solid rgba(255,255,255,0.12);"
+  />
+  <figcaption style="font-size: 0.85rem; opacity: 0.78; margin-top: 0.45rem;">
+    Geplantes Vollformat-Framing (<code>Vixen SD115SII</code> ohne Reducer, <code>890 mm</code>, <code>2,32° × 1,55°</code>, Drehung <code>~341°</code>): <strong>M81</strong>, <strong>M82</strong> und <strong>NGC 3077</strong> gemeinsam im Bild.
+  </figcaption>
+</figure>
+
+| Feld | Vorgabe für `CAMPER` |
+| --- | --- |
+| **Ziel-Trio** | **`M81` + `M82` + `NGC 3077`** (Grosser Bär, zirkumpolar, im Jan/Feb ganze Nacht bei **`55°–70°` Höhe**!) |
+| **Zeitfenster** | **`KW01` · Jan 27** *(Neumond `07.01.2027`, Wetter-Backup `KW02`; Pub `Feb 27`)* |
+| **Die 2 Vergleichsnächte** | **1. Zuhause (`Bortle 5–6`, `Zuhause / Garten`):** `1` Nacht (`~5 h`)<br/>**2. Alpen (`Bortle 2–3`, `Alpen / Dunkel`):** `1` Nacht (`~5 h`) – **exakt identische Sequenz & Höhe!** |
+| **Bedingung / Mond** | **`0%` Leermond** *(zwingend an beiden Orten, damit Mondlicht den Bortle-Vergleich nicht verfälscht!)* |
+| **Setup & Filter** | **`Vixen` ohne Reducer** (`890 mm`, `0,87″/px`, Drehung `~341°`) + `ASI6200MM Pro` + **`Ha-LRGB`** *(**KEIN `OIII` / `SII`** – Galaxien sind Kontinuumsstrahler!)* |
+| **Identische Sequenz pro Ort** | **`L`:** `2,0 h` (`40 × 180 s`, `Gain 0`) · **`R/G/B`:** je `30 min` (`10 × 180 s`, `Gain 0`) · **`Hα`:** `1,0 h` (`12 × 300 s`, `Gain 100`) → **`4,5 h` Belichtung** (`~5 h` brutto/Nacht) |
+| **B-Roll (laufend)** | Eigenausbau des VW-Bus, Einladen von Teleskop & Hund, Fahrt über das Nebelmeer in die Alpen (`Sony A7R VI` + iPhone) |
+| **Auswertung** | Lineare `L`-Stacks per `ASTAP` + Python gegen `Gaia DR3` kalibrieren → `mag/arcsec²`, $\sigma_{\text{BG}}$, SNR-Verhältnis (`L` vs. `Hα`), Äquivalenzfaktor + 50/50-Splitscreen |

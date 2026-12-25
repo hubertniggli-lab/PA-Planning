@@ -1,0 +1,68 @@
+---
+title: "WOHNORT · Kann ich meinen Wohnort aus einem Bild berechnen?"
+subtitle: "3 klare Tage (20.03., 21.06., 21.12.) in einem Bild: Aus der reinen Geometrie folgen Erdachsneigung (23,4°) und Breitengrad (47° N) – und mit der UTC-Uhr sogar der Längengrad!"
+updated: "2026-12-24"
+episode: 15
+status: "Idee"
+tags: [projekte, ep15]
+---
+
+<YouTubePreview
+  name="ep20-thumbnail.png"
+  title="Kann ich meinen Wohnort aus einem Bild berechnen?"
+  duration="11:00"
+  channel="AstroNotizen"
+/>
+
+<Summary
+  title="Episoden-Steckbrief (WOHNORT)"
+  keyPoints={["Bedingung: Tag / Dämmerung","Saison / Fenster: Staffel 2 · 2028","Setup: Sony A7R VI (UWW)"]}
+>
+  <strong>Leitfrage:</strong> Statt 12 Morgen brauchst du nur 3 volle Tage (Juni, März/Sept., Dezember). Wie liest du aus den 3 Sonnenbögen gleichzeitig Erdachsneigung (23,4°), Breitengrad (47° N) und die 2,8× geringere Sonnenenergie im Winter ab?
+</Summary>
+
+## 1. Rahmen & Bedingungen
+
+| Feld | Inhalt |
+| --- | --- |
+| **Episode / Titel** | `WOHNORT:` **Kann ich meinen Wohnort aus einem Bild berechnen?** |
+| **Status** | `Idee` |
+| **Bedingung** | `Tag / Dämmerung` |
+| **Saison / Fenster** | Staffel 2 · 2028 |
+| **Setup** | Sony A7R VI (UWW) |
+| **Ziel-Länge** | `11:00` |
+
+## 2. 5-Akt-Übersicht
+
+- **Akt 1 · Haken:** Drei volle Sonnenbögen in einem einzigen Weitwinkelfoto: tief über dem Horizont im Dezember (~19,4°), mittelhoch im März/Sept. (~42,8°) und hoch über dem Kopf im Juni (~66,2°).
+- **Akt 2 · Mission:** Nur 3 klare Tage im Jahr vom exakt selben Standort (Sony A7R VI + Ultraweitwinkel/Fisheye nach Süden, Intervallaufnahme über den ganzen Tag, null Teleskop!).
+- **Akt 3 · Konflikt:** Wolken im Tagesverlauf, Linsenverzeichnung am Rand bei sehr weiten Winkeln und das saubere Kalibrieren der vertikalen Höhenskala (Grad pro Pixel) über den Horizont.
+- **Akt 4 · Messung:** Drei Befunde mit einfachster Geometrie: (1) Erdachsneigung ε = (h_Sommer − h_Winter) / 2 = (66,2° − 19,4°) / 2 = 23,4°. (2) Eigener Breitengrad φ = 90° − h_Äquinoktium = 90° − 42,8° = 47,2° N. (3) Energie pro m²: sin(66,2°) / sin(19,4°) ≈ 2,8× mehr Sonnenleistung im Sommer als im Winter! Plus Tageslänge direkt an den Punkten abzählbar.
+- **Akt 5 · Auflösung:** Drei Tage eines Jahres in einem einzigen ruhigen Landschaftsbild – erklärt Erdachse, Wohnort, Tageslänge und Winterkälte ohne ein einziges Teleskop.
+
+## 3. Die 3 Formeln aus dem Foto *(Standort ohne GPS!)*
+
+Aus den drei Sonnenbögen (`20.03.`, `21.06.`, `21.12.`) liest du die **drei Mittagshöhen** $h_{\text{Sommer}}$, $h_{\text{Äq}}$ und $h_{\text{Winter}}$ direkt am höchsten Punkt jedes Bogens ab:
+
+1. **Schiefe der Erdachse (*Obliquity*, $\varepsilon$):**
+   $$\varepsilon = \frac{h_{\text{Sommer}} - h_{\text{Winter}}}{2} \;\approx\; \frac{66{,}2^\circ - 19{,}4^\circ}{2} = \mathbf{23{,}4^\circ}$$
+2. **Breitengrad ($\varphi$, Nord–Süd):**
+   $$\varphi = 90^\circ - \frac{h_{\text{Sommer}} + h_{\text{Winter}}}{2} = 90^\circ - h_{\text{Äq}} \;\approx\; \mathbf{47{,}2^\circ\;\text{N}}$$
+3. **Längengrad ($\lambda$, Ost–West – über die Kamerauhr in `UTC`!):**
+   Aus der reinen Bildgeometrie ist $\lambda$ unbestimmt – **aber** der **Zeitpunkt des höchsten Punkts** ($t_{\text{Kulm, UTC}}$) verrät ihn direkt:
+   $$\lambda = \bigl(12{:}00\text{ UTC} - t_{\text{Kulm, UTC}} + \mathrm{EoT}\bigr) \cdot 15^\circ/\text{h}$$
+   - $\mathrm{EoT}$ = **Zeitgleichung** am Aufnahmetag (`20.03.`: `−7,5 min` · `21.06.`: `−1,5 min` · `21.12.`: `+1,5 min`).
+   - *Beispiel:* Kulmination am `21.06.` um `11:27 UTC` (`13:27 MESZ`) → **`~8° Ost`** *(1° Ost = 4 min früher als `12:00 UTC`)*.
+
+> **Wichtig für die Messung:** Die **Kamerauhr vor dem Dreh exakt per NTP/Handy auf `UTC`** stellen – schon `1 min` Uhrenfehler verschiebt den berechneten Längengrad um **`0,25°` (`~19 km` Ost–West in der Schweiz)**!
+
+## 4. Bildmaterial & Aufnahme-Plan *(Standard-Format)*
+
+| Feld | Vorgabe für `WOHNORT` |
+| --- | --- |
+| **Die `3` Aufnahmetage 2027** | **`KW12`** (`20.03.` Äquinoktium, `~42,8°`) · **`KW25`** (`21.06.` Sommersonnenwende, `~66,2°`) · **`KW51`** (`21.12.` Wintersonnenwende, `~19,4°`) |
+| **Bedingung / Mond** | **`TAG`** *(möglichst durchgehend wolkenlos; `±2–3` Tage um den Stichtag als Wetter-Backup sind für `±0,1°` praktisch egal!)* |
+| **Location** | **`Fix-Spot CH`** *(exakt derselbe Standort, exakte Wasserwaage & Blickrichtung Süd – freier Horizont Ost → Süd → West!)* |
+| **Setup & Optik** | **`Sony A7R VI` + Ultraweitwinkel / Fisheye** (`≤ 14 mm`, damit alle 3 Bögen bis `66°` Höhe + Landschaft draufpassen!) + **`ND`-Filter / Sonnenfilter** für saubere Sonnenscheibe |
+| **Aufnahme-Sequenz** | **Intervallaufnahme** alle `10–15 min` von Sonnenaufgang bis Sonnenuntergang (`M`-Modus, `f/8–f/11`, `ISO 100`, **`MF`**, **`IBIS = AUS`**) · **Kamerauhr exakt auf `UTC`!** |
+| **Zeitaufwand** | **`~1,0 h` aktiv × `3` Tage** = **`3,0 h` gesamt** *(Aufbau morgens + Abbau abends; läuft tagsüber automatisch)* |

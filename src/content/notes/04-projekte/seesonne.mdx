@@ -1,0 +1,70 @@
+---
+title: "SEESONNE · Was dieser Sonnenuntergang verrät"
+subtitle: "Warum ist das Spiegelbild der Sonne auf spiegelglattem Wasser nicht symmetrisch – und lässt sich aus diesem einen Foto tatsächlich der Erdradius berechnen?"
+updated: "2026-12-22"
+episode: 5
+status: "Idee"
+tags: [projekte, ep05]
+---
+
+<YouTubePreview
+  name="ep06-thumbnail.png"
+  title="Was dieser Sonnenuntergang verrät"
+  duration="11:10"
+  channel="AstroNotizen"
+/>
+
+<Summary
+  title="Episoden-Steckbrief (SEESONNE)"
+  keyPoints={["Bedingung: Tag / Dämmerung","Saison / Fenster: Staffel 1 · Q2 2027","Setup: Sony A7R VI + Tele"]}
+>
+  <strong>Leitfrage:</strong> Warum ist das Spiegelbild der Sonne auf spiegelglattem Wasser nicht symmetrisch – und lässt sich aus diesem einen Foto tatsächlich der Erdradius berechnen?
+</Summary>
+
+## 1. Rahmen & Bedingungen
+
+| Feld | Inhalt |
+| --- | --- |
+| **Episode / Titel** | `SEESONNE:` **Was dieser Sonnenuntergang verrät** |
+| **Status** | `Idee` |
+| **Bedingung** | `Tag / Dämmerung` |
+| **Saison / Fenster** | Staffel 1 · Q2 2027 |
+| **Setup** | Sony A7R VI + Tele |
+| **Ziel-Länge** | `11:10` |
+
+## 2. 5-Akt-Übersicht
+
+- **Akt 1 · Haken:** Ruhiges Telefoto eines Sonnenuntergangs über dem See: Auf den ersten Blick ein normales Abendfoto – bis wir die Sonne nach unten spiegeln und bemerken, dass ein grosses Stück fehlt.
+- **Akt 2 · Mission:** Mit Sony A7R VI und Teleobjektiv an einem windstillen Abend über freiem Wasserhorizont fotografieren, Kamerahöhe h exakt mit dem Massband messen (Grundlage: Vanderbei, OPN 2008).
+- **Akt 3 · Konflikt:** Wellen verziehen das Spiegelbild in die Länge, Rot- und Grünkanal überbelichten (Blooming), und bodennahe Refraktion kann den Horizont leicht anheben.
+- **Akt 4 · Messung:** Blaukanal auswerten, echte Höhe über dem Horizont vs. verkürzte Spiegelbild-Tiefe vermessen und über die Kugelgeometrie den Erdradius bestimmen – ehrlich inklusive Fehlerabweichung.
+- **Akt 5 · Auflösung:** Ohne Rakete und ohne Satellitenbild reicht ein einziger Sonnenuntergang, um die Krümmung der Erde sichtbar zu machen und ihre Grössenordnung selbst nachzurechnen.
+
+## 3. Bildmaterial & Aufnahme-Plan *(Standard-Format)*
+
+<InlineImage
+  name="ep05-bodensee-achse.jpg"
+  alt="Google-Maps-Messung der längsten freien Wasserachse am Bodensee (55,84 km von Rohrspitz/Fußach bis Ludwigshafen, Azimut ~308,4°)"
+  figure={1}
+  caption="Längste freie Wasserachse am Bodensee (55,84 km, Azimut ~308,4°): Rund um die Sommersonnenwende (21. Juni, max. Sonnenuntergangs-Azimut 307,2°) geht die Sonne fast exakt über diese Achse unter – und die Erdkrümmung lässt das gegenüberliegende Ufer (56 km, −212 m) und den Schwarzwald (115 km, −893 m) hinter der Wasserlinie verschwinden."
+/>
+
+| Feld | Vorgabe für `SEESONNE` |
+| --- | --- |
+| **Ziel / Prinzip** | **Sonnenauf- oder -untergang + direktes Spiegelbild** auf spiegelglattem Wasser (**Vanderbei 2008**) → Verkürzung des Spiegelbilds zeigt die Erdkrümmung! |
+| **Bedingung / Mond** | **`TAG`** (Sonnenauf-/-untergang, **windstill / spiegelglattes Wasser**, trockene klare Luft!) |
+| **Setup & Brennweite** | **`Sony A7R VI` + Tele `~200–400 mm`** *(Sweet Spot **`300–400 mm`**, Kauf-Tipp: `100–400 mm`-Zoom → auch ideal für `EP 14` Vollmond & `EP 19` 10 Monde!)* |
+| **Aufnahme-Sequenz** | **Einzel- & Serienbilder in `RAW`** in den `3–5 min` direkt über dem Wasserhorizont (alle `2–5 s`, kurz genug belichten, damit der **Blaukanal** sauber durchzeichnet!). **Plus:** Video-/Foto-Nachweis der **Kamerahöhe `h`** mit Massband über der Wasserlinie. |
+| **Zeitaufwand** | **`~1,5 h`** (`~30 min` Spot/Höhe messen/Aufbau + `~30 min` Sonne am Horizont + `~30 min` Reserve/B-Roll) |
+| **Auswertung / Tool** | **Python / Photoshop** (Blaukanal extrahieren, Sonne nach unten spiegeln vs. echtes Spiegelbild, Kugelgeometrie nach Vanderbei OPN 2008) |
+| **Wichtig** | **Windstill** (Wellen ziehen das Spiegelbild lang!), **freier Wasserhorizont** & **Kamerahöhe `h` exakt messen** (`Massband` über Wasserspiegel)! |
+
+### Die 3 geplanten Slots 2027 (inkl. Meer-Chancen)
+
+| Slot | Datum / KW | Ort & Richtung | Horizont & Vorteil |
+| :---: | :---: | --- | --- |
+| **1. Chance *(Plan B1)*** | **`25. April 2027`** *(`KW16`)* | **Soma Bay, Ägypten** *(Rotes Meer, **Sonnenaufgang** nach O/ONO)* | **`0,0°`-Meerhorizont** (`~180 km` freies Wasser), knochentrockene Wüstenluft, morgens oft spiegelglatt! |
+| **Haupt-Slot *(CH/AT)*** | **`10.06.–02.07.2027`** *(`KW24–26`, Peak `21.06.`)* | **Bodensee: Rohrspitz / Hard / Bregenz / Lindau** *(**Sonnenuntergang** nach `307°` WNW)* | **`55,8 km` Wasserachse**, Ufer Ludwigshafen (`−0,22°`) & Schwarzwald (`−0,10°`) hinter der Erdkrümmung, keine Meeresdünung! *(Ideal nach Kaltfront!)* |
+| **2. Chance *(Plan B2)*** | **`26. Sept. 2027`** *(`KW38`)* | **Capo Ferrato, Sardinien** *(Tyrrhenisches Meer, **Sonnenaufgang** nach `~91°` Ost)* | **`0,0°`-Meerhorizont** (`> 350 km` freies Meer), Herbst-Morgenflaute oft glasglatt! |
+
+> **Faustregel Horizont-Distanz:** $d \approx 3{,}57 \cdot \sqrt{h\text{ [m]}}$ km. Bei **`h = 3 m`** liegt der echte Wasserhorizont bei **`6,7 km`** (`−0,05°`). Am Bodensee ragt selbst die `78 km` entfernte Hegaualb (`862 m`) durch `−411 m` Erdkrümmungs-Abfall nur `~0,09°` (`< 1/5` Sonnendurchmesser) über die Wasserlinie. *(Genfersee nach Westen ist wegen des Juras ~`1,3°–1,5°` deutlich schlechter geeignet.)*

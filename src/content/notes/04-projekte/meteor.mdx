@@ -1,0 +1,170 @@
+---
+title: "METEOR · Sternschnuppen: Warum Fotos täuschen"
+subtitle: "Weitwinkel-Episode (Geminiden): Perspektiv-Illusion des Radianten, 60°-Erddrehungs-Konflikt, ASTAP-Rückprojektion und der Felskomet (3200) Phaethon"
+updated: "2026-12-21"
+episode: 2
+status: "In Erarbeitung"
+tags: [projekte, episode-02, geminiden, weitwinkel, radiant, phaethon, astrometrie]
+---
+
+<YouTubePreview
+  name="ep02-thumbnail.png"
+  title="Sternschnuppen: Warum Fotos täuschen"
+  duration="12:48"
+  channel="AstroNotizen"
+/>
+
+<Summary
+  title="Episoden-Steckbrief (METEOR)"
+  keyPoints={[
+    "YouTube-Titel (36 Zeichen): 'Sternschnuppen: Warum Fotos täuschen' · Thumbnail-Text: 'GEMINIDEN · Hier ist nichts.'",
+    "Setup: Weitwinkel-Nachthimmelaufnahmen mit der Sony A7R VI (3–4 h Dauerfeuer) – starkes Kino-/Outdoor-Gefühl + echte Astrometrie-Messung.",
+    "Physikalischer Konflikt (Akt 3): Werden 4 Stunden Meteor-Aufnahmen naiv auf die Landschaft gestackt, schneiden sich die Spuren NICHT in einem Punkt – weil sich der Himmel um ~60° weiterdreht!"
+  ]}
+>
+  Diese Episode zeigt, dass der Kanal nicht nur durch das 890-mm-Teleskop funktioniert: Mit der <strong>Sony A7R VI im Weitwinkel</strong> entstehen hochgradig atmosphärische Winterbilder am VW California – und trotzdem liefert <strong>ASTAP-Plate-Solving</strong> einen echten, mathematisch sauberen Beweis für Radiant, sporadische Meteore und den ungewöhnlichen Ursprung (Felskomet <em>(3200) Phaethon</em>).
+</Summary>
+
+## 1. Rahmen & Verpackung
+
+| Feld | Inhalt |
+| --- | --- |
+| **Episode / YouTube-Titel** | `METEOR:` **Sternschnuppen: Warum Fotos täuschen** *(36 Zeichen)* |
+| **Status** | `In Erarbeitung` |
+| **Ziel-Länge** | `11–14 Minuten` |
+| **Setup** | Weitwinkel (**Sony A7R VI** + lichtstarkes Weitwinkel, Stativ, Heizband) |
+| **Mitspieler** | Vertraute Person aus dem Umfeld (Blick auf eindrucksvolles Geminiden-Komposit) |
+| **Standort & Fenster** | Klare Winternacht mit freiem Ost-/Südhorizont & schönem Vordergrund (Baum/Schnee/Alpen). **Peak: 13./14. Dezember** *(Achtung: Dez. 2027 nahe Vollmond → ideal Dez. 2028; alternativ exakt gleiche Story-Mechanik bei den **Perseiden im August 2027**)* |
+
+### Titel- & Thumbnail-Konzept (Winkel A)
+- **Gewählter YouTube-Titel:** **`Sternschnuppen: Warum Fotos täuschen`** *(36 Zeichen – komplett ungekürzt in Desktop-Feed & 2-zeiliger Empfehlungs-Sidebar)*
+  - *Alternative:* *Warum dieses Meteor-Foto täuscht* *(32 Zeichen)*
+- **Thumbnail-Design (wiederholbares Kanal-Styling aus `thumbnails/ep02-geminiden.json`, Briefmarken-Test bestanden):**
+  - Echtes 16:9-Astrofoto (`1280 × 720`) + dezente Vignette + goldene Vektor-Geometrie direkt auf den realen Meteoren (`RADIANT?`) + vertikaler Goldbalken links unten mit 1-Wort-Stichwort (**`GEMINIDEN`**) und maximal reduziertem Kontrast-Text (**`Hier ist nichts.`**).
+
+---
+
+## 2. Physikalischer Kern & Messdesign
+
+### 2.1 Die Perspektiv-Illusion (Radiant)
+Alle Geminiden-Meteoroiden treten auf nahezu **streng parallelen Bahnen** mit einer Eintrittsgeschwindigkeit von ca. $v \approx 35\;\text{km/s}$ in die Erdatmosphäre ein und verglühen in nur **$80\text{–}100\;\text{km}$ Höhe** – also faktisch direkt vor unserer Haustür, nicht Lichtjahre entfernt im Sternbild Zwillinge.
+
+<InlineImage
+  name="Geminiden.png"
+  alt="Kompositaufnahme des Geminiden-Meteorstroms über einer verschneiten Winterlandschaft mit einzelnem Baum – zahlreiche Sternschnuppen strahlen scheinbar aus einem Punkt im Sternbild Zwillinge"
+  figure={1}
+  caption="Original-Referenzfoto für das Zielbild & den Akt-1-Haken: Alle Geminiden scheinen strahlenförmig aus einem gemeinsamen Fluchtpunkt (Radiant) im Sternbild Zwillinge zu entspringen – ein reiner Perspektiveffekt paralleler Bahnen nach Stern-Ausrichtung."
+  credit="Jeff Dai / NASA APOD"
+  source="https://science.nasa.gov/image-article/apod-2017-december-22-geminids-meteors/"
+/>
+
+Dass sie auf Fotos scheinbar strahlenförmig aus einem einzigen Punkt (**Radiant**, nahe dem Stern *Castor*, $\alpha \approx 112^\circ, \delta \approx +33^\circ$) explodieren, ist reine Zentralperspektive – identisch zu parallelen Eisenbahnschienen oder Schneeflocken im Scheinwerferlicht des VW California.
+
+### 2.2 Der Konflikt beim Fotografieren (60° Himmelsdrehung)
+Die Erde rotiert mit:
+
+$$\omega_\oplus \approx 15^\circ/\text{Stunde}$$
+
+Bleibt die Sony A7R VI über eine 4-stündige Beobachtungsnacht starr auf dem Stativ (damit Landschaft und Vordergrund ruhig bleiben), wandert der Radiant in den Zwillingen während der Aufnahmeserie um rund:
+
+$$\Delta\theta_{\text{4 h}} \approx 4\;\text{h} \cdot 15^\circ/\text{h} = \mathbf{60^\circ}$$
+
+quer über das Bildfeld! Kopiert man die eingefangenen Meteore einfach pixelgenau über die Landschaft zusammen, kreuzen sich ihre Rückverlängerungen chaotisch – der Radiant „verschmiert“ zu einem langen Bogen.
+
+### 2.3 Deterministische Lösung (ASTAP & Großkreis-Rückverlängerung)
+1. **Dauerfeuer-Serie:** 3–4 Stunden ununterbrochene Belichtungen (`10–15 s`, offene Blende, moderater ISO) mit der Sony A7R VI.
+2. **Meteor-Selektion:** Alle Einzelbilder mit echten Meteor-Spuren aussortieren (Satelliten/Flugzeuge durch konstante Helligkeit über mehrere Folgebilder sofort erkennbar und aussortierbar).
+3. **Plate-Solving (ASTAP) & Reprojektion:**
+   - Jedes Meteor-Einzelbild wird astrometrisch gelöst (WCS) und auf die Sternkoordinaten eines **Referenz-Zeitpunkts** (z. B. Kulmination/Mitte der Nacht) transformiert.
+   - Start- und Endpunkt jeder Spur definieren einen **Großkreis** auf der Himmelskugel.
+4. **Messbares Ergebnis:**
+   - Die rückwärts verlängerten Großkreise aller echten Geminiden schneiden sich **auf wenige Grad genau im Radianten neben Castor**.
+   - **Bonus-Entdeckung:** Spuren, deren Verlängerung deutlich am Radianten vorbeiläuft, sind nachweislich **sporadische Meteore** (zufälliger Hintergrundstaub, kein Teil des Stroms).
+   - **Farb-Physik (bei hellen Spuren):** Das charakteristische **grünliche Leuchten** stammt von der verbotenen Übergangslinie angeregter Sauerstoffatome in ~100 km Höhe ($\lambda = 557{,}7\;\text{nm}$) sowie verdampfendem Magnesium und Natrium aus dem Meteoroiden.
+
+### 2.4 Der wahre Ursprung: Asteroid (3200) Phaethon
+Fast alle großen Meteorströme (Perseiden, Leoniden, Orioniden) sind Staubspuren eisiger Kometen. Bei den Geminiden blieb der Mutterkörper über ein Jahrhundert lang verschwunden – bis 1983 per IRAS-Satellit der **Asteroid (3200) Phaethon** entdeckt wurde:
+- **Extreme Bahn:** Perihel bei nur **$0{,}14\;\text{AE}$** (deutlich näher an der Sonne als Merkur mit $0{,}39\;\text{AE}$!).
+- **„Felskomet“ (*Rock Comet*):** Bei Oberflächentemperaturen um **$\sim 750\,^\circ\text{C}$** reißt das Gestein thermisch auf (thermische Frakturierung & Natrium-Verdampfung) und speist eine dichte Trümmerspur aus ungewöhnlich kompakten, felsigen Teilchen – weshalb Geminiden oft heller und langsamer verglühen als flockiger Kometenstaub.
+
+---
+
+## 3. 5-Akt-Skript-Gerüst
+
+### Akt 1 – Der Haken (`0:00 – 1:00`)
+- **Szene:** Gemeinsamer Blick mit Mitspieler auf das Geminiden-Kompositbild (kein „Hallo willkommen“).
+- **Dialog-Einstieg (Winkel A):**
+  - *Ich:* „Schau mal kurz auf dieses Foto – was passiert da oben am Himmel?“
+  - *Mitspieler:* „Sieht aus, als würden die Sternschnuppen alle aus einem Punkt da oben herausgeschossen.“
+  - *Ich:* „Genau das denkt jeder. Aber in Wahrheit fliegen die gar nicht auseinander – sie sind **streng parallel**. Und als ich das letzte Woche selbst fotografieren wollte, liefen meine Spuren zuerst komplett kreuz und quer…“
+
+### Akt 2 – Die Mission (`1:00 – 3:00`)
+- **Messziel:** Heute Nacht bleibt das große Teleskop im Koffer – stattdessen zieht die **Sony A7R VI im Weitwinkel** in eine kalte Winternacht mit. Ziel: Über mehrere Stunden echte Geminiden einfangen und aus unseren eigenen Fotos beweisen, wo ihr scheinbarer und ihr wirklicher Ursprung liegt.
+- **Rahmenhandlung:** Winterkleidung, Heizband, Hund, VW California fährt in die kalte Nacht; Aufbau des Stativs vor einem markanten Vordergrund (Baum/Bergsilhouette).
+
+### Akt 3 – Der Konflikt (`3:00 – 7:00`)
+- **Äußere Reibung:** Minusgrade, erste Reifbildung am Stativ, bange Blicke auf die Frontlinse (Heizband hält sie frei), langes Warten im warmen Camper zwischen den hellen Spuren.
+- **Erster Sichtungserfolg im Camper:** Tatsächlich Dutzende schöne Meteore auf der Speicherkarte!
+- **Der fotografische & physikalische Konflikt:** Wir legen alle eingefangenen Meteore einfach über unser Landschaftsbild – **und nichts passt zusammen!** Die Linien kreuzen sich wild, statt auf einen Punkt zu zeigen.
+  - *Frage im warmen Camper-Licht:* „Haben wir gar keine Geminiden erwischt? Oder bewegt sich etwas Entscheidendes unter unseren Füßen?“
+- **Denkpause (6–8 s):** Dampfender Kaffee im Camper, Blick hinaus auf die schweigende Winterlandschaft, Hund schläft eingerollt.
+
+### Akt 4 – Erklärung & Messung (`7:00 – 12:00`)
+- **Schritt 1 – Die Perspektive (Signature-Analogie):** Kurzer Clip aus der Windschutzscheibe des VW California bei nächtlichem **Schneefall oder Regen im Scheinwerferlicht** → parallele Tropfen/Flocken schießen scheinbar aus einem Zentrum auf uns zu. Schnitt zurück auf den Nachthimmel: parallele Teilchen in 90 km Höhe = exakt derselbe Fluchtpunkt (**Radiant**).
+- **Schritt 2 – Lösung des 60°-Konflikts (ASTAP + Vektor-Overlay):**
+  - Zeitraffer zeigt, wie die Zwillinge in 4 Stunden **60° über den Himmel wandern**.
+  - Sobald wir jedes Meteor-Einzelbild an den **Sternen** (per ASTAP) ausrichten statt an der Landschaft, ziehen wir feine **goldene Rückverlängerungen** direkt über unseren eigenen Aufnahmen → fast alle Linien laufen präzise in einem Punkt neben **Castor** zusammen!
+  - **Mini-Bonus:** 2–3 quer laufende Spuren werden mit einem kurzen Marker als **sporadische Meteore** aussortiert; eine grünliche Spur kurz über Sauerstoff (`557,7 nm`) erklärt.
+- **Schritt 3 – Der Felskomet (3200) Phaethon:** Schlichte goldene Bahngrafik des inneren Sonnensystems – Merkur, Erde und die extrem exzentrische Bahn von Phaethon ($0{,}14\;\text{AE}$), der sich in der Sonnenglut selbst zerbröselt.
+
+### Akt 5 – Auflösung (`12:00 – 15:00`)
+- **Finales Bild:** Dein eigenes fertiges Geminiden-Komposit (Landschaft + sternkorrigierte Meteore), darüber kurz eingeblendet der gemessene goldene Radiant.
+- **Rückkehr zum Mitspieler:** Zeigen des Vorher-Nachher-Vergleichs (chaotischer Roh-Stack vs. sternkorrigierter Strahlenkranz).
+- **Nachhallender Schlussgedanke:** Was wie ein ruhiges Winter-Feuerwerk aus fernen Sternbildern aussieht, ist in Wahrheit eine kosmische Kreuzung: Jedes Jahr Mitte Dezember taucht die Erde genau durch die Gesteinsspur eines verbrannten Asteroiden – und jedes einzelne Aufleuchten über unserem Camper ist ein Sandkorn, das seit Jahrtausenden auf genau diese Sekunde gewartet hat.
+
+---
+
+## 4. Nacht-Dreh-Checkliste (EP 02 – Weitwinkel)
+
+### Vor der Abfahrt
+- [ ] **Sony A7R VI:** Lichtstarkes Weitwinkel (`14–24 mm`, `f/1.4–f/2.8`), interne Intervallaufnahme / Fernauslöser getestet, **USB-PD Powerbank** für 4+ Stunden Dauerbetrieb bei Kälte
+- [ ] **Tau- & Frostschutz:** **USB-Heizband** fürs Weitwinkelobjektiv + separate Powerbank (bei Minusgraden zwingend!)
+- [ ] **Speicher:** Schnelle SD/CFexpress-Karten für ~1.000–1.500 RAW-Aufnahmen (`10–15 s` über 4 h)
+- [ ] **Audio & Licht:** 2× 32-Bit-Float Funkmikrofone (Windschutz!), Mini-LED (Warmweiß für Camper + Rotlicht draußen)
+- [ ] **iPhone:** Für spontane Behind-the-Scenes-Clips (Aufbau, Schnee, Kaffee, Hund, Fahrt durch Schnee/Regen für die Perspektiv-Analogie!)
+
+### Vor Ort in der Nacht (Pflicht-Shots)
+- [ ] **Sauberes Vordergrund-Referenzbild** (etwas länger belichtet oder in der späten Dämmerung für rauschfreie Landschaft)
+- [ ] **Fokus-Check auf Unendlich** (Lupe auf hellen Stern + Fokusring mit Tape fixieren!)
+- [ ] **3–4 Stunden lückenlose Serie** (`10–15 s`, gleicher Bildausschnitt, Stativ nicht mehr berühren)
+- [ ] **Camper-Studio O-Ton** im warmen Licht beim ersten Durchscrollen der eingefangenen Boliden
+- [ ] **Denkpausen & Atmo:** Kaffee, Hund im Camper, Knirschen im Schnee, 30 s stille Winter-Nachtluft
+- [ ] **Perspektiv-Analogie-Clip** *(kann an jedem beliebigen Abend gedreht werden)*: Kurze Autofahrt im VW California bei Schneefall oder Regen mit Scheinwerfern
+
+---
+
+## 5. Meteorströme 2027 — Detail-Referenz (Schweiz, 47,2° N)
+
+Die effektive sichtbare Rate am gesamten Himmel skaliert näherungsweise mit $\mathrm{ZHR} \cdot \sin(h_{\text{Radiant}})$. Ein `14–20 mm`-Weitwinkel deckt ca. `25–40 %` des Himmels ab – bei $\mathrm{ZHR} \approx 100$ und $h \approx 50^\circ$ landen realistisch rund **15–30 fotografierbare Meteore pro Stunde** auf dem Sensor.
+
+| Strom | Aktivität | Peak 2027 (CH-Zeit) | ZHR *(ideal)* | Radianthöhe CH (`00h / 02h / 04h / 06h`) | Mond am Peak | Bewertung |
+| :--- | :--- | :--- | :---: | :---: | :--- | :---: |
+| **Quadrantiden** | 28.12.–12.01. | **Mo, 04.01., ~04:25 MEZ** *(~6 h Peak)* | **80–120** | `14° / 27° / 43° / 62°` *(zirkumpolar)* | **15 %** *(abnehmend)* | **★★★** |
+| **Lyriden** | 14.–30.04. | Fr, 23.04., ~03:40 MESZ | 18 | `29° / 49° / 69° / 75°` | **98 %** *(Vollmond)* | ★☆☆ |
+| **Eta-Aquariiden** | 19.04.–28.05. | Do, 06.05., ~05:00 MESZ | 50 | `−30° / −11° / 9° / 27°` | **0 %** *(Neumond)* | ★☆☆ |
+| **Südl. Delta-Aquariiden** | 12.07.–23.08. | Fr, 30.07., ~04:00 MESZ | 25 | `10° / 23° / 27° / 19°` | **13 %** *(abnehmend)* | **★★☆** |
+| **Perseiden** | 17.07.–24.08. | **Fr, 13.08., ~10–12h MESZ** *(12.–14.08.)* | **100–110** | `31° / 44° / 60° / 75°` *(zirkumpolar)* | **82 %** *(unter ~01:30–02:30)* | **★★★** |
+| **Draconiden** | 06.–10.10. | Fr, 08.10., ~24:00 MESZ | ~10 *(var.)* | `50° (22h) / 35° / 22° / 14°` | **64 %** *(zunehmend)* | ★☆☆ |
+| **Orioniden** | 02.10.–07.11. | Do/Fr, 21./22.10. | 20 | `14° / 34° / 52° / 59°` | **53 %** *(abnehmend)* | ★☆☆ |
+| **Leoniden** | 06.–30.11. | Do, 18.11., ~03:00 MEZ | 15 | `8° / 28° / 48° / 63°` | **78 %** *(abnehmend)* | ★☆☆ |
+| **Geminiden** | 04.–17.12. | **Di, 14.12., ~12:30 MEZ** *(13./14.12.)* | **120–150** | `59° / 75° / 67° / 47°` | **99 %** *(Vollmond)* | ★☆☆ *(2028 ★★★)* |
+| **Ursiden** | 17.–26.12. | Do, 23.12., ~05:00 MEZ | 10 *(selten 30+)* | `37° / 43° / 50° / 57°` *(zirkumpolar)* | **23 %** *(abnehmend)* | **★★☆** |
+
+---
+
+## 6. Nachbereitung & Messwerte *(nach dem Dreh ausfüllen)*
+- *Datum, Mondphase & Standort:* …
+- *Gesamtzahl Aufnahmen / eingefangene Meteore:* …
+- *Davon Geminiden (durch Radiant) vs. sporadisch:* …
+- *Gemessener Radiant (RA / Dec) vs. Katalogwert:* …
+- *Lernnotiz für nächste Weitwinkel-Episode:* …

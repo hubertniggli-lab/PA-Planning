@@ -1,0 +1,20 @@
+---
+title: "Notwendiges Bildmaterial"
+subtitle: "Sortierbare To-Do-Arbeitsliste aller Einzelaufnahmen (1 Zeile pro Aufnahme, gepflegt in src/data/capture-plan-2027.json)"
+updated: "2026-12-22"
+tags: [planung, bildmaterial, todo, nina, aufnahmeplan]
+---
+
+<Summary
+  title="Kompakte Arbeitsliste (2027)"
+  keyPoints={[
+    "Pro geplanter Aufnahme eine eigene Zeile – z. B. 52× Sonnenanalemma (EP20), 12× Vollmond (EP14), 12× Polschleife (EP10), 7× Mars (EP03).",
+    "Klick auf jede Spaltenüberschrift sortiert auf-/absteigend (KW, Mond, EP/Motiv, Setup, h/Nacht, Nächte, Wichtig).",
+    "Checkboxen werden lokal im Browser gespeichert (localStorage), Filter zeigen z. B. sofort alle offenen Sony- oder Vollmond-Aufnahmen."
+  ]}
+>
+  Alle Daten liegen zentral in <code>src/data/capture-plan-2027.json</code>. Sobald wir eine Episode in Kapitel 4 im Detail festlegen, passen wir hier ihre Zeilen (KW, Aufwand, Nächte, Wichtig-Hinweis) entsprechend an.
+  <br /><strong>Ferien-Regel 2027:</strong> <strong><code>26.09.–18.10.2027</code> (<code>KW39–KW41</code>, Sardinien)</strong> → <strong>nur <code>Sony</code>-Aufnahmen ohne Fix-Standort</strong> (<code>SEESONNE</code> Plan B, <code>LIBRAT</code> Vollmond); <code>ANALEMMA</code> pausiert (<code>25.09. → 19.10.</code> = nur 24 Tage Lücke!), alle <code>Vixen</code>-Slots liegen davor/danach.
+</Summary>
+
+<CaptureTodoTable />

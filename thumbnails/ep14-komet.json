@@ -1,0 +1,23 @@
+{
+  "episode": "EP 14",
+  "input": "src/assets/images/ep14-comet-base.jpg",
+  "output": "src/assets/images/ep14-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "cropPosition": "centre",
+  "grade": {
+    "brightness": 0.96,
+    "saturation": 1.08
+  },
+  "text": {
+    "position": "bottom-left",
+    "x": 76,
+    "y": 592,
+    "size": 70,
+    "lineHeight": 74,
+    "eyebrow": "KOMETEN-SCHWEIF",
+    "eyebrowSize": 34,
+    "line1": "Kein",
+    "line2": "Rauch."
+  }
+}

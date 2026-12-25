@@ -1,0 +1,46 @@
+{
+  "episode": "EP 09",
+  "input": "src/assets/images/ep09-andromeda-plate.jpg",
+  "output": "src/assets/images/ep09-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "cropPosition": "centre",
+  "grade": {
+    "brightness": 0.94,
+    "saturation": 1.04
+  },
+  "vectors": {
+    "cepheid": {
+      "x": 962,
+      "y": 238,
+      "radius": 26,
+      "starLabel": "V1",
+      "curve": {
+        "x": 768,
+        "y": 644,
+        "width": 420,
+        "height": 86,
+        "cycles": 2.25,
+        "label": "LICHTKURVE · 31,4 T"
+      },
+      "scale": {
+        "x": 76,
+        "y": 134,
+        "width": 448,
+        "wrongRatio": 0.36,
+        "wrongLabel": "0,9",
+        "rightLabel": "2,5 MIO. LJ."
+      }
+    }
+  },
+  "text": {
+    "position": "bottom-left",
+    "x": 76,
+    "y": 632,
+    "size": 72,
+    "lineHeight": 78,
+    "eyebrow": "HUBBLES V1 · 1923",
+    "eyebrowSize": 36,
+    "line1": "Nachgemessen."
+  }
+}

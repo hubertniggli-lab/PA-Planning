@@ -1,0 +1,697 @@
+---
+import rawPlan from '../data/capture-plan-2027.json';
+import rawPubs from '../data/publications.json';
+
+interface CaptureEntry {
+  uid: string;
+  year?: number;
+  kw: number;
+  moon: string;
+  ep: string;
+  label: string;
+  slug: string | null;
+  setup: string;
+  hours: number;
+  nights: number;
+  loc?: string;
+  note: string;
+}
+
+const defaultYear: number = (rawPlan as { year?: number }).year ?? 2027;
+const entries: CaptureEntry[] = (rawPlan as { entries: CaptureEntry[] }).entries;
+const pubMap = new Map<string, { pub: string; pubLabel: string }>(
+  (rawPubs as { schedule: Array<{ ep: string; pub: string; pubLabel: string }> }).schedule.map((p) => [
+    p.ep,
+    { pub: p.pub, pubLabel: p.pubLabel },
+  ]),
+);
+const uniquePubs: Array<{ pub: string; pubLabel: string }> = Array.from(
+  new Map(
+    entries
+      .map((e) => pubMap.get(e.ep))
+      .filter((p): p is { pub: string; pubLabel: string } => Boolean(p))
+      .map((p) => [p.pub, p]),
+  ).values(),
+).sort((a, b) => a.pub.localeCompare(b.pub));
+const uniqueLabels: string[] = Array.from(new Set(entries.map((e) => e.label))).sort((a, b) =>
+  a.localeCompare(b, 'de'),
+);
+
+function moonRank(m: string): number {
+  if (m === '0%') return 0;
+  if (m === '50%') return 1;
+  if (m === '100%') return 2;
+  if (m === 'TAG') return 3;
+  return 4;
+}
+
+function moonClass(m: string): string {
+  if (m === '0%') return 'ct-moon--leer';
+  if (m === '50%') return 'ct-moon--halb';
+  if (m === '100%') return 'ct-moon--voll';
+  if (m === 'TAG') return 'ct-moon--tag';
+  return '';
+}
+
+const MONTH_NAMES = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+
+function kwToYearMonth(kw: number, year: number): { ymKey: number; ymLabel: string } {
+  // Find Thursday of ISO week 1 of `year` (Jan 4 is always in ISO week 1)
+  const jan4 = new Date(Date.UTC(year, 0, 4));
+  const jan4Day = jan4.getUTCDay() || 7;
+  const week1Thu = Date.UTC(year, 0, 4 + (4 - jan4Day));
+  const thu = new Date(week1Thu + (kw - 1) * 7 * 86400000);
+  const y = thu.getUTCFullYear();
+  const m = thu.getUTCMonth() + 1;
+  return {
+    ymKey: y * 100 + m,
+    ymLabel: `${MONTH_NAMES[m - 1]} ${String(y).slice(-2)}`,
+  };
+}
+
+const uniqueMonths = Array.from(
+  new Map(
+    entries.map((e) => {
+      const ym = kwToYearMonth(e.kw, e.year ?? defaultYear);
+      return [ym.ymKey, ym];
+    }),
+  ).values(),
+).sort((a, b) => a.ymKey - b.ymKey);
+
+function fmtHours(h: number): string {
+  return `${h.toFixed(1).replace('.', ',')} h`;
+}
+---
+
+<section class="capture-todo" data-capture-todo>
+  <div class="ct-toolbar">
+    <div class="ct-filters" role="group" aria-label="Filter">
+      <button type="button" class="ct-filter is-active" data-filter="all">Alle ({entries.length})</button>
+      <button type="button" class="ct-filter" data-filter="moon:0%">0%</button>
+      <button type="button" class="ct-filter" data-filter="moon:50%">50%</button>
+      <button type="button" class="ct-filter" data-filter="moon:100%">100%</button>
+      <button type="button" class="ct-filter" data-filter="moon:TAG">TAG</button>
+      <span class="ct-sep" aria-hidden="true">|</span>
+      <button type="button" class="ct-filter" data-filter="setup:Vixen">Vixen</button>
+      <button type="button" class="ct-filter" data-filter="setup:Vixen RED">Vixen RED</button>
+      <button type="button" class="ct-filter" data-filter="setup:Sony">Sony</button>
+      <span class="ct-sep" aria-hidden="true">|</span>
+      <button type="button" class="ct-filter" data-filter="open">Nur offen</button>
+    </div>
+    <div class="ct-toolbar-right">
+      <div class="ct-counter" data-ct-counter>{entries.length} Einträge</div>
+      <button type="button" class="ct-reset" data-ct-reset>Filter zurücksetzen</button>
+    </div>
+  </div>
+
+  <div class="ct-scroll">
+    <table class="ct-table">
+      <thead>
+        <tr>
+          <th class="ct-col-check" title="Erledigt">✓</th>
+          <th class="ct-sortable" data-sort="month" data-type="num">Mon <span class="ct-arrow"></span></th>
+          <th class="ct-sortable" data-sort="kw" data-type="num">KW <span class="ct-arrow">▲</span></th>
+          <th class="ct-sortable" data-sort="moon" data-type="num">Mond <span class="ct-arrow"></span></th>
+          <th class="ct-sortable" data-sort="label" data-type="str">EP/Motiv <span class="ct-arrow"></span></th>
+          <th class="ct-sortable" data-sort="setup" data-type="str">Setup <span class="ct-arrow"></span></th>
+          <th class="ct-sortable ct-num" data-sort="hours" data-type="num">h/N <span class="ct-arrow"></span></th>
+          <th class="ct-sortable ct-num" data-sort="nights" data-type="num">N <span class="ct-arrow"></span></th>
+          <th class="ct-sortable" data-sort="pub" data-type="str">Pub <span class="ct-arrow"></span></th>
+          <th class="ct-sortable" data-sort="loc" data-type="str">Location <span class="ct-arrow"></span></th>
+          <th class="ct-sortable" data-sort="note" data-type="str">Wichtig <span class="ct-arrow"></span></th>
+        </tr>
+        <tr class="ct-filter-row">
+          <th class="ct-col-check">
+            <select class="ct-col-filter" data-col-filter="done" aria-label="Status filtern">
+              <option value="">*</option>
+              <option value="open">☐</option>
+              <option value="done">✓</option>
+            </select>
+          </th>
+          <th>
+            <select class="ct-col-filter" data-col-filter="month" aria-label="Monat filtern">
+              <option value="">Alle</option>
+              {uniqueMonths.map((ym) => (
+                <option value={String(ym.ymKey)}>{ym.ymLabel}</option>
+              ))}
+            </select>
+          </th>
+          <th><input type="text" class="ct-col-filter" data-col-filter="kw" placeholder="z.B. 1-12" aria-label="KW filtern" /></th>
+          <th>
+            <select class="ct-col-filter" data-col-filter="moon" aria-label="Mond filtern">
+              <option value="">Alle</option>
+              <option value="0%">0%</option>
+              <option value="50%">50%</option>
+              <option value="100%">100%</option>
+              <option value="TAG">TAG</option>
+            </select>
+          </th>
+          <th>
+            <select class="ct-col-filter" data-col-filter="label" aria-label="EP oder Motiv filtern">
+              <option value="">Alle</option>
+              {uniqueLabels.map((lbl) => (
+                <option value={lbl}>{lbl}</option>
+              ))}
+            </select>
+          </th>
+          <th>
+            <select class="ct-col-filter" data-col-filter="setup" aria-label="Setup filtern">
+              <option value="">Alle</option>
+              <option value="Vixen">Vixen</option>
+              <option value="Vixen RED">Vixen RED</option>
+              <option value="Sony">Sony</option>
+            </select>
+          </th>
+          <th><input type="text" class="ct-col-filter ct-col-filter--num" data-col-filter="hours" placeholder=">=2" aria-label="Stunden filtern" /></th>
+          <th>
+            <select class="ct-col-filter" data-col-filter="nights" aria-label="Nächte filtern">
+              <option value="">*</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+            </select>
+          </th>
+          <th>
+            <select class="ct-col-filter" data-col-filter="pub" aria-label="Publikationsdatum filtern">
+              <option value="">Alle</option>
+              {uniquePubs.map((p) => (
+                <option value={p.pub}>{p.pubLabel}</option>
+              ))}
+            </select>
+          </th>
+          <th><input type="text" class="ct-col-filter" data-col-filter="loc" placeholder="Ort..." aria-label="Location filtern" /></th>
+          <th><input type="text" class="ct-col-filter" data-col-filter="note" placeholder="Filter..." aria-label="Wichtig filtern" /></th>
+        </tr>
+      </thead>
+      <tbody data-ct-body>
+        {entries.map((e) => {
+          const ym = kwToYearMonth(e.kw, e.year ?? defaultYear);
+          const pubInfo = pubMap.get(e.ep);
+          return (
+          <tr
+            data-uid={e.uid}
+            data-month={ym.ymKey}
+            data-kw={e.kw}
+            data-moon={moonRank(e.moon)}
+            data-moon-label={e.moon}
+            data-label={e.label}
+            data-setup={e.setup}
+            data-hours={e.hours}
+            data-nights={e.nights}
+            data-pub={pubInfo?.pub || ''}
+            data-loc={e.loc || ''}
+            data-note={e.note}
+          >
+            <td class="ct-col-check">
+              <input type="checkbox" class="ct-check" data-uid={e.uid} aria-label={`${e.label} KW ${e.kw} erledigt`} />
+            </td>
+            <td class="ct-month">{ym.ymLabel}</td>
+            <td class="ct-kw">KW{String(e.kw).padStart(2, '0')}</td>
+            <td><span class={`ct-moon ${moonClass(e.moon)}`}>{e.moon}</span></td>
+            <td class="ct-ep">
+              {e.slug ? (
+                <a href={`/notes/${e.slug}`}>{e.label}</a>
+              ) : (
+                <span>{e.label}</span>
+              )}
+            </td>
+            <td class={`ct-setup ct-setup--${e.setup.toLowerCase().replace(/\s+/g, '-')}`}>{e.setup}</td>
+            <td class="ct-num">{fmtHours(e.hours)}</td>
+            <td class="ct-num">{e.nights}</td>
+            <td class="ct-pub">{pubInfo?.pubLabel || '–'}</td>
+            <td class="ct-loc" title={e.loc || ''}>{e.loc || '–'}</td>
+            <td class="ct-note" title={e.note}>{e.note}</td>
+          </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const STORAGE_KEY = 'astronotes-capture-todo-v1';
+    document.querySelectorAll('[data-capture-todo]').forEach((root) => {
+      const body = root.querySelector('[data-ct-body]');
+      const counter = root.querySelector('[data-ct-counter]');
+      const headers = Array.from(root.querySelectorAll('th.ct-sortable'));
+      const filterBtns = Array.from(root.querySelectorAll('.ct-filter'));
+      const colFilters = Array.from(root.querySelectorAll('[data-col-filter]'));
+      const resetBtn = root.querySelector('[data-ct-reset]');
+      const rows = Array.from(body.querySelectorAll('tr'));
+
+      let done = {};
+      try {
+        done = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch {
+        done = {};
+      }
+
+      const saveDone = () => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(done));
+        } catch {}
+      };
+
+      rows.forEach((tr) => {
+        const cb = tr.querySelector('.ct-check');
+        if (!cb) return;
+        const uid = cb.getAttribute('data-uid');
+        if (done[uid]) {
+          cb.checked = true;
+          tr.classList.add('is-done');
+        }
+        cb.addEventListener('change', () => {
+          done[uid] = cb.checked;
+          tr.classList.toggle('is-done', cb.checked);
+          saveDone();
+          applyFilter();
+        });
+      });
+
+      let activeFilter = 'all';
+      let sortKey = 'kw';
+      let sortDir = 1;
+
+      function matchNumExpr(val, rawExpr) {
+        const expr = rawExpr.trim().replace(',', '.').replace(/^kw/i, '');
+        if (!expr) return true;
+        const range = expr.match(/^(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)$/);
+        if (range) return val >= parseFloat(range[1]) && val <= parseFloat(range[2]);
+        const cmp = expr.match(/^(<=|>=|<|>|=)\s*(\d+(?:\.\d+)?)$/);
+        if (cmp) {
+          const n = parseFloat(cmp[2]);
+          if (cmp[1] === '<=') return val <= n;
+          if (cmp[1] === '>=') return val >= n;
+          if (cmp[1] === '<') return val < n;
+          if (cmp[1] === '>') return val > n;
+          return val === n;
+        }
+        const exact = parseFloat(expr);
+        if (!Number.isNaN(exact) && String(exact) === expr.replace(/^0+/, '') || expr === '0') {
+          return val === exact;
+        }
+        return String(val).includes(expr);
+      }
+
+      function applyFilter() {
+        const cf = {};
+        colFilters.forEach((el) => {
+          cf[el.getAttribute('data-col-filter')] = (el.value || '').trim();
+        });
+
+        let visible = 0;
+        rows.forEach((tr) => {
+          const isDone = tr.classList.contains('is-done');
+          const moon = tr.getAttribute('data-moon-label') || '';
+          const setup = tr.getAttribute('data-setup') || '';
+          const month = tr.getAttribute('data-month') || '';
+          const kw = parseFloat(tr.getAttribute('data-kw') || '0');
+          const hours = parseFloat(tr.getAttribute('data-hours') || '0');
+          const nights = tr.getAttribute('data-nights') || '';
+          const pub = tr.getAttribute('data-pub') || '';
+          const loc = (tr.getAttribute('data-loc') || '').toLowerCase();
+          const label = (tr.getAttribute('data-label') || '').toLowerCase();
+          const note = (tr.getAttribute('data-note') || '').toLowerCase();
+
+          let show = true;
+          if (activeFilter === 'open') show = !isDone;
+          else if (activeFilter.startsWith('moon:')) show = moon === activeFilter.slice(5);
+          else if (activeFilter.startsWith('setup:')) show = setup === activeFilter.slice(6);
+
+          if (show && cf.done === 'open') show = !isDone;
+          if (show && cf.done === 'done') show = isDone;
+          if (show && cf.month) show = month === cf.month;
+          if (show && cf.kw) show = matchNumExpr(kw, cf.kw);
+          if (show && cf.moon) show = moon === cf.moon;
+          if (show && cf.label) show = label === cf.label.toLowerCase();
+          if (show && cf.setup) show = setup === cf.setup;
+          if (show && cf.hours) show = matchNumExpr(hours, cf.hours);
+          if (show && cf.nights) show = nights === cf.nights;
+          if (show && cf.pub) show = pub === cf.pub;
+          if (show && cf.loc) show = loc.includes(cf.loc.toLowerCase());
+          if (show && cf.note) show = note.includes(cf.note.toLowerCase());
+
+          tr.hidden = !show;
+          if (show) visible++;
+        });
+        if (counter) counter.textContent = `${visible} / ${rows.length} Einträge`;
+      }
+
+      function applySort(key, type) {
+        if (sortKey === key) {
+          sortDir *= -1;
+        } else {
+          sortKey = key;
+          sortDir = 1;
+        }
+
+        headers.forEach((th) => {
+          const arrow = th.querySelector('.ct-arrow');
+          if (!arrow) return;
+          if (th.getAttribute('data-sort') === sortKey) {
+            arrow.textContent = sortDir === 1 ? '▲' : '▼';
+          } else {
+            arrow.textContent = '';
+          }
+        });
+
+        rows.sort((a, b) => {
+          const av = a.getAttribute(`data-${key}`) || '';
+          const bv = b.getAttribute(`data-${key}`) || '';
+          if (type === 'num') {
+            return (parseFloat(av) - parseFloat(bv)) * sortDir;
+          }
+          return av.localeCompare(bv, 'de') * sortDir;
+        });
+
+        const frag = document.createDocumentFragment();
+        rows.forEach((r) => frag.appendChild(r));
+        body.appendChild(frag);
+      }
+
+      headers.forEach((th) => {
+        th.addEventListener('click', () => {
+          applySort(th.getAttribute('data-sort'), th.getAttribute('data-type'));
+        });
+      });
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          activeFilter = btn.getAttribute('data-filter') || 'all';
+          applyFilter();
+        });
+      });
+
+      colFilters.forEach((el) => {
+        el.addEventListener('input', applyFilter);
+        el.addEventListener('change', applyFilter);
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          colFilters.forEach((el) => { el.value = ''; });
+          activeFilter = 'all';
+          filterBtns.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-filter') === 'all'));
+          applyFilter();
+        });
+      }
+
+      applyFilter();
+    });
+  })();
+</script>
+
+<style is:inline>
+  .capture-todo {
+    margin: 0.75rem 0 2rem;
+    font-size: 0.78rem;
+  }
+
+  .ct-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .ct-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .ct-sep {
+    color: rgba(255, 255, 255, 0.16);
+    padding: 0 0.15rem;
+  }
+
+  .ct-filter {
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .ct-filter:hover {
+    border-color: rgba(232, 188, 114, 0.45);
+    color: var(--text-bright);
+  }
+
+  .ct-filter.is-active {
+    background: rgba(232, 188, 114, 0.16);
+    border-color: rgba(232, 188, 114, 0.55);
+    color: var(--accent-gold-soft);
+  }
+
+  .ct-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .ct-counter {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+
+  .ct-reset {
+    padding: 0.16rem 0.5rem;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    cursor: pointer;
+  }
+
+  .ct-reset:hover {
+    color: var(--accent-gold-soft);
+    border-color: rgba(232, 188, 114, 0.45);
+  }
+
+  .ct-filter-row th {
+    padding: 0.22rem 0.35rem !important;
+    background: #13151c !important;
+    border-bottom: 1px solid rgba(232, 188, 114, 0.22) !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+  }
+
+  .ct-col-filter {
+    width: 100%;
+    min-width: 2.2rem;
+    box-sizing: border-box;
+    padding: 0.16rem 0.28rem;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    background: #0c0d12;
+    color: var(--text-bright);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    line-height: 1.2;
+    outline: none;
+  }
+
+  .ct-col-filter:focus {
+    border-color: rgba(232, 188, 114, 0.6);
+  }
+
+  .ct-col-filter--num {
+    text-align: right;
+  }
+
+  .ct-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    background: #101116;
+  }
+
+  .ct-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 !important;
+    font-size: 0.76rem;
+    line-height: 1.25;
+  }
+
+  .ct-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #161820;
+    color: var(--accent-gold-soft);
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 0.42rem 0.5rem;
+    border-bottom: 1px solid rgba(232, 188, 114, 0.25);
+    white-space: nowrap;
+  }
+
+  .ct-sortable {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .ct-sortable:hover {
+    color: #fff;
+  }
+
+  .ct-arrow {
+    font-size: 0.6rem;
+    margin-left: 0.18rem;
+    opacity: 0.8;
+  }
+
+  .ct-table tbody td {
+    padding: 0.24rem 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  .ct-table tbody tr:hover {
+    background: rgba(232, 188, 114, 0.05);
+  }
+
+  .ct-table tbody tr.is-done {
+    opacity: 0.42;
+    text-decoration: line-through;
+  }
+
+  .ct-col-check {
+    width: 28px;
+    text-align: center !important;
+    padding-left: 0.35rem !important;
+    padding-right: 0.2rem !important;
+  }
+
+  .ct-check {
+    cursor: pointer;
+    accent-color: #d6a55c;
+    margin: 0;
+    vertical-align: middle;
+  }
+
+  .ct-month {
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+  }
+
+  .ct-kw {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-bright);
+    font-weight: 500;
+  }
+
+  .ct-num {
+    text-align: right !important;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ct-moon {
+    display: inline-block;
+    min-width: 2.8rem;
+    text-align: center;
+    padding: 0.06rem 0.35rem;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+  }
+
+  .ct-moon--leer {
+    color: #e8bc72;
+    background: rgba(232, 188, 114, 0.12);
+    border-color: rgba(232, 188, 114, 0.36);
+  }
+
+  .ct-moon--halb {
+    color: #cfe0ff;
+    background: rgba(164, 198, 255, 0.1);
+    border-color: rgba(164, 198, 255, 0.3);
+  }
+
+  .ct-moon--voll {
+    color: #f6f2e9;
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+
+  .ct-moon--tag {
+    color: #fbd38d;
+    background: rgba(251, 211, 141, 0.1);
+    border-color: rgba(251, 211, 141, 0.34);
+  }
+
+  .ct-ep a {
+    color: var(--text-bright);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    font-weight: 500;
+  }
+
+  .ct-ep a:hover {
+    color: var(--accent-gold-soft);
+    border-bottom-color: rgba(232, 188, 114, 0.5);
+  }
+
+  .ct-setup {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+  }
+
+  .ct-setup--vixen {
+    color: #93c5fd;
+  }
+
+  .ct-setup--vixen-red {
+    color: #7dd3fc;
+    font-weight: 600;
+  }
+
+  .ct-setup--sony {
+    color: #fdba74;
+  }
+
+  .ct-pub {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-gold-soft);
+    font-size: 0.7rem;
+  }
+
+  .ct-loc {
+    color: var(--text-primary);
+    max-width: 9rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ct-note {
+    color: var(--text-muted);
+    max-width: 15rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>

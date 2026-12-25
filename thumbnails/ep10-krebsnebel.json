@@ -1,0 +1,45 @@
+{
+  "episode": "EP 10",
+  "input": "src/assets/images/ep10-crab-base.png",
+  "output": "src/assets/images/ep10-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "extract": {
+    "left": 0,
+    "top": 105,
+    "width": 528,
+    "height": 297
+  },
+  "grade": {
+    "brightness": 1.05,
+    "saturation": 1.12
+  },
+  "vectors": {
+    "expansionRings": {
+      "cx": 782,
+      "cy": 360,
+      "rotateDeg": -14,
+      "innerRx": 176,
+      "innerRy": 146,
+      "outerRx": 244,
+      "outerRy": 204,
+      "innerLabel": "1955",
+      "innerLabelX": 886,
+      "innerLabelY": 274,
+      "outerLabel": "2027",
+      "outerLabelX": 968,
+      "outerLabelY": 182
+    }
+  },
+  "text": {
+    "position": "bottom-left",
+    "x": 76,
+    "y": 566,
+    "size": 76,
+    "lineHeight": 82,
+    "eyebrow": "SUPERNOVA · 1054",
+    "eyebrowSize": 36,
+    "line1": "Er wächst",
+    "line2": "noch."
+  }
+}

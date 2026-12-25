@@ -1,0 +1,223 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { toc, formatChapterNumber } from '../lib/toc';
+---
+
+<BaseLayout>
+  <section class="toc-hero">
+    <p class="toc-eyebrow">Astrofotografie &amp; Astrophysik · Kanal-Notizbuch</p>
+    <h1 class="toc-title">{toc.title}</h1>
+    <p class="toc-subtitle">{toc.subtitle}</p>
+    <div class="toc-divider" aria-hidden="true"></div>
+  </section>
+
+  <nav class="toc-chapters" aria-label="Table of Contents">
+    {
+      toc.chapters.map((chapter) => (
+        <section class="chapter-section" id={chapter.id}>
+          <header class="chapter-header">
+            <span class="chapter-num">Chapter {formatChapterNumber(chapter.number)}</span>
+            <h2 class="chapter-title">{chapter.title}</h2>
+            {chapter.description && <p class="chapter-desc">{chapter.description}</p>}
+          </header>
+
+          {chapter.pages.length > 0 ? (
+            <ol class="page-list">
+              {chapter.pages.map((page, idx) => (
+                <li class="page-item">
+                  <a href={`/notes/${page.slug}`} class="page-link">
+                    <span class="page-index">
+                      {chapter.number}.{idx + 1}
+                    </span>
+                    <span class="page-meta">
+                      <span class="page-title">{page.title}</span>
+                      {page.subtitle && <span class="page-subtitle">{page.subtitle}</span>}
+                    </span>
+                    <span class="page-arrow" aria-hidden="true">
+                      &rarr;
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <div class="chapter-empty">
+              <span>No notes published in this chapter yet.</span>
+            </div>
+          )}
+        </section>
+      ))
+    }
+  </nav>
+</BaseLayout>
+
+<style>
+  .toc-hero {
+    padding: 0.75rem 0 2.75rem;
+  }
+
+  .toc-eyebrow {
+    margin: 0 0 0.85rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+  }
+
+  .toc-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 5vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--text-bright);
+  }
+
+  .toc-subtitle {
+    margin: 0.9rem 0 0;
+    max-width: 36rem;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  .toc-divider {
+    margin-top: 2.25rem;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      var(--border-warm) 0%,
+      var(--border-subtle) 55%,
+      transparent 100%
+    );
+  }
+
+  .toc-chapters {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .chapter-header {
+    margin-bottom: 1.15rem;
+  }
+
+  .chapter-num {
+    display: inline-block;
+    margin-bottom: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+  }
+
+  .chapter-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.65rem;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--text-bright);
+  }
+
+  .chapter-desc {
+    margin: 0.45rem 0 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  .page-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .page-item {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .page-link {
+    display: grid;
+    grid-template-columns: 2.75rem 1fr auto;
+    align-items: baseline;
+    gap: 0.75rem 1rem;
+    padding: 1.1rem 0.75rem;
+    margin: 0 -0.75rem;
+    border-radius: 6px;
+    color: inherit;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .page-link:hover {
+    background: rgba(214, 165, 92, 0.055);
+  }
+
+  .page-index {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    transition: color 0.18s ease;
+  }
+
+  .page-link:hover .page-index {
+    color: var(--accent-gold);
+  }
+
+  .page-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .page-title {
+    font-family: var(--font-serif);
+    font-size: 1.22rem;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--text-bright);
+    transition: color 0.18s ease;
+  }
+
+  .page-link:hover .page-title {
+    color: var(--accent-gold-soft);
+  }
+
+  .page-subtitle {
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  .page-arrow {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  .page-link:hover .page-arrow {
+    color: var(--accent-gold);
+    transform: translateX(4px);
+  }
+
+  .chapter-empty {
+    padding: 1.1rem 1.25rem;
+    border: 1px dashed var(--border-subtle);
+    border-radius: 6px;
+    font-size: 0.86rem;
+    font-style: italic;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.012);
+  }
+
+  @media (max-width: 640px) {
+    .page-link {
+      grid-template-columns: 2.2rem 1fr auto;
+      padding: 1rem 0.5rem;
+      margin: 0 -0.5rem;
+    }
+  }
+</style>

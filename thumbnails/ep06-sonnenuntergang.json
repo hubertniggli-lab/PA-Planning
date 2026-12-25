@@ -1,0 +1,40 @@
+{
+  "episode": "EP 06",
+  "input": "src/assets/images/ep06-sunset-base.jpg",
+  "output": "src/assets/images/ep06-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "cropPosition": "centre",
+  "extract": {
+    "left": 454,
+    "top": 183,
+    "width": 704,
+    "height": 396
+  },
+  "grade": {
+    "brightness": 1,
+    "saturation": 1.04
+  },
+  "vectors": {
+    "sunsetMirror": {
+      "cx": 889,
+      "horizonY": 351,
+      "sunCenterY": 313,
+      "radius": 94,
+      "showBracket": true,
+      "ghostLabel": "FLACH",
+      "ghostLabelSize": 36
+    }
+  },
+  "text": {
+    "position": "bottom-left",
+    "x": 76,
+    "y": 566,
+    "size": 76,
+    "lineHeight": 82,
+    "eyebrow": "FLACH VS. RUND",
+    "eyebrowSize": 35,
+    "line1": "Etwas",
+    "line2": "fehlt."
+  }
+}

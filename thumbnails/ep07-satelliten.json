@@ -1,0 +1,26 @@
+{
+  "episode": "EP 07",
+  "output": "src/assets/images/ep07-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "syntheticSplitSatellites": {
+    "seed": 20270701,
+    "splitX": 640,
+    "starCount": 950,
+    "leftCount": 3,
+    "rightCount": 180,
+    "leftLabel": "HEUTE",
+    "rightLabel": "1 MIO.",
+    "labelY": 98
+  },
+  "text": {
+    "position": "bottom-left",
+    "x": 76,
+    "y": 640,
+    "size": 70,
+    "lineHeight": 74,
+    "eyebrow": "STARMIND · 2040",
+    "eyebrowSize": 35,
+    "line1": "Nachgerechnet."
+  }
+}

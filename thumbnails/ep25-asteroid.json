@@ -1,0 +1,22 @@
+{
+  "episode": "ASTEROID",
+  "input": "src/assets/images/ep25-asteroid-base.png",
+  "output": "src/assets/images/ep25-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "grade": {
+    "brightness": 1.0,
+    "saturation": 1.05
+  },
+  "text": {
+    "position": "bottom-left",
+    "x": 76,
+    "y": 566,
+    "size": 70,
+    "lineHeight": 76,
+    "eyebrow": "EKLIPTIK · 1 NACHT",
+    "eyebrowSize": 34,
+    "line1": "Der unsichtbare",
+    "line2": "Strom."
+  }
+}

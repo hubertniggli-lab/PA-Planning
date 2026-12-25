@@ -1,0 +1,54 @@
+---
+title: "CEPHEID · Warum Edwin Hubble bei Andromeda falsch lag"
+subtitle: "1923 entdeckte Edwin Hubble in Andromeda einen einzelnen pulsierenden Stern (V1) und sprengte die Grenzen der Milchstrasse – lag bei der Entfernung aber fast um Faktor 3 daneben. Kann ich V1 selbst messen?"
+updated: "2026-12-24"
+episode: 12
+status: "Idee"
+tags: [projekte, ep12]
+---
+
+<YouTubePreview
+  name="ep09-thumbnail.png"
+  title="Warum Edwin Hubble bei Andromeda falsch lag"
+  duration="12:50"
+  channel="AstroNotizen"
+/>
+
+<Summary
+  title="Episoden-Steckbrief (CEPHEID)"
+  keyPoints={["Bedingung: 50% Mond OK (G-Filter)","Saison / Fenster: KW32–KW45 (Aug–Nov 2027)","Setup: Vixen ohne Reducer (890 mm)"]}
+>
+  <strong>Leitfrage:</strong> 1923 entdeckte Edwin Hubble in Andromeda einen einzelnen pulsierenden Stern (V1) und sprengte die Grenzen der Milchstrasse – lag bei der Entfernung aber fast um Faktor 3 daneben. Kann ich V1 selbst messen?
+</Summary>
+
+## 1. Rahmen & Bedingungen
+
+| Feld | Inhalt |
+| --- | --- |
+| **Episode / Titel** | `CEPHEID:` **Warum Edwin Hubble bei Andromeda falsch lag** |
+| **Status** | `Idee` |
+| **Bedingung** | **`50%` Mond OK** *(bei `> 45°` Mondabstand)* |
+| **Saison / Fenster** | **`KW32–KW45` (Aug–Nov 2027)** · *Ferien `26.09.–18.10.` (`KW39–KW41`) frei!* |
+| **Setup** | `Vixen` ohne Reducer (`890 mm`, `0,87″/px`) + `ASI6200MM Pro` (`G`-Filter) |
+| **Ziel-Länge** | `12:50` |
+
+## 2. 5-Akt-Übersicht
+
+- **Akt 1 · Haken:** 1923 fotografiert Edwin Hubble den äusseren Spiralarm von Andromeda – und ritzt mit rotem Stift „VAR!“ auf die Glasplatte. Doch seine berühmte Entfernung (~900.000 Lj.) war fast um Faktor 3 falsch.
+- **Akt 2 · Mission:** Vorab 1 Test-Stack auf M31-V1 (RA 00h41m27s, Dec +41°10′10″, 18,5–19,5 mag, P = 31,41 Tage) am Vixen SD115SII + ASI6200MM Pro. Dann 6–8 kurze Epochen à 30–60 min in L/G über ~5–6 Wochen im Herbst (Synergie mit `M31GALAX`!).
+- **Akt 3 · Konflikt:** Das reine SNR reicht locker (SNR ~18–53, σ ≈ 0,02–0,06 mag bei &gt;1 mag Amplitude). Die echten Gegner sind Crowding/Seeing, interstellarer Staub (~10–25 % Distanzfehler) und das Schweizer Herbstwetter.
+- **Akt 4 · Messung:** Apertur-/Differenzphotometrie auf V1 gegen Gaia-DR3/APASS-Sterne, Lichtkurve falten (P ≈ 31,4 T) und über die Perioden-Leuchtkraft-Beziehung die Entfernung bestimmen – samt dem grossen Twist von Walter Baade (1952: Pop I vs. Pop II Cepheiden).
+- **Akt 5 · Auflösung:** Warum selbst ein Faktor-3-Fehler von Edwin Hubble das Universum erst richtig öffnete – und unsere eigene Lichtkurve von M31-V1 als Stufe 2 der kosmischen Entfernungsleiter (direkt nach Barnards Parallaxe in `BARNARD2`).
+
+## 3. Bildmaterial & Aufnahme-Plan *(Standard-Format)*
+
+| Feld | Vorgabe für `CEPHEID` |
+| --- | --- |
+| **Ziel / Koordinaten** | **`M31-V1`** (`RA 00h 41m 27s`, `Dec +41° 10′ 10″`, `18,5–19,5 mag`, **`P = 31,41 Tage`**, Amplitude `> 1,0 mag`) |
+| **Die 6 Epochen (`KW32–KW45`)** | **E1 `KW32`** *(Aug)* · **E2 `KW34`** *(Aug)* · **E3 `KW36`** *(Sep)* · **E4 `KW38`** *(vor Ferien)* · *(Pause `KW39–KW41` Sardinien-Ferien, nur Sony)* · **E5 `KW43`** *(Okt)* · **E6 `KW45`** *(Nov)* → **`~3` volle Zyklen**, ideal für wetterfestes *Phase-Folding*! |
+| **Bedingung / Mond** | **`50%` OK** *(bei `> 45°` Mondabstand – in `M31GALAX` war `19 mag` sogar bei starkem Mond drauf!)* |
+| **Location** | **`Zuhause / Garten`** *(auch von **Sardinien** problemlos mischbar – Ensemble-Photometrie kürzt Breite & Luftmasse heraus!)* |
+| **Setup & Filter** | **`Vixen` ohne Reducer** (`890 mm`, `0,87″/px` – trennt `V1` besser vom Spiralarm!) + **`G`-Filter** *(Proxy für Johnson-$V$; Fallback `L` bei Dunst)* |
+| **Sequenz je Epoche** | **`15–20 × 180 s`** (`45–60 min` netto, `Gain 100`) → `SNR ≈ 15–25` · **NTP-Zeitsync (`DATE-OBS`)** · **`Flats` & `Darks`** |
+| **Zeitaufwand** | **`~1,0 h` brutto × `6` Epochen** = **`6,0 h` gesamt** *(+ bestehender `M31GALAX`-Stack als Gratis-Epoche 0 & Hero-Hintergrund!)* |
+| **Kalibration (`Vmag`)** | **Ensemble-Photometrie** direkt im selben Bild gegen **`5–10` ruhige `APASS`/`Gaia DR3`-Vergleichssterne** (`BP−RP ≈ 0,8–1,5`, ähnlicher Farbindex wie `V1`) + **lokaler Hintergrund-Ring (Annulus)** gegen M31-Spiralarm · Gesamtfehler ca. **`±0,05–0,10 mag`** |

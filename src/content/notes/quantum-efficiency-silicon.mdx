@@ -1,0 +1,83 @@
+---
+title: "Physics of Silicon Quantum Efficiency"
+tags: [astrophysics, sensor-physics, semiconductors, quantum-efficiency, silicon]
+---
+
+# Physics of Silicon Quantum Efficiency
+
+The quantum efficiency curve $\eta(\lambda)$ of a back-illuminated (BSI) silicon CMOS sensor—such as the Sony IMX455 peaking at $91.7\%$ near $454\;\text{nm}$, falling to $57\%$ at $\text{H}\alpha$ ($656\;\text{nm}$), and vanishing near $1100\;\text{nm}$—is governed directly by **optical absorption in silicon** and **device geometry**.
+
+---
+
+## 1. Fundamental Equation (Lambert–Beer Absorption)
+
+As light of wavelength $\lambda$ enters an active silicon layer (epitaxial depletion region) of thickness $d$—typically $d \approx 3\text{–}5\;\mu\text{m}$ in modern BSI CMOS image sensors—its intensity decays exponentially with depth $z$:
+
+$$
+I(z) = I_0\,\big(1 - R(\lambda)\big)\, e^{-\alpha(\lambda)\, z}
+$$
+
+where $R(\lambda)$ is the surface reflectance and $\alpha(\lambda)$ is silicon's wavelength-dependent absorption coefficient. Its inverse defines the **absorption (penetration) depth**:
+
+$$
+L_{\text{abs}}(\lambda) = \frac{1}{\alpha(\lambda)}
+$$
+
+which is the depth at which $1 - 1/e \approx 63.2\%$ of the entering photons have been absorbed.
+
+The external quantum efficiency $\eta(\lambda)$ is the product of three factors:
+
+$$
+\eta(\lambda) = \underbrace{\big(1 - R(\lambda)\big)}_{\text{AR transmission}} \cdot \underbrace{\left(1 - e^{-\alpha(\lambda)\, d}\right)}_{\text{absorbed fraction}} \cdot \underbrace{\eta_{\text{coll}}(\lambda)}_{\text{charge collection}}
+$$
+
+---
+
+## 2. Why $\eta(\lambda)$ Has Four Distinct Regimes
+
+Because silicon is an **indirect-bandgap semiconductor** ($E_g \approx 1.12\;\text{eV}$), its absorption depth $L_{\text{abs}}(\lambda)$ spans **more than three orders of magnitude** across the optical and near-infrared spectrum:
+
+| Wavelength $\lambda$ | Typical Line | Absorption Depth $L_{\text{abs}}$ in Si | Absorbed in $d \approx 3.5\;\mu\text{m}$ | Sony IMX455 Measured QE |
+| :--- | :--- | :---: | :---: | :---: |
+| $400\;\text{nm}$ | Violet | $\approx 0.1\;\mu\text{m}$ | $100\%$ *(surface losses)* | $\approx 72\%$ |
+| $454\;\text{nm}$ | Blue Peak | $\approx 0.4\;\mu\text{m}$ | $99.98\%$ | $91.7\%$ |
+| $501\;\text{nm}$ | O-III | $\approx 0.9\;\mu\text{m}$ | $98\%$ | $90\%$ |
+| $656\;\text{nm}$ | $\text{H}\alpha$ | $\approx 3.5\;\mu\text{m}$ | $63\%$ | $57\%$ |
+| $900\;\text{nm}$ | NIR | $\approx 33\;\mu\text{m}$ | $10\%$ | $\approx 10\%$ |
+| $> 1107\;\text{nm}$ | IR Cutoff | $\to \infty$ | $0\%$ | $0\%$ |
+
+### A. Peak Sensitivity ($450\text{–}500\;\text{nm}$)
+
+At $450\text{–}500\;\text{nm}$, the absorption depth ($0.4\text{–}1.0\;\mu\text{m}$) is ideal: deep enough to avoid surface recombination, yet shallow enough that essentially $100\%$ of entering photons are absorbed inside the thin silicon layer. In a **back-illuminated (BSI)** sensor, light enters directly from the rear side without obstruction by metal readout wiring, so only residual surface reflection $R(\lambda) \approx 8\%$ limits the peak to $\sim 92\%$.
+
+### B. Red & Near-Infrared Roll-Off ($500\text{–}1100\;\text{nm}$)
+
+In an indirect semiconductor, exciting an electron across the bandgap near $E_g = 1.12\;\text{eV}$ requires simultaneous absorption or emission of a lattice phonon to conserve crystal momentum. This makes photon absorption much less probable at longer wavelengths:
+
+* At $\text{H}\alpha$ ($656\;\text{nm}$), $L_{\text{abs}} \approx 3.5\;\mu\text{m}$ is comparable to the active silicon thickness $d$, so roughly a third of the photons pass through unabsorbed:
+  $$
+  \eta(656\;\text{nm}) \approx 0.92 \cdot \left(1 - e^{-3.5 / 3.5}\right) \approx 58\%
+  $$
+* Beyond the bandgap cutoff wavelength:
+  $$
+  \lambda_g = \frac{h c}{E_g} \approx \frac{1240\;\text{eV}\cdot\text{nm}}{1.12\;\text{eV}} \approx 1107\;\text{nm}
+  $$
+  photons lack sufficient energy to excite electrons across the bandgap, and silicon becomes transparent ($\eta \to 0$).
+
+### C. Blue / UV Drop-Off ($< 450\;\text{nm}$)
+
+Below $450\;\text{nm}$, silicon transitions toward direct optical transitions and $\alpha(\lambda)$ rises steeply ($L_{\text{abs}} \approx 0.1\;\mu\text{m}$ at $400\;\text{nm}$, dropping to $\sim 10\;\text{nm}$ in the UV). Photoelectrons are created right at the illuminated surface where crystal defects cause rapid **surface recombination** (reducing $\eta_{\text{coll}}$), while reflection $R(\lambda)$ and absorption in microlenses and cover glass increase.
+
+### D. NIR Ripples ($750\text{–}1000\;\text{nm}$): Thin-Film Etaloning
+
+In high-resolution BSI QE curves (such as the IMX455), weak periodic ripples appear between $750$ and $1000\;\text{nm}$. Because long-wavelength light traverses the thin, plane-parallel silicon membrane and partially reflects off the front-side interface, it forms a **Fabry–Pérot cavity** (*etaloning*), producing constructive and destructive interference fringes.
+
+---
+
+## 3. Open-Access References
+
+* **Honsberg, C. & Bowden, S. (Arizona State University), *PVEducation — Absorption Depth & Quantum Efficiency*:**
+  * [Absorption Depth in Silicon](https://www.pveducation.org/pvcdrom/pn-junctions/absorption-depth)
+  * [Quantum Efficiency](https://www.pveducation.org/pvcdrom/solar-cell-operation/quantum-efficiency)
+* **Hamamatsu Photonics, *Characteristics and Use of Si Photodiodes / Image Sensors*:**
+  * Technical notes on silicon spectral response, penetration depth, and back-thinned sensor architecture at [hamamatsu.com](https://www.hamamatsu.com).

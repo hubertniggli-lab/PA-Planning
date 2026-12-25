@@ -1,0 +1,163 @@
+---
+title: "Arrhenius Relation for Silicon Dark Current"
+tags: [astrophysics, sensor-physics, semiconductors, dark-current, arrhenius]
+---
+
+# Origin of the Arrhenius Relation for Silicon Dark Current
+
+In cooled CMOS and CCD image sensors, thermal dark current grows exponentially with temperature according to an **Arrhenius relation**:
+
+$$
+\mu_I(T) = A \cdot \exp\!\left(-\frac{E_a}{k_B T}\right) + I_0
+$$
+
+Rather than being a purely empirical fit, this exponential dependence follows directly from **Fermi–Dirac statistics** and **semiconductor junction physics** in a reverse-biased silicon photodiode. Moreover, the measured activation energy $E_a$ directly reveals *which* microscopic mechanism dominates in a given sensor.
+
+---
+
+## 1. Intrinsic Carrier Concentration from Fermi–Dirac Statistics
+
+In a semiconductor with conduction band edge $E_c$, valence band edge $E_v$, and bandgap energy $E_g = E_c - E_v$ ($E_g \approx 1.12\;\text{eV}$ in silicon at $300\;\text{K}$), the probability that an electronic state at energy $E$ is occupied is given by the **Fermi–Dirac distribution**:
+
+$$
+f(E) = \frac{1}{\exp\!\left(\frac{E - E_F}{k_B T}\right) + 1}
+$$
+
+where $E_F$ is the Fermi level and $k_B = 8.6173 \times 10^{-5}\;\text{eV/K}$ is Boltzmann's constant.
+
+At room and cooling temperatures ($T \in [250\;\text{K}, 305\;\text{K}]$), thermal energy is $k_B T \approx 0.022\text{–}0.026\;\text{eV}$, which is far smaller than half the silicon bandgap ($E_g / 2 \approx 0.56\;\text{eV}$). For non-degenerate silicon ($E_c - E_F \gg k_B T$ and $E_F - E_v \gg k_B T$), the $+1$ in the denominator is negligible and Fermi–Dirac statistics reduces to the **Boltzmann approximation**:
+
+$$
+f(E) \approx \exp\!\left(-\frac{E - E_F}{k_B T}\right) \quad (E \ge E_c)
+$$
+
+Integrating the occupation probability against the 3D parabolic density of states $g_c(E) \propto \sqrt{E - E_c}$ in the conduction band yields the equilibrium electron concentration $n_0$, and symmetrically for holes $p_0$ in the valence band:
+
+$$
+n_0 = N_c(T)\,\exp\!\left(-\frac{E_c - E_F}{k_B T}\right), \qquad p_0 = N_v(T)\,\exp\!\left(-\frac{E_F - E_v}{k_B T}\right)
+$$
+
+where the effective densities of states scale with temperature as:
+
+$$
+N_c(T) = 2\left(\frac{2\pi m_e^* k_B T}{h^2}\right)^{3/2} \propto T^{3/2}, \qquad N_v(T) = 2\left(\frac{2\pi m_h^* k_B T}{h^2}\right)^{3/2} \propto T^{3/2}
+$$
+
+### Law of Mass Action and Intrinsic Carrier Density $n_i(T)$
+
+Multiplying $n_0$ and $p_0$ cancels the Fermi level $E_F$ completely, leaving only the bandgap $E_g = E_c - E_v$:
+
+$$
+n_0 \, p_0 = n_i^2(T) = N_c(T)\, N_v(T)\,\exp\!\left(-\frac{E_g}{k_B T}\right) \propto T^3\,\exp\!\left(-\frac{E_g}{k_B T}\right)
+$$
+
+Taking the square root gives the **intrinsic carrier concentration**:
+
+$$
+n_i(T) = \sqrt{N_c(T)\, N_v(T)}\,\exp\!\left(-\frac{E_g}{2 k_B T}\right) \propto T^{3/2}\,\exp\!\left(-\frac{E_g}{2 k_B T}\right)
+$$
+
+---
+
+## 2. Two Microscopic Dark-Current Mechanisms in a Photodiode
+
+A pixel photodiode operates under reverse bias, consisting of a depleted space-charge region (width $W$) bordered by quasi-neutral doped silicon (e.g., p-type substrate with acceptor doping $N_A$). Two distinct thermal mechanisms inject dark electrons into the potential well:
+
+### Mechanism A: Bulk Diffusion Dark Current ($E_a \approx E_g$)
+
+In the quasi-neutral p-type silicon outside the depletion region, the equilibrium minority electron concentration is fixed by the law of mass action:
+
+$$
+n_{p0}(T) = \frac{n_i^2(T)}{N_A}
+$$
+
+Thermally generated minority electrons within one diffusion length $L_n = \sqrt{D_n \tau_n}$ of the junction diffuse into the depletion region and are swept into the pixel well. The resulting diffusion dark current density is:
+
+$$
+J_{\text{diff}}(T) = q\,\frac{D_n}{L_n}\, n_{p0}(T) = q\,\frac{D_n}{L_n N_A}\, n_i^2(T) \propto T^3\,\exp\!\left(-\frac{E_g}{k_B T}\right)
+$$
+
+Because $J_{\text{diff}}$ scales with $n_i^2(T)$, its activation energy equals the **full silicon bandgap**:
+
+$$
+E_a \approx E_g \approx 1.12\;\text{eV}
+$$
+
+### Mechanism B: Depletion-Region Generation via Mid-Gap Traps (SRH, $E_a \approx E_g / 2$)
+
+Inside the depleted space-charge region ($n \approx p \approx 0$), crystal defects or interface states at energy $E_t$ inside the bandgap act as stepping stones for thermal electron–hole pair generation (**Shockley–Read–Hall** mechanism). The SRH generation rate per unit volume is:
+
+$$
+U_{\text{SRH}} = \frac{n_i(T)}{\tau_p \exp\!\left(\frac{E_t - E_i}{k_B T}\right) + \tau_n \exp\!\left(\frac{E_i - E_t}{k_B T}\right)}
+$$
+
+This rate peaks sharply for traps near the intrinsic mid-gap level ($E_t \approx E_i$), where $U_{\text{SRH}} \approx \frac{n_i(T)}{2\tau_g}$. Integrating over the depletion width $W$ gives the depletion dark current density:
+
+$$
+J_{\text{SRH}}(T) = q\, W\, U_{\text{SRH}} \propto \frac{n_i(T)}{\tau_g} \propto T^{3/2}\,\exp\!\left(-\frac{E_g}{2 k_B T}\right)
+$$
+
+Because $J_{\text{SRH}}$ scales linearly with $n_i(T)$, its activation energy is approximately **half the bandgap**:
+
+$$
+E_a \approx \frac{E_g}{2} \approx 0.56\;\text{eV}
+$$
+
+---
+
+## 3. Why the Simple Arrhenius Form Is Accurate
+
+Combining both thermal mechanisms with a weak, temperature-independent leakage floor $I_0$ (e.g., trap-assisted tunneling and peripheral readout leakage) gives:
+
+$$
+\mu_I(T) = C_{\text{diff}}\, T^3 \exp\!\left(-\frac{E_g}{k_B T}\right) + C_{\text{SRH}}\, T^{3/2} \exp\!\left(-\frac{E_g}{2 k_B T}\right) + I_0
+$$
+
+Across the practical astrophotography cooling range from $-20\,^\circ\text{C}$ ($253\;\text{K}$) to $+30\,^\circ\text{C}$ ($303\;\text{K}$):
+
+* The algebraic prefactor $T^3$ changes by only a factor of $(303 / 253)^3 \approx 1.72$.
+* Over the same interval, $\exp(-E_g / (k_B T))$ changes by a factor of **$\sim 4{,}800$**.
+
+Therefore, absorbing the slowly varying $T^3$ or $T^{3/2}$ prefactor into a constant $A$ yields the **extended Arrhenius model** to high accuracy:
+
+$$
+\mu_I(T) = A \cdot \exp\!\left(-\frac{E_a}{k_B T}\right) + I_0
+$$
+
+*(Note: $E_g(T)$ itself also decreases slightly with temperature according to the Varshni relation, by $\sim 0.015\;\text{eV}$ between $-20\,^\circ\text{C}$ and $+30\,^\circ\text{C}$, which shifts the effective $E_a$ by less than $1\text{–}2\%$.)*
+
+---
+
+## 4. Derivation of the Doubling Temperature $\Delta T_2$
+
+In the thermally dominated regime ($\mu_I \gg I_0$), the temperature step $\Delta T_2$ required to double the dark current satisfies:
+
+$$
+\frac{\mu_I(T + \Delta T_2)}{\mu_I(T)} = \exp\!\left[-\frac{E_a}{k_B}\left(\frac{1}{T + \Delta T_2} - \frac{1}{T}\right)\right] = 2
+$$
+
+Taking the natural logarithm and using $\frac{1}{T} - \frac{1}{T + \Delta T_2} = \frac{\Delta T_2}{T(T + \Delta T_2)} \approx \frac{\Delta T_2}{T^2}$ for $\Delta T_2 \ll T$:
+
+$$
+\Delta T_2 \approx \frac{k_B T^2 \ln 2}{E_a}
+$$
+
+Evaluating at $T = 273\;\text{K}$ ($0\,^\circ\text{C}$):
+
+* **Diffusion-dominated BSI CMOS ($E_a \approx 1.04\;\text{eV}$, e.g., Sony IMX455):**
+  $$
+  \Delta T_2 \approx \frac{8.617 \times 10^{-5} \cdot 273^2 \cdot 0.693}{1.04} \approx 4.3\,^\circ\text{C}
+  $$
+* **SRH-dominated sensor ($E_a \approx 0.60\;\text{eV}$):**
+  $$
+  \Delta T_2 \approx \frac{8.617 \times 10^{-5} \cdot 273^2 \cdot 0.693}{0.60} \approx 7.4\,^\circ\text{C}
+  $$
+
+---
+
+## 5. Physical Interpretation for Modern BSI CMOS Sensors (Sony IMX455)
+
+Fitting the extended Arrhenius model to the ZWO ASI6200MM Pro (Sony IMX455) datasheet from $-20\,^\circ\text{C}$ to $+30\,^\circ\text{C}$ yields **$E_a \approx 1.04\;\text{eV}$** and **$I_0 \approx 0.00018\;\text{e}^-/\text{s/px}$**:
+
+* An activation energy close to the full silicon bandgap ($1.04\;\text{eV} \approx E_g$) confirms that modern back-illuminated pinned-photodiode CMOS sensors achieve such low crystal-defect and interface-trap densities that **SRH depletion generation is strongly suppressed**, leaving **bulk diffusion** as the dominant thermal source above $0\,^\circ\text{C}$.
+* Below $-10\,^\circ\text{C}$, the steep $e^{-E_g / (k_B T)}$ diffusion term drops below the temperature-independent leakage floor $I_0$, explaining mathematically why cooling far below $-10\,^\circ\text{C}$ yields diminishing returns in dark-current reduction.

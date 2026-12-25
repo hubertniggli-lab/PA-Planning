@@ -1,0 +1,236 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Summary from '../../components/Summary.astro';
+import Formula from '../../components/Formula.astro';
+import InlineImage from '../../components/InlineImage.astro';
+import IdeasBacklog from '../../components/IdeasBacklog.astro';
+import YouTubePreview from '../../components/YouTubePreview.astro';
+import YearCalendar from '../../components/YearCalendar.astro';
+import CaptureTodoTable from '../../components/CaptureTodoTable.astro';
+import PublicationTable from '../../components/PublicationTable.astro';
+import { getFlatPages, getPageContext, formatChapterNumber } from '../../lib/toc';
+
+export async function getStaticPaths() {
+  const flatPages = getFlatPages();
+  const entries = await getCollection('notes');
+  const entryMap = new Map(entries.map((entry) => [entry.id, entry]));
+
+  return flatPages.map((tocEntry) => {
+    const mdxEntry = entryMap.get(tocEntry.page.slug);
+    if (!mdxEntry) {
+      throw new Error(
+        `[AstroNotes] Page "${tocEntry.page.slug}" is listed in src/data/toc.json, but "src/content/notes/${tocEntry.page.slug}.mdx" was not found.`,
+      );
+    }
+    return {
+      params: { slug: tocEntry.page.slug },
+      props: { entry: mdxEntry },
+    };
+  });
+}
+
+const { entry } = Astro.props;
+const slug = Astro.params.slug ?? '';
+const ctx = getPageContext(slug);
+
+if (!ctx) {
+  throw new Error(`[AstroNotes] Missing TOC context for slug "${slug}".`);
+}
+
+const { current, prev, next } = ctx;
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+  title={current.page.title}
+  description={current.page.subtitle ?? entry.data.subtitle}
+  showBackToContents={true}
+>
+  <article class="note-article">
+    <header class="note-header">
+      <nav class="note-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Contents</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span>
+          Chapter {formatChapterNumber(current.chapter.number)} &middot; {current.chapter.title}
+        </span>
+      </nav>
+
+      <div class="note-section-tag">Section {current.sectionNumber}</div>
+      <h1 class="note-title">{entry.data.title ?? current.page.title}</h1>
+      {
+        (entry.data.subtitle ?? current.page.subtitle) && (
+          <p class="note-subtitle">{entry.data.subtitle ?? current.page.subtitle}</p>
+        )
+      }
+      {
+        entry.data.updated && (
+          <p class="note-updated">Last updated: {entry.data.updated}</p>
+        )
+      }
+    </header>
+
+    <div class="prose">
+      <Content components={{ Summary, Formula, InlineImage, IdeasBacklog, YouTubePreview, YearCalendar, CaptureTodoTable, PublicationTable }} />
+    </div>
+
+    <nav class="note-pager" aria-label="Page navigation">
+      <div class="pager-slot pager-slot--prev">
+        {
+          prev ? (
+            <a href={`/notes/${prev.page.slug}`} class="pager-card">
+              <span class="pager-dir">&larr; Previous</span>
+              <span class="pager-label">
+                <span class="pager-num">{prev.sectionNumber}</span> {prev.page.title}
+              </span>
+            </a>
+          ) : (
+            <a href="/" class="pager-card">
+              <span class="pager-dir">&larr; Index</span>
+              <span class="pager-label">Table of Contents</span>
+            </a>
+          )
+        }
+      </div>
+
+      <div class="pager-slot pager-slot--next">
+        {
+          next && (
+            <a href={`/notes/${next.page.slug}`} class="pager-card pager-card--right">
+              <span class="pager-dir">Next &rarr;</span>
+              <span class="pager-label">
+                <span class="pager-num">{next.sectionNumber}</span> {next.page.title}
+              </span>
+            </a>
+          )
+        }
+      </div>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .note-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .note-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.4rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .note-breadcrumb a {
+    color: var(--text-secondary);
+  }
+
+  .note-breadcrumb a:hover {
+    color: var(--accent-gold-soft);
+  }
+
+  .crumb-sep {
+    color: var(--accent-gold-dim);
+  }
+
+  .note-section-tag {
+    margin-bottom: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+  }
+
+  .note-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(2.05rem, 4.4vw, 2.85rem);
+    font-weight: 400;
+    line-height: 1.14;
+    letter-spacing: -0.012em;
+    color: var(--text-bright);
+  }
+
+  .note-subtitle {
+    margin: 0.85rem 0 0;
+    font-size: 1.04rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .note-updated {
+    margin: 0.9rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  .note-pager {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-subtle);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .pager-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1rem 1.15rem;
+    background: var(--surface-base);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .pager-card:hover {
+    border-color: var(--border-warm);
+    background: var(--surface-hover);
+  }
+
+  .pager-card--right {
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  .pager-dir {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+  }
+
+  .pager-label {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    color: var(--text-bright);
+  }
+
+  .pager-num {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-right: 0.2rem;
+  }
+
+  @media (max-width: 640px) {
+    .note-pager {
+      grid-template-columns: 1fr;
+    }
+
+    .pager-card--right {
+      text-align: left;
+      align-items: flex-start;
+    }
+  }
+</style>

@@ -1,0 +1,22 @@
+{
+  "episode": "CAMPER",
+  "input": "src/assets/images/camper-m81-split.png",
+  "output": "src/assets/images/ep24-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "grade": {
+    "brightness": 1.0,
+    "saturation": 1.02
+  },
+  "text": {
+    "position": "bottom-left",
+    "x": 64,
+    "y": 574,
+    "size": 60,
+    "lineHeight": 66,
+    "eyebrow": "BORTLE 6 → 2",
+    "eyebrowSize": 32,
+    "line1": "Lohnt sich",
+    "line2": "der Aufwand?"
+  }
+}

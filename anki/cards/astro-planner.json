@@ -1,0 +1,35 @@
+{
+  "page": "astro-planner",
+  "cards": [
+    {
+      "id": "hochnebel-vorteile",
+      "tags": ["concept", "planning"],
+      "front": "Welche <b>drei Vorteile</b> bietet ein Alpen-Standort sicher oberhalb einer geschlossenen Mittelland-Hochnebeldecke (\\(h_{\\text{site}} > h_{\\text{fog}} + 150\\,\\text{m}\\)) bei Neumond?",
+      "back": "<ol><li><b>Lichtverschmutzungs-Dämpfung:</b> Nebel dämpft VIIRS-Lichtquellen darunter auf \\(T_{\\text{fog}} \\approx 0.10\\text{–}0.20\\) (oft +1,0 bis +1,5 mag/arcsec² dunkler).</li><li><b>Extreme Transparenz:</b> Sehr trockene, aerosolarme Luft über der Inversion.</li><li><b>Ruhiges Seeing:</b> Häufig stabile thermische Schichtung über der Inversion.</li></ol><i>(Achtung: Bei hellem Mond reflektiert die weiße Nebeldecke mit Albedo ~0,6!)</i>"
+    },
+    {
+      "id": "seeing-skalierung",
+      "tags": ["formula", "atmosphere"],
+      "front": "Wie skaliert das astronomische Seeing \\(\\text{FWHM}_{\\text{seeing}}\\) mit Wellenlänge \\(\\lambda\\), Luftmasse \\(X\\) und Turbulenzprofil \\(C_n^2(h)\\)?",
+      "back": "\\[\\text{FWHM}_{\\text{seeing}}(t) \\propto \\lambda^{-1/5} \\cdot X(t)^{3/5} \\cdot \\left(\\int_0^{\\infty} C_n^2(h)\\,\\mathrm{d}h\\right)^{3/5}\\]<br>Kritische Modell-Indikatoren: Jetstream (&gt;25–35 m/s bei 250–300 hPa), Bad Layers und Richardson-Zahl \\(Ri < 0.25\\)."
+    },
+    {
+      "id": "falchi-schwachstellen",
+      "tags": ["concept", "light-pollution"],
+      "front": "Welche <b>drei Schwachstellen</b> hat der klassische Falchi World Atlas (2016) der Lichtverschmutzung, und wie verbessert der Astro-Planner sie?",
+      "back": "<ol><li>Nur Zenitwert → ersetzt durch <b>azimutale Integration</b> (Garstang/Cinzano) + Berg-Horizontmaske (swisstopo).</li><li>Datenbasis von 2015 → ersetzt durch aktuelle <b>NASA VIIRS DNB</b> GeoTIFFs + Tages-AOD + Hochnebel-Maske.</li><li>VIIRS ist blind für blaues LED-Licht (&lt;500 nm) → empirische <b>LED-Blau-Korrektur</b> aus eigenen LCAL-Messungen.</li></ol>"
+    },
+    {
+      "id": "filter-zeitplan",
+      "tags": ["concept", "planning"],
+      "front": "Wie optimiert der Astro-Planner die zeitliche Verteilung von <b>Schmalband/R</b> vs. <b>L/B</b> über eine Beobachtungsnacht?",
+      "back": "<ul><li><b>Schmalband (Hα/SII) &amp; R:</b> In Stunden mit Mond oder niedriger Zielhöhe (weniger empfindlich auf Rayleigh-Streuung &amp; Mondlicht).</li><li><b>L &amp; B:</b> In den dunkelsten Stunden rund um die <b>Kulmination</b> (höchste Empfindlichkeit auf Extinktion, Mond und Lichtverschmutzung).</li></ul>"
+    },
+    {
+      "id": "closed-loop-kalibrierung",
+      "tags": ["concept", "calibration"],
+      "front": "Welche <b>vier Modellparameter</b> kalibriert die Closed-Loop-Rückkopplung über reale Pipeline-Messungen (<code>LCAL</code> &amp; <code>SFS</code>) automatisch nach?",
+      "back": "<ol><li>Echter <b>System-Zero-Point</b> pro Filter (ersetzt QE-Schätzungen)</li><li><b>LED-Blau-Korrekturfaktor</b> gegenüber VIIRS</li><li>Realer <b>Hochnebel-Dämpfungsfaktor</b> \\(T_{\\text{fog}}\\)</li><li>Standortspezifisches <b>Mikro-Seeing</b> (über SFS-FWHM)</li></ol>"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "episode": "EP 22",
+  "input": "src/assets/images/ep22-startrails-base.jpg",
+  "output": "src/assets/images/ep22-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "cropPosition": "centre",
+  "grade": {
+    "brightness": 0.96,
+    "saturation": 1.06
+  },
+  "text": {
+    "position": "bottom-left",
+    "x": 76,
+    "y": 566,
+    "size": 76,
+    "lineHeight": 82,
+    "eyebrow": "ORION · 1 NACHT",
+    "eyebrowSize": 36,
+    "line1": "Keine",
+    "line2": "Kreise."
+  }
+}

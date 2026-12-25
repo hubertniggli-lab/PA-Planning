@@ -1,0 +1,33 @@
+{
+  "episode": "EP 19",
+  "input": "src/assets/images/ep19-ecliptic-base.jpg",
+  "output": "src/assets/images/ep19-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "cropPosition": "centre",
+  "grade": {
+    "brightness": 0.94,
+    "saturation": 1.06
+  },
+  "vectors": {
+    "planeCross": {
+      "ix": 698,
+      "iy": 28,
+      "arcRadius": 128,
+      "mw": { "x1": 712, "y1": 0, "x2": 362, "y2": 665 },
+      "ec": { "x1": 674, "y1": 0, "x2": 972, "y2": 580 },
+      "angleLabel": "60°"
+    }
+  },
+  "text": {
+    "position": "bottom-left",
+    "x": 76,
+    "y": 566,
+    "size": 76,
+    "lineHeight": 82,
+    "eyebrow": "1 FOTO · ALPEN",
+    "eyebrowSize": 34,
+    "line1": "60°",
+    "line2": "schief."
+  }
+}

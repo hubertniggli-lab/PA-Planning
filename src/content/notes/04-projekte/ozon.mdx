@@ -1,0 +1,79 @@
+---
+title: "OZON · Was 2 Stunden Dämmerung im Foto zeigen"
+subtitle: "Fast jeder erklärt das tiefe Blau kurz nach Sonnenuntergang allein mit Rayleigh-Streuung. Stimmt das – oder macht erst unsere Ozonschicht die Blaue Stunde wirklich blau?"
+updated: "2026-12-24"
+episode: 22
+status: "Idee"
+tags: [projekte, ep22]
+---
+
+import venusRef from '../../../assets/images/ozon-venusguertel-referenz.jpg';
+
+<YouTubePreview
+  name="ep23-thumbnail.png"
+  title="Was 2 Stunden Dämmerung im Foto zeigen"
+  duration="10:20"
+  channel="AstroNotizen"
+/>
+
+<Summary
+  title="Episoden-Steckbrief (OZON)"
+  keyPoints={["Bedingung: Tag / Dämmerung","Saison / Fenster: Bonus · jeder Abend","Setup: Sony A7R VI Stativ"]}
+>
+  <strong>Leitfrage:</strong> Fast jeder erklärt das tiefe Blau kurz nach Sonnenuntergang allein mit Rayleigh-Streuung. Stimmt das – oder macht erst unsere Ozonschicht die Blaue Stunde wirklich blau?
+</Summary>
+
+## 1. Rahmen & Bedingungen
+
+| Feld | Inhalt |
+| --- | --- |
+| **Episode / Titel** | `OZON:` **Was 2 Stunden Dämmerung im Foto zeigen** |
+| **Status** | `Idee` |
+| **Bedingung** | `Tag / Dämmerung` |
+| **Saison / Fenster** | **`KW18` · Anfang Mai 2027** *(Wetter-Puffer `KW19–KW20`; Pub `Jul 27`)* |
+| **Setup** | Sony A7R VI (`24–35 mm`) auf Stativ |
+| **Ziel-Länge** | `10:20` |
+
+## 2. 5-Akt-Übersicht
+
+- **Akt 1 · Haken:** Ein eindrucksvolles Time-Slice-Foto zeigt 2 Stunden Dämmerung in 5 Schnitten – vom Gold des Sonnenuntergangs über tiefes Königsblau bis zur Sternennacht. Doch woher kommt genau dieses intensive Blau?
+- **Akt 2 · Mission:** 1 Abend Aufwand (~2 h) mit der Sony A7R VI auf festem Stativ: von Sonnenuntergang (0°) bis zur astronomischen Nacht (−18°) mit fixierter Weissabgleichs-/Belichtungsreferenz fotografieren und als Time-Slice zusammensetzen.
+- **Akt 3 · Konflikt:** Rayleigh-Streuung allein erklärt zwar den Taghimmel, liefert bei niedrigem Sonnenstand (−3° bis −7°) im Zenit aber nur ein fahles Gelb-Grau! Das satte Blau der Blauen Stunde fehlt.
+- **Akt 4 · Messung:** Physikalische Auflösung (nach E. O. Hulburt 1953): Das streifende Dämmerungslicht durchquert eine lange Strecke durch die Stratosphäre (20–30 km). Dort absorbiert die Chappuis-Bande des Ozons (O₃) gezielt Gelb/Orange (500–700 nm) und erzeugt ~2/3 der tiefblauen Farbe. Im eigenen Time-Slice werden gleichzeitig die 3 Dämmerungsgrenzen (−6°, −12°, −18°) sichtbar.
+- **Akt 5 · Auflösung:** Das fertige Time-Slice-Schnittbild: In den tiefblauen Streifen nach Sonnenuntergang fotografierst du buchstäblich unsere schützende Ozonschicht – klare Abgrenzung zu `STAUB10` (Saharastaub/Mie in den unteren Luftschichten).
+
+## 3. Bildmaterial & Aufnahme-Plan *(Standard-Format)*
+
+| Feld | Vorgabe für `OZON` |
+| --- | --- |
+| **Ziel / Blickrichtung** | **Westen / Nordwesten** (freier Horizont + ruhiger Vordergrund, ideal: **Seeufer mit Spiegelung** oder Jura-Aussichtspunkt) |
+| **Zeitfenster** | **`KW18` · ca. `03.–09. Mai 2027`** *(Wetter-Backup `KW19–KW20`; **`~20:45`** Sonnenuntergang bis **`~22:55`** astronom. Nacht `−18°` = **`~2 h 10 min`**)* |
+| **Wetter-Bedingung** | **Nach Kaltfront!** Trockene, klare, **staubfreie** Luft *(kein Saharastaub – den für `STAUB10` aufheben!)*; im Frühling zudem jährliches **Ozon-Maximum** (`~350–400 DU`) |
+| **Bedingung / Mond** | **`TAG` / Dämmerung** *(kein heller Vollmond im Rücken, `0–50%` OK)* |
+| **Setup & Brennweite** | **`Sony A7R VI` + `24–35 mm`** (`f/4`–`f/5.6`), bombenfestes Stativ *(Hochformat prüfen für mehr Verlauf Horizont → Zenit)* |
+| **Aufnahme-Sequenz** | **Weissabgleich FIX `5.500 K`** *(niemals `Auto WB`!)* · Modus `A`, `ISO 100` *(ab `~15–20 s` einmalig auf `ISO 800`)* · **`1` RAW alle `60 s`** → **`~140` Bilder (`~7–9 GB`)** · `MF`, `IBIS = AUS`, `Long Exposure NR = AUS` |
+| **Zeitaufwand** | **`~2,5 h` an `1` Abend** *(inkl. `~20 min` Aufbau)* |
+| **Bonus-Shot (`10 s`)** | **Eigener Eintrag `OZON-kw18-venus`** (siehe unten): **Erdschatten + Venusgürtel** mit Tele über verschneiten Alpen (`OSO`) |
+| **Auswertung** | **1.** Time-Slice (`5–7` Streifen von `0°` bis `−18°`, Linien bei `−6° / −12° / −18°`) · **2.** Python-Plot **`B/G`-Verhältnis im oberen Bilddrittel vs. Sonnentiefe** (zeigt den Ozon-Chappuis-Peak bei `−3°` bis `−7°`, *Hulburt 1953*) |
+
+### 3.1 Referenz & Plan: Venusgürtel (`OZON-kw18-venus`)
+
+<figure style="margin: 1rem 0;">
+  <img
+    src={venusRef.src}
+    alt="Referenzbild Venusgürtel über verschneiten Gipfeln (Erdschatten blau unten, Gegendämmerungsbogen rosa darüber)"
+    style="width: 100%; border-radius: 0.75rem; border: 1px solid rgba(255,255,255,0.12);"
+  />
+  <figcaption style="font-size: 0.85rem; opacity: 0.78; margin-top: 0.45rem;">
+    Referenzbild (Credit: Soumyadeep Mukherjee): Tele-Kompression stapelt <strong>Schneegipfel</strong>, <strong>Erdschatten (dunkelblau)</strong> und <strong>Venusgürtel (rosa)</strong> als klare horizontale Bänder.
+  </figcaption>
+</figure>
+
+| Feld | Vorgabe für **Venusgürtel** |
+| --- | --- |
+| **Blickrichtung (`KW18`)** | **`OSO` (`~113°–118°`)** – exakt `180°` gegenüber vom Sonnenuntergang (`WNW`), über **verschneite Alpen** *(z. B. Jura → Berner Alpen, oder Raum Zürich/Thurgau/Bodensee → Säntis/Alpstein)* |
+| **Zeitfenster** | **Ca. `20:55–21:15 MESZ`** (`−2°` bis `−4°` Sonnentiefe, `~10–15 min` enger Peak) |
+| **Setup & Brennweite** | **`Sony A7R VI` + `70–200 mm`** *(Sweet Spot **`100–135 mm`**)*, Stativ oder ruhige Auflage, **`MF`** |
+| **Kamera-Settings** | **Weissabgleich FIX `5.500 K`** · `f/5.6–f/8` · `ISO 100–400` · ca. `1/10 s` bis `1/2 s` · **`−0,3` bis `−0,7 EV`** *(Pastelltöne schützen)* |
+| **Wetter** | **Nach Kaltfront**, frischer Gipfelschnee, glasklare Luft *(leichter Taldunst verstärkt die Staffelung sogar)* |
+| **Zeitaufwand** | **`~45 min`** (`1` Abend, `~15 min` vor bis `~30 min` nach Sonnenuntergang) |

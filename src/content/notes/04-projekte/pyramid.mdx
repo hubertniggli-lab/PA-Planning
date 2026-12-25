@@ -1,0 +1,72 @@
+---
+title: "PYRAMID · Wie die Ägypter ohne Polarstern Norden fanden"
+subtitle: "Die Cheops-Pyramide steht auf 3 Bogenminuten genau nach Norden – obwohl dort vor 4.500 Jahren gar kein Polarstern stand. Kann ich das Taumeln der Erde in einem Jahr selbst nachmessen?"
+updated: "2026-12-24"
+episode: 10
+status: "Idee"
+tags: [projekte, ep10]
+---
+
+<YouTubePreview
+  name="ep05-thumbnail.png"
+  title="Wie die Ägypter ohne Polarstern Norden fanden"
+  duration="12:30"
+  channel="AstroNotizen"
+/>
+
+<Summary
+  title="Episoden-Steckbrief (PYRAMID)"
+  keyPoints={["Bedingung: 100% Vollmond OK","Saison / Fenster: 24× alle 2 Wochen (KW01–KW50)","Setup: Vixen ohne Reducer (890 mm)"]}
+>
+  <strong>Leitfrage:</strong> Die Cheops-Pyramide steht auf 3 Bogenminuten genau nach Norden – obwohl dort vor 4.500 Jahren gar kein Polarstern stand. Kann ich das Taumeln der Erde in einem Jahr selbst nachmessen?
+</Summary>
+
+## 1. Rahmen & Bedingungen
+
+| Feld | Inhalt |
+| --- | --- |
+| **Episode / Titel** | `PYRAMID:` **Wie die Ägypter ohne Polarstern Norden fanden** |
+| **Status** | `Idee` |
+| **Bedingung** | **`100%` Vollmond OK** *(spart alle Neumondnächte!)* |
+| **Saison / Fenster** | **`24×` alle `2` Wochen (`KW01–KW50`, 2027)** · *Tarifa (`KW31`) & Sardinien (`KW39–KW41`) frei!* |
+| **Setup** | `Vixen` ohne Reducer (`890 mm`, `0,87″/px`) + `ASI6200MM Pro` (`L`-Filter, Nachführung AUS) |
+| **Ziel-Länge** | `12:30` |
+
+## 2. 5-Akt-Übersicht
+
+- **Akt 1 · Haken:** Das Rätsel aus **Kate Spence (*Nature*, 2000)**: Warum wurden die ägyptischen Pyramiden von Snofru bis Cheops (`< 3′` Abweichung!) erst immer genauer nach Norden ausgerichtet – und danach systematisch wieder immer schiefer? Antwort: Die Baumeister peilten den senkrechten Transit von **Kochab ($\beta$ UMi) & Mizar ($\zeta$ UMa)** mit einer Lotschnur an – und die **Präzession der Erdachse** wanderte ihnen davon! Rückblick auf `POLARIS`: Können wir genau dieses `25.800`-Jahre-Taumeln (`~23 px/Jahr`) in einem einzigen Jahr selbst nachmessen?
+- **Akt 2 · Mission:** Alle `2` Wochen (`24` Termine über `12` Monate, wetterfest gegen Lücken!) je `10–12` kurze, unnachgeführte Aufnahmen über `2–3` Stunden. Alle Bilder in `ASTAP` plate-solven (absorbiert Optik + Refraktion) und per Python das eine stille Sensorpixel finden.
+- **Akt 3 · Konflikt:** Der Twist: Statt einer geraden Wanderung von ~23 px zeichnen die 12 Monatspunkte eine riesige, offene Schleife (~47 px Durchmesser)! Messfehler – oder steckt echte Physik dahinter?
+- **Akt 4 · Messung:** Die Schleife ist die jährliche Aberration (30 km/s Erdbahn / Lichtgeschwindigkeit, Bradley 1728). Dass sie sich nach 12 Monaten um ~23 px NICHT schließt, beweist die Präzession!
+- **Akt 5 · Auflösung:** Ein einziger Jahres-Plot beweist gleich zwei fundamentale Bewegungen der Erde – unsere Reise um die Sonne und genau jene Erdachs-Präzession, die sich vor `4.500` Jahren in den Ausrichtungen der ägyptischen Pyramiden verewigt hat *(inkl. ehrlicher Einordnung zu Nutation und zur archäologischen Debatte um Spences Datierung)*.
+
+## 3. Bildmaterial & Aufnahme-Plan *(Standard-Format)*
+
+| Feld | Vorgabe für `PYRAMID` |
+| --- | --- |
+| **Die `24` Pol-Epochen** | **Alle `2` Wochen (`KW01–KW50` 2027):** `KW01` *(Synergie `POLARIS`)*, `03, 05, 07, 09, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29`, `32` *(nach Tarifa)*, `34, 36, 38`, `42` *(nach Sardinien)*, `44, 46, 48, 50` → selbst bei `6–8` Nebellücken bleiben **`16–18` saubere Punkte** auf der `47 px`-Schleife! |
+| **Bedingung / Mond** | **`100%` Vollmond OK!** |
+| **Location** | **`Zuhause / Asphalt`** *(fester Beton-/Asphaltboden, kein Einsinken über `2–3 h`, freier Nordblick `~47°`)* |
+| **Setup & N.I.N.A.** | **`Vixen` ohne Reducer** (`890 mm`, `0,87″/px`), `L`-Filter, `Gain 0`, **Nachführung AUS** · **`10–12 × 5 s`** verteilt über **`2–3 h`** (alle `15 min` ein Frame, läuft unbeaufsichtigt) · **NTP-Zeitsync (`DATE-OBS`)** |
+| **Zeitaufwand** | **`~0,5 h` aktiv × `24` Sessions** = **`12 h` gesamt** |
+| **Bonus-Shot (`KW14`)** | **`Sony A7R VI` (`14–24 mm`, `~15 min`)**: **`Kochab` ($\beta$ UMi) + `Mizar` ($\zeta$ UMa)** senkrecht übereinander über dem Nordhorizont *(visuelle Hommage an Spences Lotschnur-Methode!)* |
+
+## 4. Wissenschaftliche Quelle: Kate Spence (*Nature*, 16. Nov. 2000)
+
+**Volltext:** [Nature_16Nov2000_Spence.pdf](/docs/Nature_16Nov2000_Spence.pdf) *(Kate Spence, „Ancient Egyptian chronology and the astronomical orientation of pyramids“, Nature Vol. 408, S. 320–324)*
+
+### Kernaussagen des Artikels
+1. **Systematischer Drift statt Zufall:** Die Ausrichtungen von **8 Pyramiden** des Alten Reiches (Snofru/Meidum, Knick-, Rote Pyramide, Cheops, Chephren, Mykerinos, Sahure, Neferirkare) streuen nicht zufällig um Nord, sondern liegen auf einer **Geraden**: Sie werden bis **Cheops** (`−2,8′` West / `−3,4′` Ost) immer genauer und danach stetig ungenauer (`+14′` bei Mykerinos, `~+30′` bei Neferirkare).
+2. **Kein Polarstern um 2500 v. Chr.:** Damals stand kein heller Stern am Pol (`α Draconis` / Thuban lag fast `2°` daneben). Reine Sonnen- oder Winkelhalbierungs-Methoden hätten eine über die Zeit konstante Genauigkeit geliefert – passen also **nicht** zum beobachteten Trend.
+3. **Die „Simultaneous Transit“-Methode:** Spence schlägt vor, dass die Ägypter mit einer **Lotschnur** den Moment anpeilten, in dem zwei helle Zirkumpolarsterne auf gegenüberliegenden Seiten des Pols exakt senkrecht übereinander standen: **`Kochab` ($\beta$ UMi)** und **`Mizar` ($\zeta$ UMa)**.
+4. **Exakter Nullpunkt durch Präzession:** Nur im Jahr **`2467 v. Chr.`** lief die Verbindungslinie zwischen Kochab und Mizar exakt durch den wahren Himmelspol. Davor und danach driftete die Methode durch die **Präzession** linear weg.
+5. **Erklärung der zwei „Ausreisser“ (Chephren `−6,0′` & Sahure `−23′`):** Beide weichen exakt **spiegelverkehrt** nach Westen statt Osten ab – weil die Gründungszeremonie in der anderen Jahreshälfte stattfand (einmal Mizar oben = Winter/Frühling, einmal Kochab oben = Sommer/Herbst).
+6. **Datierung & ehrliche Einordnung:** Spence ankert den Baubeginn von Cheops damit auf **`2478 v. Chr. ± 5 Jahre`** (`~74 Jahre` jünger als ältere Königslisten). *Wichtig für das Skript:* Spences Hypothese ist ein berühmter Klassiker der Archäoastronomie, aber wissenschaftlich diskutiert (u. a. wegen Radiokarbon-Datierungen um `~2550 v. Chr.`) – als **faszinierende Hypothese** anmoderieren, nicht als unumstrittenes Dogma!
+
+<div style="margin: 1.25rem 0; border-radius: 0.75rem; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); background: #0c0f16;">
+  <iframe
+    src="/docs/Nature_16Nov2000_Spence.pdf"
+    title="Kate Spence (Nature, 16. November 2000): Ancient Egyptian chronology and the astronomical orientation of pyramids"
+    style="width: 100%; height: 640px; border: 0; display: block;"
+  ></iframe>
+</div>

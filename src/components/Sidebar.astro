@@ -1,0 +1,264 @@
+---
+import { toc, formatChapterNumber } from '../lib/toc';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const normalizedPath = currentPath.replace(/\/$/, '') || '/';
+---
+
+<aside class="sidebar" id="site-sidebar" aria-label="Chapter Navigation">
+  <div class="sidebar__inner">
+    <a
+      href="/"
+      class={`sb-home ${normalizedPath === '/' ? 'is-active' : ''}`}
+      aria-current={normalizedPath === '/' ? 'page' : undefined}
+    >
+      <span class="sb-home__dot" aria-hidden="true"></span>
+      <span>Inhaltsverzeichnis</span>
+    </a>
+
+    <nav class="sb-chapters">
+      {
+        toc.chapters.map((chapter) => {
+          const hasActivePage = chapter.pages.some(
+            (p) => normalizedPath === `/notes/${p.slug}`,
+          );
+          const defaultOpen = hasActivePage || chapter.id !== 'backup';
+
+          return (
+            <details class="sb-chapter" open={defaultOpen}>
+              <summary class="sb-chapter__summary">
+                <span class="sb-chevron" aria-hidden="true">
+                  &#9656;
+                </span>
+                <span class="sb-chapter__num">{formatChapterNumber(chapter.number)}</span>
+                <span class="sb-chapter__title">{chapter.title}</span>
+              </summary>
+
+              {chapter.pages.length > 0 ? (
+                <ol class="sb-pages">
+                  {chapter.pages.map((page, idx) => {
+                    const href = `/notes/${page.slug}`;
+                    const isActive = normalizedPath === href;
+                    return (
+                      <li class="sb-page-item">
+                        <a
+                          href={href}
+                          class={`sb-page-link ${isActive ? 'is-active' : ''}`}
+                          aria-current={isActive ? 'page' : undefined}
+                        >
+                          <span class="sb-page-num">
+                            {chapter.number}.{idx + 1}
+                          </span>
+                          <span class="sb-page-title">{page.title}</span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ol>
+              ) : (
+                <p class="sb-empty">Keine Seiten</p>
+              )}
+            </details>
+          );
+        })
+      }
+    </nav>
+  </div>
+</aside>
+
+<style>
+  .sidebar {
+    width: 100%;
+    border-right: 1px solid var(--border-subtle);
+    background: rgba(16, 16, 20, 0.72);
+  }
+
+  .sidebar__inner {
+    position: sticky;
+    top: 3.65rem;
+    max-height: calc(100vh - 3.65rem);
+    overflow-y: auto;
+    padding: 1.4rem 1rem 2.5rem 1.15rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(214, 165, 92, 0.22) transparent;
+  }
+
+  .sb-home {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.52rem 0.7rem;
+    margin-bottom: 1rem;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    border: 1px solid transparent;
+    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  }
+
+  .sb-home:hover {
+    background: rgba(214, 165, 92, 0.06);
+    color: var(--text-bright);
+  }
+
+  .sb-home.is-active {
+    background: rgba(214, 165, 92, 0.11);
+    border-color: rgba(214, 165, 92, 0.28);
+    color: var(--accent-gold-soft);
+  }
+
+  .sb-home__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--accent-gold);
+    opacity: 0.75;
+    flex-shrink: 0;
+  }
+
+  .sb-chapters {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .sb-chapter {
+    border-radius: 6px;
+  }
+
+  .sb-chapter__summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.55rem;
+    border-radius: 6px;
+    user-select: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .sb-chapter__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sb-chapter__summary:hover {
+    background: rgba(255, 255, 255, 0.035);
+  }
+
+  .sb-chevron {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    display: inline-block;
+    width: 0.8rem;
+    text-align: center;
+    transition: transform 0.18s ease, color 0.18s ease;
+    flex-shrink: 0;
+  }
+
+  .sb-chapter[open] > .sb-chapter__summary .sb-chevron {
+    transform: rotate(90deg);
+    color: var(--accent-gold);
+  }
+
+  .sb-chapter__num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent-gold);
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }
+
+  .sb-chapter__title {
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--text-bright);
+  }
+
+  .sb-pages {
+    list-style: none;
+    margin: 0.2rem 0 0.65rem 0.9rem;
+    padding: 0 0 0 0.65rem;
+    border-left: 1px solid var(--border-subtle);
+    display: grid;
+    gap: 0.18rem;
+  }
+
+  .sb-page-link {
+    display: grid;
+    grid-template-columns: 1.95rem 1fr;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.38rem 0.55rem;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--text-secondary);
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .sb-page-link:hover {
+    background: rgba(214, 165, 92, 0.065);
+    color: var(--text-bright);
+  }
+
+  .sb-page-link.is-active {
+    background: rgba(214, 165, 92, 0.13);
+    color: var(--accent-gold-soft);
+    font-weight: 500;
+  }
+
+  .sb-page-num {
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    color: var(--text-muted);
+  }
+
+  .sb-page-link.is-active .sb-page-num,
+  .sb-page-link:hover .sb-page-num {
+    color: var(--accent-gold);
+  }
+
+  .sb-page-title {
+    overflow-wrap: anywhere;
+  }
+
+  .sb-empty {
+    margin: 0.2rem 0 0.6rem 1.55rem;
+    font-size: 0.76rem;
+    font-style: italic;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 1023px) {
+    .sidebar {
+      position: fixed;
+      top: 3.65rem;
+      left: 0;
+      bottom: 0;
+      width: min(20rem, 86vw);
+      z-index: 40;
+      background: rgba(15, 15, 19, 0.97);
+      backdrop-filter: blur(14px);
+      transform: translateX(-100%);
+      transition: transform 0.22s ease;
+      box-shadow: 16px 0 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .sidebar.is-open {
+      transform: translateX(0);
+    }
+
+    .sidebar__inner {
+      position: static;
+      max-height: 100%;
+      height: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,30 @@
+{
+  "episode": "EP 04",
+  "input": "src/assets/images/Barnard_Schlangenlinie.png",
+  "output": "src/assets/images/ep04-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "extract": {
+    "left": 176,
+    "top": 60,
+    "width": 256,
+    "height": 450
+  },
+  "rotate": -90,
+  "cropPosition": "center",
+  "grade": {
+    "brightness": 1.05,
+    "saturation": 1.25
+  },
+  "text": {
+    "position": "bottom-left",
+    "x": 76,
+    "y": 572,
+    "size": 92,
+    "lineHeight": 96,
+    "eyebrow": "BARNARDS STERN",
+    "eyebrowSize": 36,
+    "line1": "Kein",
+    "line2": "Messfehler."
+  }
+}

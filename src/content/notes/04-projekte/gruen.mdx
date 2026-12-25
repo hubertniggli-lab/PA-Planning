@@ -1,0 +1,62 @@
+---
+title: "GRUEN · Ich suche den grünen Stern"
+subtitle: "Warum gibt es laut Planck-Kurve keine grünen Sterne – und kann ich den einzigen bekannten Ausnahmefall (WD J1330+6435, 20,65 mag) unter Bortle 2 selbst nachweisen?"
+updated: "2026-12-24"
+episode: 2
+status: "Idee"
+tags: [projekte, ep02]
+---
+
+<YouTubePreview
+  name="ep13-thumbnail.png"
+  title="Ich suche den grünen Stern"
+  duration="11:40"
+  channel="AstroNotizen"
+/>
+
+<Summary
+  title="Episoden-Steckbrief (GRUEN)"
+  keyPoints={["Bedingung: Mondhell OK","Saison / Fenster: Staffel 1 · Q1 2027","Setup: Vixen SD115SII (RGB)"]}
+>
+  <strong>Leitfrage:</strong> Unsere Sonne hat ihr Strahlungsmaximum laut Wienschem Gesetz exakt im Grünen (~500 nm). Warum gibt es am gesamten Nachthimmel keinen einzigen grünen Stern – und wie messe ich mit 3 RGB-Filtern die echte Temperatur?
+</Summary>
+
+## 1. Rahmen & Bedingungen
+
+| Feld | Inhalt |
+| --- | --- |
+| **Episode / Titel** | `GRUEN:` **Ich suche den grünen Stern** |
+| **Status** | `Idee` |
+| **Bedingung** | `Mondhell OK` |
+| **Saison / Fenster** | Staffel 1 · Q1 2027 |
+| **Setup** | Vixen SD115SII (RGB) |
+| **Ziel-Länge** | `11:40` |
+
+## 2. 5-Akt-Übersicht
+
+- **Akt 1 · Haken:** Unsere Sonne (~5.800 K) leuchtet laut Wienschem Verschiebungsgesetz am stärksten im Grünen. Warum zeigt kein einziges Foto und kein Blick in den Himmel einen grünen Stern?
+- **Akt 2 · Mission:** Mit R-, G- und B-Filtern am Vixen SD115SII + ASI6200MM Pro ein buntes Sternfeld (z. B. Orion oder Doppelhaufen h & χ Persei) aufnehmen und gezielt den „grünsten“ Stern im Bild suchen.
+- **Akt 3 · Konflikt:** Im Rohbild tauchen tatsächlich grünliche Sterne auf – reine Kalibrierungsartefakte (IMX455-QE fällt von ~92 % blau auf ~57 % rot, Filterbreiten, Luftstreuung). Auch angeblich grüne Sterne wie β Librae oder Antares B sind eine Farbkontrast-Täuschung im Auge.
+- **Akt 4 · Messung:** Erst der Beweis an `h & χ Persei` (Kalibrierung gegen `Gaia DR3`): Alle normalen Sterne liegen exakt auf der Planck-Kurve – kein einziger ist grün! **Dann der Twist:** Ein kühler, metallverschmutzter Weisser Zwerg (**`WD J1330+6435`**, *Hollands et al., Okt 2026*, `282 Lj.`, `20,65 mag`) hat extreme Natrium-/Kalzium-Absorptionsbanden, die Rot und Blau wegfressen → eine ganze Bortle-2-Neumondnacht (`~6 h` RGB) auf genau diese eine Koordinate!
+- **Akt 5 · Auflösung:** Auf der Planck-Kurve der normalen Sterne bleibt das grüne Loch komplett leer – bis im `G`-Stack genau dieser eine winzige `21 mag`-Punkt aufleuchtet, während er in `R` und `B` deutlich schwächer ist: der **erste selbst gemessene grüne Stern** abseits der Planck-Kurve!
+
+## 3. Bildmaterial & N.I.N.A.-Sequenz *(Standard-Format)*
+
+| Feld | Vorgabe für `GRUEN` |
+| --- | --- |
+| **Ziel 1 · Hero-Bild** | Doppelhaufen **`h & χ Persei`** (`NGC 869 / 884`), `RA 02h 20m, Dec +57° 08′` *(passt perfekt ins `2,3° × 1,5°`-Vollformat; `50%` Mond OK, `4 h` brutto)* |
+| **Ziel 2 · Der grüne Stern** | **`WD J1330+6435`** *(Drache, `RA 13h 30m 01.2s, Dec +64° 35′ 24″`, zirkumpolar, `20,65 mag` Gaia G; `G ≈ 20,5–21,0 mag`, `R/B ≈ 21,5–22,0 mag`)* · **`0%` Leermond + Bortle 2 zwingend!** · `1` Nacht (`~6 h` brutto): **`G` `1,5–2 h`** (`SNR ~ 10–15`) + **`R` `2 h`** + **`B` `2 h`** (`Gain 100`, `300 s`-Subs) |
+| **Sichtbarkeit (CH)** | **Zirkumpolar** (`min ~14°`, `max ~80°` Höhe). **Optimal: Sep – Feb** – im **Januar** direkt nach Dämmerung bei **`60°–80°`** Höhe! |
+| **Bedingung / Mond** | **`50%`** *(Leermond wäre im `B`-Kanal ~0,3–0,6 mag tiefer; bei `50%` & `> 45°` Mondabstand aber völlig sauber – spart `0%`-Nächte für `M31`/`M1`!)* |
+| **Setup & Filter** | `Vixen SD115SII` + `ASI6200MM Pro` (`~890 mm`, `0,87″/px`), Filter **`R`, `G`, `B`** |
+| **Nachführung** | **AN** (Guiding + moderates Dithering alle 3–5 Frames) |
+| **N.I.N.A.-Sequenz** | **Sweet Spot (~2 h netto RGB):** 1. **Messung / Sternkerne (ungesättigt):** `Gain 0`, `R → G → B` rotiert je **`30 × 30 s`** *(`15 min`/Kanal = `45 min`)* · 2. **Tiefe / Hintergrund:** `Gain 0`, `R → G → B` rotiert je **`25 × 60 s`** *(`25 min`/Kanal = `75 min`)* |
+| **Zeitaufwand / Nacht** | **`~4,0 h` (1 Nacht, großzügig gerechnet):** `~30 min` Aufbau/Fokus/Sättigungs-Check + `~2,5 h` N.I.N.A. (inkl. Dithering/Filterwechsel) + `~30 min` Flats (`R/G/B`)/Abbau + `~30 min` Reserve |
+| **Neben-Daten** | **`Flats` für jeden Filter (`R/G/B`)**, `Darks` & `Bias` + **Gaia DR3**-Katalogabgleich direkt im selben Bildfeld |
+| **Auswertung / Tool** | **ASTAP** (WCS) + **PixInsight / Python** (`astropy` + `photutils`: Apertur-Photometrie pro Kanal, Farbkalibrierung gegen Gaia DR3 & Planck-Kurve) |
+| **Wichtig** | **Sterne NICHT sättigen** (Testbild: Max ADU `< 50.000`, sonst kippen Farben zu Weiss!) & **`R→G→B` im Wechsel** belichten, damit Dunst/Höhe keinen einzelnen Farbkanal verfälscht! |
+
+### Tipps für ein *wunderschönes* Doppelhaufen-Foto
+- **Rot-Blau-Kontrast gezielt einfangen:** In `NGC 884` sitzen mehrere tiefrote Überriesen (u. a. `RS Per`, `S Per`, `FZ Per`, `SU Per`) direkt zwischen dutzenden heissen blauen `B`-Sternen – genau dieser natürliche Juwelen-Kontrast trägt sowohl das **Thumbnail** als auch den **Aha-Moment** in Akt 4.
+- **Ausrichtung im Vollformat:** Beide Haufen horizontal mit etwas Luft zum Rand einrahmen (`~29′` Abstand zueinander in `2,3° × 1,5°` = ideale Kino-Komposition).
+- **Saubere Sternfarben:** Lieber etwas kürzer belichten (`15–30 s @ Gain 0`) und im Stretch sanft mit **ArcsinhStretch / Color Saturation** arbeiten, statt die Sternkerne auszubrennen.

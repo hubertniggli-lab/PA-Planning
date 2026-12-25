@@ -1,0 +1,79 @@
+---
+title: "The Sony IMX455 Sensor"
+subtitle: "Full-frame 61 MP back-illuminated CMOS detector for deep-sky imaging and precision photometry"
+updated: "2026-12-09"
+---
+
+<Summary
+  title="Summary"
+  keyPoints={[
+    "35 mm full-frame (36 × 24 mm) back-illuminated CMOS array with 9576 × 6388 pixels at 3.76 µm pitch.",
+    "True native 16-bit column-parallel ADC paired with Dual Conversion Gain (LCG / HCG) preserving ~14 stops of dynamic range.",
+    "Peak quantum efficiency above 80% (monochrome), ultra-low dark current (~0.002 e⁻/px/s at −10 °C), and zero amp glow."
+  ]}
+>
+  The <strong>Sony IMX455</strong> is a benchmark full-frame scientific and astrophotography CMOS image sensor (found in cameras such as the ZWO ASI6200MM/MC and QHY600). By combining back-illuminated silicon, a native 16-bit readout path, and dual conversion gain, it bridges the historical gap between low-noise consumer CMOS detectors and classical scientific CCDs.
+</Summary>
+
+## Architecture & Optical Format
+
+The IMX455 (monochrome variant `IMX455ALK-K`, color Bayer variant `IMX455AQK-K`) belongs to Sony's **STARVIS** back-illuminated (BSI) CMOS family. Unlike front-illuminated sensors, where incoming photons must pass through metallic interconnect layers before reaching the depleted silicon photodiode, a BSI substrate is thinned and illuminated from the rear. This increases the effective fill factor and improves off-axis photon acceptance — an important advantage on fast astrographs (`f/2`–`f/4`).
+
+<InlineImage
+  name="sony-imx455-sensor.jpg"
+  alt="Macro studio view of a full-frame monochrome CMOS astronomy image sensor in a dark ceramic package with gold wire bonds"
+  figure={1}
+  caption="Full-frame monochrome CMOS detector assembly illustrating the large 36 × 24 mm silicon imaging array, micro-lens surface reflections, and perimeter gold bond pads."
+  size="default"
+/>
+
+### Key Detector Specifications
+
+| Parameter | Monochrome (`IMX455ALK-K`) | Notes |
+| --- | --- | --- |
+| Active Array | `9576 × 6388` (`61.17 MP`) | `36.0 × 24.0 mm` (`43.3 mm` diagonal) |
+| Pixel Pitch | `3.76 µm × 3.76 µm` | Square pixels, 100% effective fill factor |
+| ADC Bit Depth | Native `16-bit` | `0 – 65,535` ADU column-parallel readout |
+| Full-Well Capacity | `~51,400 e⁻` (LCG base gain) | Drops to `~15,000–20,000 e⁻` at HCG switch |
+| Readout Noise | `~3.5 e⁻` (LCG) / `~1.5 e⁻` (HCG) | Sharp step down when HCG engages |
+| Peak Quantum Efficiency | `~80–85%` (around `500–550 nm`) | High H-alpha (`656 nm`) sensitivity (`~60–65%`) |
+| Dark Current | `~0.002 e⁻/px/s` at `−10 °C` | Negligible amp glow on long exposures |
+
+## Sampling & Plate Scale
+
+Because the IMX455 packs `3.76 µm` pixels across a `43.3 mm` image circle, matching the sensor to telescope focal length is critical. Under typical ground-based seeing (`2"–3"` FWHM), Nyquist sampling calls for a pixel scale roughly between `0.6"` and `1.0"` per pixel.
+
+<Formula id="plate-scale" />
+
+On a wide-field `500 mm` refractor, the IMX455 operates at `1.55"/px` — slightly undersampled for fine stellar profiles, yet offering an expansive `4.1° × 2.7°` field of view. On a `1000–1200 mm` astrograph (`0.78"–0.65"/px`), the sensor hits the Nyquist sweet spot while still covering nearly `2°` across the long axis. For longer focal lengths (`> 2000 mm`), `2 × 2` software binning yields an effective `7.52 µm` pixel pitch without sacrificing the `16-bit` digitization depth.
+
+## Photodetection & Dual Conversion Gain
+
+Every pixel converts incident photons into stored electrons proportionally to the wavelength-dependent quantum efficiency `η(λ)`. Integrating across the bandpass of a filter gives the accumulated photoelectron signal per pixel:
+
+<Formula id="photoelectron-signal" />
+
+A defining feature of the IMX455 is its **Dual Conversion Gain (DCG)** floating diffusion node. Each pixel can operate in two distinct capacitance states:
+
+- **Low Conversion Gain (LCG):** Higher floating-diffusion capacitance accommodates the full `~51.4 ke⁻` well depth, ideal for bright star fields, broadband luminance, and wide dynamic range targets (e.g., M42 or galaxy cores).
+- **High Conversion Gain (HCG):** Lowering the capacitance raises the voltage-per-electron conversion factor before the readout amplifier, cutting read noise from `~3.5 e⁻` down to `~1.5 e⁻`. This mode excels in narrowband (`Hα`, `[O III]`, `[S II]`) imaging where sky background flux per sub-exposure is extremely low.
+
+Both operating points preserve nearly identical dynamic range, defined as the ratio of full-well capacity to RMS read noise:
+
+<Formula id="dynamic-range" />
+
+Because the native `16-bit` ADC provides `65,536` discrete levels, quantization noise remains comfortably below the readout noise floor across both gain regimes.
+
+## Signal-to-Noise Behavior in Practice
+
+Combining source signal, sky background, thermal dark current, and readout noise yields the classical point-source detector SNR relation:
+
+<Formula id="detector-snr" />
+
+Three practical consequences follow directly for the IMX455:
+
+1. **Zero amp glow & minimal dark current:** At regulated sensor temperatures of `−10 °C`, the thermal term `I_dark · t_exp` remains under `1 e⁻/px` even in `300 s` sub-exposures, making dark-frame shot noise practically negligible.
+2. **Rapid transition to sky-limited exposures:** In HCG mode (`σ_read ≈ 1.5 e⁻`, so `σ_read² ≈ 2.25 e⁻`), only `~20–25 e⁻` of sky background per pixel is needed for sky shot noise to dominate read noise by a factor of `> 3×`.
+3. **Full-frame optical demands:** The `43.3 mm` diagonal places strict demands on field flatteners, coma correctors, and `50 mm` (or `2"`) mounted filters to avoid edge vignetting and corner aberrations.
+
+> In the next section, we examine each noise component inside Eq. (4) individually — separating quantum shot noise, thermal noise, and electronic readout statistics.

@@ -1,0 +1,116 @@
+---
+title: "Vorlage: Episode"
+subtitle: "Standard-Produktionsdossier mit YouTube-Vorschau, 5-Akt-Skript, physikalischem Kern und Nacht-Dreh-Checkliste"
+updated: "2026-12-21"
+status: "Vorlage"
+tags: [projekte, vorlage, workflow]
+---
+
+<YouTubePreview
+  title="Episode XX: [Knackiger YouTube-Titel]"
+  duration="12:00"
+  channel="AstroNotizen"
+  placeholderLabel="EP XX · Thumbnail-Entwurf"
+/>
+
+<Summary
+  title="Episoden-Steckbrief"
+  keyPoints={[
+    "Ziel-Länge: 10–15 Minuten (5-Akt-Formel).",
+    "Leitfrage (1 Satz): [Hier überraschende, gegenintuitive Frage eintragen]",
+    "Messmethode: [Konkrete Messung mit ~890 mm / 0,87\"/px, N.I.N.A., ASTAP]"
+  ]}
+>
+  <strong>Anwendung:</strong> Diese Datei für jede neue Episode nach <code>04-projekte/&lt;code&gt;.mdx</code> kopieren, Frontmatter ausfüllen und Schritt für Schritt vor dem Dreh, während der Auswertung und im Schnitt aktualisieren.
+</Summary>
+
+## 1. Rahmen & Verpackung
+
+| Feld | Inhalt |
+| --- | --- |
+| **Episode / Arbeitstitel** | `EP XX:` … |
+| **Status** | `Idee` / `In Erarbeitung` / `Produktionsreif` / `In Umsetzung` / `Umgesetzt` |
+| **Ziel-Veröffentlichung** | `YYYY-MM` |
+| **Mitspieler / Gast** | Person aus dem Umfeld *(oder ab EP 6+: Experte)* |
+| **Standort & Jahreszeit** | z. B. Alpenpass / Mittelland, geeignetes Zeitfenster |
+
+### Titel- & Thumbnail-Idee
+- **Titel-Optionen (max. 55–65 Zeichen, Neugier ohne Clickbait):**
+  1. …
+  2. …
+- **Thumbnail-Konzept:**
+  - **Hauptmotiv:** 1 klares visuelles Element (z. B. echtes Sternbild + goldene Markierung oder ruhige Nachtszene mit Teleskop/Camper).
+  - **Text im Thumbnail:** Maximal 2–4 Wörter (oder ganz ohne Text), ergänzt den Titel statt ihn zu wiederholen.
+  - **Farbkontrast:** Kühles Nachtblau vs. warmes Gold/Camper-Licht.
+
+---
+
+## 2. Physikalischer Kern & Messdesign
+
+- **Zentrale Hypothese / Vorhersage:** Was sagt die Theorie exakt voraus (mit Zahlenwert in Bogensekunden, Pixeln, Magnituden o. ä.)?
+- **Messprinzip am eigenen Setup (`~890 mm`, `0,87"/px`):**
+  - Aufnahmeparameter (Belichtungszeit, Anzahl Bilder, Filter, Nachführung an/aus).
+  - Deterministische Auswertung (ASTAP Plate-Solving, Skript, Fit-Modell).
+- **Physikalischer Störeffekt (Konflikt für Akt 3):**
+  - Welcher reale Effekt verfälscht die naive Erstmessung (z. B. Refraktion, Aberration, Rauschen, Seeing)?
+  - Größenordnung des Störeffekts in Bogensekunden / Pixeln.
+- **Benötigte Vektor-Animationen (Akt 4):**
+  1. *Animation 1:* …
+  2. *Animation 2:* …
+
+---
+
+## 3. 5-Akt-Skript-Gerüst (Ziel: 10–15 Min.)
+
+### Akt 1 – Der Haken (`0:00 – 1:00`)
+- **Ort & Situation:** …
+- **Gespräch mit Mitspieler (kein „Hallo willkommen“):** …
+- **Schlüsselsatz / Gegenintuitive Frage:** …
+
+### Akt 2 – Die Mission (`1:00 – 3:00`)
+- **Messziel für heute Nacht:** …
+- **Rahmenhandlung (Einladen, Hund, VW California, Fahrt, Aufbau):** …
+
+### Akt 3 – Der Konflikt (`3:00 – 7:00`)
+- **Äußere Reibung (Wetter / Kälte / Technik):** …
+- **Erster Blick auf die Daten im Camper:** …
+- **Der physikalische Stolperstein (warum stimmt es noch nicht ganz?):** …
+- **Denkpause (5–8 s Atmo):** …
+
+### Akt 4 – Erklärung & Messung (`7:00 – 12:00`)
+- **Schritt 1 (Rohdaten zeigen):** …
+- **Schritt 2 (Vektor-Herleitung über echtem Bild):** …
+- **Schritt 3 (Störeffekt herausrechnen → Aha-Moment):** …
+- **Denkpause (5–8 s Atmo):** …
+
+### Akt 5 – Auflösung (`12:00 – 15:00`)
+- **Finaler Beweis (Vorhersage vs. eigene Messung):** …
+- **Rückkehr zum Mitspieler aus Akt 1 (echte Reaktion):** …
+- **Nachhallender Schlussgedanke:** …
+
+---
+
+## 4. Nacht-Dreh-Checkliste
+
+### Vor der Abfahrt
+- [ ] **Sony A7R VI:** Akkus voll, Speicherkarten leer, lichtstarkes Objektiv sauber, Weißabgleich-Profil geprüft
+- [ ] **iPhone:** Akku voll + Powerbank, genügend Speicher für spontane B-Roll
+- [ ] **Audio (Funkmikrofone):** Beide Sender & Empfänger geladen, **32-Bit-Float intern aktiviert**, Fell-Windschutz montiert
+- [ ] **Licht:** Mini-LED geladen (Warmweiß + Rotlicht), Klemme/Mini-Stativ eingepackt
+- [ ] **Astro-Setup:** Teleskop, Kamera, Kabel, Stromversorgung (Camper/Powerstation), N.I.N.A.-Sequenz & ASTAP-Sternkatalog getestet
+- [ ] **Camper & Hund:** Warme Kleidung, Kaffee/Thermoskanne, Hundedecke & Wasser
+
+### Vor Ort in der Nacht (Pflicht-Shots)
+- [ ] **Akt 1** (falls draußen) oder **Akt 2** Ankunft & Aufbau im blauen Dämmerlicht
+- [ ] **Messdaten gesichert** (inkl. UTC-Zeitstempel in FITS-Headern + ASTAP-Test-Solve)
+- [ ] **Camper-Studio O-Ton** im warmen Licht direkt beim ersten Blick auf die Rohdaten
+- [ ] **2–3 Denkpausen-Shots** (Kaffee, Hund, surrende Montierung vor Sternen)
+- [ ] **30 Sekunden reiner Umgebungston** (Atmo für J-/L-Cuts)
+- [ ] Kurzer Audio- & Fokus-Check vor dem Abbau
+
+---
+
+## 5. Nachbereitung & Lernnotizen
+- *Messwerte (final):* …
+- *Was lief beim Dreh besonders gut?* …
+- *Was vereinfachen wir beim nächsten Mal?* …

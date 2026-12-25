@@ -1,0 +1,147 @@
+---
+title: "Why Photoelectrons Remain Strictly Poisson-Distributed: Thinning & Superposition Proofs"
+tags: [astrophysics, sensor-physics, statistics, poisson-process, quantum-efficiency]
+---
+
+# Why Photoelectrons Remain Strictly Poisson-Distributed
+
+In a real astronomical exposure, incident photons arrive with a continuous wavelength spectrum $N_p(\lambda)$, and the sensor converts each photon into a photoelectron with a wavelength-dependent **quantum efficiency** $\eta(\lambda) \in [0, 1]$.
+
+Intuitively, one might worry that random photon losses ($1 - \eta(\lambda)$) or combining many different wavelengths could distort the underlying Poisson counting statistics and introduce extra variance. Remarkably, the exact opposite is true: **the total number of generated photoelectrons $K$ remains strictly Poisson-distributed** with variance equal to its mean:
+
+$$
+\sigma_e^2 = \mu_e = \int_{0}^{\infty} N_p(\lambda)\,\eta(\lambda)\,\mathrm{d}\lambda
+$$
+
+Below is the complete, elementary proof in three steps.
+
+---
+
+## Theorem 1: Binomial Thinning of a Poisson Distribution
+
+### Statement
+
+Let $N \sim \text{Poisson}(\mu_p)$ be the random number of photons arriving at a fixed wavelength $\lambda$. Suppose each photon independently produces a photoelectron with probability $\eta \in [0, 1]$ (and is lost with probability $1 - \eta$). Let $K$ be the number of generated photoelectrons and $L = N - K$ the number of lost photons. Then:
+
+1. $K \sim \text{Poisson}(\eta \mu_p)$
+2. $L \sim \text{Poisson}((1 - \eta)\mu_p)$
+3. $K$ and $L$ are **statistically independent**.
+
+### Proof
+
+Given $N = n$ incident photons, the number of detected photoelectrons $K$ follows a Binomial distribution:
+
+$$
+P(K = k \mid N = n) = \binom{n}{k} \eta^k (1 - \eta)^{n - k}, \qquad 0 \le k \le n
+$$
+
+By the law of total probability, the unconditional probability of observing exactly $k$ photoelectrons is:
+
+$$
+P(K = k) = \sum_{n = k}^{\infty} P(K = k \mid N = n)\, P(N = n)
+= \sum_{n = k}^{\infty} \binom{n}{k} \eta^k (1 - \eta)^{n - k} \, \frac{\mu_p^n \, e^{-\mu_p}}{n!}
+$$
+
+Expand the binomial coefficient $\binom{n}{k} = \frac{n!}{k!\,(n - k)!}$. The $n!$ cancels immediately:
+
+$$
+P(K = k) = \sum_{n = k}^{\infty} \frac{\eta^k (1 - \eta)^{n - k} \, \mu_p^n \, e^{-\mu_p}}{k!\,(n - k)!}
+$$
+
+Substitute the index $m = n - k \ge 0$, so that $n = k + m$ and $\mu_p^n = \mu_p^k \, \mu_p^m$:
+
+$$
+P(K = k) = \frac{(\eta \mu_p)^k \, e^{-\mu_p}}{k!} \sum_{m = 0}^{\infty} \frac{\big((1 - \eta)\mu_p\big)^m}{m!}
+$$
+
+The infinite sum is the exact Taylor series of the exponential function $e^{(1 - \eta)\mu_p}$. Combining the exponentials gives $e^{-\mu_p} \cdot e^{(1 - \eta)\mu_p} = e^{-\eta \mu_p}$, hence:
+
+$$
+P(K = k) = \frac{(\eta \mu_p)^k \, e^{-\eta \mu_p}}{k!}
+$$
+
+Thus $K \sim \text{Poisson}(\eta \mu_p)$, with mean and variance $\mu_e = \sigma_e^2 = \eta \mu_p$.
+
+### Proof of Independence Between Detected ($K$) and Lost ($L$) Photons
+
+For any pair of non-negative integers $(k, \ell)$, the event $\{K = k, L = \ell\}$ is equivalent to $\{N = k + \ell, K = k\}$:
+
+$$
+P(K = k, L = \ell) = P(K = k \mid N = k + \ell)\, P(N = k + \ell)
+= \binom{k + \ell}{k} \eta^k (1 - \eta)^\ell \, \frac{\mu_p^{k + \ell} e^{-\mu_p}}{(k + \ell)!}
+$$
+
+Canceling $(k + \ell)!$ and splitting $e^{-\mu_p} = e^{-\eta\mu_p} \cdot e^{-(1 - \eta)\mu_p}$ yields:
+
+$$
+P(K = k, L = \ell) = \left[\frac{(\eta \mu_p)^k \, e^{-\eta \mu_p}}{k!}\right] \cdot \left[\frac{\big((1 - \eta)\mu_p\big)^\ell \, e^{-(1 - \eta)\mu_p}}{\ell!}\right] = P(K = k)\, P(L = \ell)
+$$
+
+Because the joint distribution factorizes into the product of the marginals, $K$ and $L$ are strictly independent Poisson random variables. $\blacksquare$
+
+---
+
+## Theorem 2: Superposition of Independent Poisson Variables
+
+### Statement
+
+Let $X \sim \text{Poisson}(a)$ and $Y \sim \text{Poisson}(b)$ be two independent Poisson random variables. Then their sum is also Poisson-distributed:
+
+$$
+X + Y \sim \text{Poisson}(a + b)
+$$
+
+### Proof
+
+By discrete convolution over all ways $X$ and $Y$ can sum to $k$:
+
+$$
+P(X + Y = k) = \sum_{j = 0}^{k} P(X = j)\, P(Y = k - j)
+= \sum_{j = 0}^{k} \frac{a^j e^{-a}}{j!} \cdot \frac{b^{k - j} e^{-b}}{(k - j)!}
+$$
+
+Factor out $e^{-(a + b)} / k!$ and multiply inside by $k! / (j!\,(k - j)!) = \binom{k}{j}$:
+
+$$
+P(X + Y = k) = \frac{e^{-(a + b)}}{k!} \sum_{j = 0}^{k} \binom{k}{j} a^j b^{k - j}
+$$
+
+By the binomial theorem, the sum equals $(a + b)^k$:
+
+$$
+P(X + Y = k) = \frac{(a + b)^k \, e^{-(a + b)}}{k!}
+$$
+
+By mathematical induction, the sum of any finite number of independent Poisson variables $K_1, K_2, \dots, K_M$ with means $\mu_1, \mu_2, \dots, \mu_M$ is strictly Poisson-distributed with mean $\sum_{i=1}^{M} \mu_i$. $\blacksquare$
+
+---
+
+## Theorem 3: Extension to a Continuous Wavelength Spectrum $\eta(\lambda)$
+
+Partition the optical spectrum into $M$ disjoint, arbitrarily narrow wavelength intervals $[\lambda_i, \lambda_i + \Delta\lambda]$:
+
+1. **Incident photons per bin:** Because photons at distinct wavelengths occupy distinct quantum modes and arrive independently in the optical Poisson limit, the incident photon counts $N_i$ in each bin are mutually independent with:
+   $$
+   N_i \sim \text{Poisson}(\mu_{p,i}), \qquad \mu_{p,i} = N_p(\lambda_i)\,\Delta\lambda
+   $$
+2. **Photoelectrons per bin (Theorem 1 — Thinning):** Within bin $i$, the quantum efficiency is approximately constant at $\eta(\lambda_i)$, so the generated photoelectrons $K_i$ are mutually independent with:
+   $$
+   K_i \sim \text{Poisson}(\mu_{e,i}), \qquad \mu_{e,i} = \eta(\lambda_i)\, N_p(\lambda_i)\,\Delta\lambda
+   $$
+3. **Total photoelectrons (Theorem 2 — Superposition):** Summing across all wavelength bins gives:
+   $$
+   K = \sum_{i = 1}^{M} K_i \sim \text{Poisson}\!\left(\sum_{i = 1}^{M} \eta(\lambda_i)\, N_p(\lambda_i)\,\Delta\lambda\right)
+   $$
+4. **Continuum limit ($\Delta\lambda \to 0$):** The Riemann sum converges to the spectral integral:
+   $$
+   K \sim \text{Poisson}(\mu_e), \qquad \mu_e = \sigma_e^2 = \int_{0}^{\infty} N_p(\lambda)\,\eta(\lambda)\,\mathrm{d}\lambda \qquad \blacksquare
+   $$
+
+---
+
+## Physical Boundary Conditions
+
+The proof relies on one key physical assumption: **each absorbed photon creates at most one photoelectron** ($\eta(\lambda) \le 1$, Bernoulli trial per photon).
+
+* **Optical & Near-Infrared ($\lambda > 370\;\text{nm}$ in silicon):** Photon energy $E_\gamma = hc/\lambda < 3.35\;\text{eV}$ is below the threshold required for impact ionization (multiple electron–hole pair generation in silicon, where the bandgap is $E_g = 1.12\;\text{eV}$ and mean pair-creation energy is $\approx 3.65\;\text{eV}$). Hence single-electron conversion holds to high precision and $\sigma_e^2 = \mu_e$ is exact.
+* **Ultraviolet & X-ray ($\lambda \ll 300\;\text{nm}$):** A single high-energy photon can generate multiple electron–hole pairs (quantum yield $Y > 1$). In that regime, the photoelectron count is no longer strictly Poissonian and must be corrected by the **Fano factor** $F \approx 0.115$ in silicon.

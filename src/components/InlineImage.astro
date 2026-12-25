@@ -1,0 +1,406 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src?: ImageMetadata | string;
+  name?: string;
+  alt: string;
+  caption?: string;
+  figure?: string | number;
+  credit?: string;
+  width?: string;
+  maxExpandedWidth?: string;
+  sourceUrl?: string;
+  source?: string;
+}
+
+const {
+  src,
+  name,
+  alt,
+  caption = '',
+  figure,
+  credit,
+  width = '340px',
+  maxExpandedWidth = '1100px',
+  sourceUrl,
+  source,
+} = Astro.props;
+
+const resolvedSourceUrl = sourceUrl ?? source;
+
+const assetImages = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/images/*.{png,jpg,jpeg,webp,avif,svg}',
+  { eager: true },
+);
+
+let resolvedImage: ImageMetadata | string | undefined = src;
+
+if (!resolvedImage && name) {
+  const matchedEntry = Object.entries(assetImages).find(([path]) =>
+    path.endsWith(`/${name}`),
+  );
+  if (!matchedEntry) {
+    const available = Object.keys(assetImages)
+      .map((p) => p.split('/').pop())
+      .join(', ');
+    throw new Error(
+      `[InlineImage] Could not find image "${name}" in src/assets/images/. Available: ${available || '(none)'}`,
+    );
+  }
+  resolvedImage = matchedEntry[1].default;
+}
+
+if (!resolvedImage) {
+  throw new Error('[InlineImage] Please provide either a "src" or "name" prop.');
+}
+
+const isMetadata = typeof resolvedImage !== 'string';
+let devSrc: string | null = null;
+
+if (isMetadata && import.meta.env.DEV) {
+  const meta = resolvedImage as ImageMetadata;
+  let cacheBust = '';
+  if (name) {
+    try {
+      const absPath = path.resolve(process.cwd(), 'src/assets/images', name);
+      cacheBust = String(Math.floor(fs.statSync(absPath).mtimeMs));
+    } catch {
+      cacheBust = String(Date.now());
+    }
+  } else {
+    cacheBust = String(Date.now());
+  }
+  const sep = meta.src.includes('?') ? '&' : '?';
+  devSrc = `${meta.src}${sep}t=${cacheBust}`;
+}
+
+const fullSrc = devSrc ?? (isMetadata ? (resolvedImage as ImageMetadata).src : (resolvedImage as string));
+---
+
+<figure
+  class="inline-image-container"
+  style={`--image-width: ${width}; --max-expanded-width: ${maxExpandedWidth};`}
+>
+  <div class="inline-image-box inline-zoom-trigger" data-full-src={fullSrc}>
+    {
+      isMetadata && !devSrc ? (
+        <Image
+          src={resolvedImage as ImageMetadata}
+          alt={alt}
+          class="inline-image-el"
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <img
+          src={fullSrc}
+          alt={alt}
+          width={isMetadata ? (resolvedImage as ImageMetadata).width : undefined}
+          height={isMetadata ? (resolvedImage as ImageMetadata).height : undefined}
+          class="inline-image-el"
+          loading="lazy"
+          decoding="async"
+        />
+      )
+    }
+    <div class="magnify-icon" aria-hidden="true">
+      <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor">
+        <rect x="7" y="3" width="10" height="10" stroke-width="2"></rect>
+        <rect x="3" y="7" width="10" height="10" stroke-width="2" fill="var(--bg-canvas)"></rect>
+      </svg>
+    </div>
+  </div>
+
+  {
+    (caption || figure !== undefined || credit || resolvedSourceUrl) && (
+      <figcaption>
+        {figure !== undefined && <span class="inline-fig-num">Fig. {figure}: </span>}
+        {caption}
+        {credit && <span class="inline-credit"> ({credit})</span>}
+        {resolvedSourceUrl && (
+          <a
+            href={resolvedSourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="image-source-link"
+            title="Bildquelle öffnen"
+          >
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+        )}
+      </figcaption>
+    )
+  }
+</figure>
+
+<div class="image-lightbox-overlay" aria-hidden="true">
+  <span class="close-overlay" title="Schließen (Esc)">&times;</span>
+  <div class="overlay-wrapper">
+    <img class="overlay-img" src="" alt="" />
+    <div class="overlay-caption"></div>
+  </div>
+</div>
+
+<style>
+  .inline-image-container {
+    display: block !important;
+    float: none !important;
+    clear: both !important;
+    width: 100% !important;
+    max-width: 100%;
+    margin: 1.75rem 0 !important;
+    background-color: transparent;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .inline-image-box {
+    position: relative;
+    cursor: zoom-in;
+    overflow: hidden;
+    width: var(--image-width);
+    max-width: 100%;
+    background-color: var(--surface-base);
+    border: 1px solid var(--border-subtle);
+    border-radius: 5px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+    transition: border-color 0.2s ease;
+  }
+
+  .inline-image-box:hover {
+    border-color: var(--border-warm);
+  }
+
+  .inline-image-el {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    font-size: 0.85rem;
+    font-style: italic;
+    line-height: 1.48;
+    color: var(--text-secondary);
+    padding: 0.5rem 0.2rem 0.2rem;
+    width: 100%;
+    max-width: 52rem;
+    box-sizing: border-box;
+  }
+
+  .inline-fig-num {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-style: normal;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .inline-credit {
+    color: var(--text-muted);
+    font-style: normal;
+    font-size: 0.78rem;
+  }
+
+  .magnify-icon {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    color: var(--text-bright);
+    background-color: rgba(13, 13, 16, 0.65);
+    border-radius: 4px;
+    padding: 4px;
+    display: flex;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+
+  .inline-image-box:hover .magnify-icon {
+    color: var(--accent-gold-soft);
+    opacity: 1;
+  }
+
+  .image-source-link {
+    display: inline-flex;
+    margin-left: 6px;
+    color: var(--accent-gold-soft);
+    border-bottom: 0 !important;
+    vertical-align: middle;
+    transform: translateY(-2px);
+  }
+
+  .image-source-link:hover {
+    color: var(--text-bright);
+  }
+
+  .image-source-link :global(svg) {
+    width: 13px !important;
+    height: 13px !important;
+    stroke-width: 2.2px;
+  }
+
+  .overlay-caption :global(.image-source-link) {
+    margin-left: 10px;
+    transform: translateY(-2px);
+  }
+
+  .overlay-caption :global(.image-source-link svg) {
+    width: 18px !important;
+    height: 18px !important;
+    stroke-width: 2px;
+  }
+
+  .overlay-caption :global(.image-source-link:hover) {
+    color: var(--text-bright) !important;
+  }
+
+  .image-lightbox-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(9, 9, 12, 0.92);
+    backdrop-filter: blur(8px);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    cursor: zoom-out;
+    padding: 1.5rem;
+    box-sizing: border-box;
+  }
+
+  .overlay-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 95vw;
+  }
+
+  .overlay-img {
+    width: 95vw !important;
+    height: auto !important;
+    max-height: 82vh;
+    object-fit: contain;
+    background-color: var(--surface-base);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.65);
+  }
+
+  .overlay-caption {
+    color: var(--text-bright);
+    margin-top: 1.1rem;
+    text-align: center;
+    font-size: 0.96rem;
+    line-height: 1.55;
+    max-width: 820px;
+  }
+
+  .close-overlay {
+    position: absolute;
+    top: 14px;
+    right: 26px;
+    color: var(--text-bright);
+    font-size: 2.8rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.15s ease;
+  }
+
+  .close-overlay:hover {
+    color: var(--accent-gold-soft);
+  }
+
+  @media (max-width: 600px) {
+    .inline-image-container {
+      float: none;
+      margin: 1rem auto;
+      width: 100% !important;
+    }
+  }
+</style>
+
+<script>
+  function initLightbox() {
+    const overlay = document.querySelector('.image-lightbox-overlay') as HTMLElement | null;
+    const overlayImg = overlay?.querySelector('.overlay-img') as HTMLImageElement | null;
+    const overlayCaption = overlay?.querySelector('.overlay-caption') as HTMLElement | null;
+    const triggers = document.querySelectorAll<HTMLElement>('.inline-zoom-trigger');
+
+    if (!overlay || !overlayImg) return;
+
+    function closeOverlay() {
+      if (!overlay) return;
+      overlay.style.display = 'none';
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    triggers.forEach((trigger) => {
+      if (trigger.dataset.lbBound === 'true') return;
+      trigger.dataset.lbBound = 'true';
+
+      trigger.addEventListener('click', () => {
+        const img = trigger.querySelector('img');
+        const figcaption = trigger.closest('figure')?.querySelector('figcaption');
+
+        if (img) {
+          overlayImg.src = img.currentSrc || img.src;
+          overlayImg.alt = img.alt;
+
+          const parent = trigger.closest('.inline-image-container') as HTMLElement | null;
+          overlayImg.style.maxWidth =
+            parent?.style.getPropertyValue('--max-expanded-width')?.trim() || '1100px';
+
+          if (overlayCaption) {
+            overlayCaption.innerHTML = figcaption ? figcaption.innerHTML : '';
+          }
+          overlay.style.display = 'flex';
+          overlay.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        }
+      });
+    });
+
+    if (overlay.dataset.lbBound !== 'true') {
+      overlay.dataset.lbBound = 'true';
+
+      overlay.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement;
+        if (target.closest('.image-source-link')) {
+          return;
+        }
+        closeOverlay();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.style.display === 'flex') {
+          closeOverlay();
+        }
+      });
+    }
+  }
+
+  initLightbox();
+  document.addEventListener('astro:page-load', initLightbox);
+</script>

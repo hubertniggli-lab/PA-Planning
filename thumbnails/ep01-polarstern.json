@@ -1,0 +1,31 @@
+{
+  "episode": "EP 01",
+  "output": "src/assets/images/ep01-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "syntheticStarTrails": {
+    "seed": 20270112,
+    "cx": 820,
+    "cy": 355,
+    "arcDeg": 68,
+    "trailCount": 290
+  },
+  "vectors": {
+    "reticle": {
+      "x": 820,
+      "y": 355,
+      "radius": 34
+    }
+  },
+  "text": {
+    "position": "bottom-left",
+    "x": 76,
+    "y": 556,
+    "size": 86,
+    "lineHeight": 90,
+    "eyebrow": "POLARSTERN?",
+    "eyebrowSize": 36,
+    "line1": "Da stimmt",
+    "line2": "was nicht."
+  }
+}

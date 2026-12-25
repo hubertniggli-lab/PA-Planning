@@ -1,0 +1,24 @@
+{
+  "episode": "EP 11",
+  "output": "src/assets/images/ep11-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "syntheticSolarEclipse": {
+    "seed": 20270802,
+    "cx": 864,
+    "cy": 356,
+    "sunRadius": 120,
+    "starCount": 520
+  },
+  "text": {
+    "position": "bottom-left",
+    "x": 76,
+    "y": 566,
+    "size": 76,
+    "lineHeight": 82,
+    "eyebrow": "ECLIPSE · 2027",
+    "eyebrowSize": 36,
+    "line1": "Nur 1",
+    "line2": "Versuch."
+  }
+}

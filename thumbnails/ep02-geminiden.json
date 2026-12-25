@@ -1,0 +1,95 @@
+{
+  "episode": "EP 02",
+  "input": "src/assets/images/Geminiden.png",
+  "output": "src/assets/images/ep02-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "cropPosition": "north",
+  "grade": {
+    "brightness": 1.02,
+    "saturation": 1.1
+  },
+  "vectors": {
+    "reticle": {
+      "x": 524,
+      "y": 134,
+      "radius": 26,
+      "label": "RADIANT?",
+      "labelOffsetX": 38,
+      "labelOffsetY": -42
+    },
+    "lines": [
+      {
+        "x1": 524,
+        "y1": 134,
+        "x2": 632,
+        "y2": 230,
+        "dashed": true,
+        "width": 2.6,
+        "opacity": 0.92,
+        "dotAtEnd": true
+      },
+      {
+        "x1": 524,
+        "y1": 134,
+        "x2": 558,
+        "y2": 294,
+        "dashed": true,
+        "width": 2.2,
+        "opacity": 0.82,
+        "dotAtEnd": true
+      },
+      {
+        "x1": 524,
+        "y1": 134,
+        "x2": 846,
+        "y2": 238,
+        "dashed": true,
+        "width": 2.1,
+        "opacity": 0.74,
+        "dotAtEnd": true
+      },
+      {
+        "x1": 524,
+        "y1": 134,
+        "x2": 736,
+        "y2": 104,
+        "dashed": true,
+        "width": 2.1,
+        "opacity": 0.74,
+        "dotAtEnd": true
+      },
+      {
+        "x1": 524,
+        "y1": 134,
+        "x2": 334,
+        "y2": 464,
+        "dashed": true,
+        "width": 2,
+        "opacity": 0.68,
+        "dotAtEnd": true
+      },
+      {
+        "x1": 524,
+        "y1": 134,
+        "x2": 254,
+        "y2": 68,
+        "dashed": true,
+        "width": 2,
+        "opacity": 0.68,
+        "dotAtEnd": true
+      }
+    ]
+  },
+  "text": {
+    "position": "bottom-left",
+    "x": 76,
+    "y": 556,
+    "size": 90,
+    "lineHeight": 92,
+    "eyebrow": "GEMINIDEN",
+    "eyebrowSize": 36,
+    "line1": "Hier ist",
+    "line2": "nichts."
+  }
+}

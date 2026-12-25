@@ -1,0 +1,28 @@
+{
+  "episode": "EP 20",
+  "input": "src/assets/images/ep20-three-arcs-base.jpg",
+  "output": "src/assets/images/ep20-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "extract": {
+    "left": 0,
+    "top": 0,
+    "width": 940,
+    "height": 528
+  },
+  "grade": {
+    "brightness": 0.94,
+    "saturation": 1.06
+  },
+  "text": {
+    "position": "bottom-left",
+    "x": 76,
+    "y": 566,
+    "size": 70,
+    "lineHeight": 76,
+    "eyebrow": "3 TAGE · 1 BILD",
+    "eyebrowSize": 34,
+    "line1": "Ohne GPS.",
+    "line2": "Nur Sonne."
+  }
+}

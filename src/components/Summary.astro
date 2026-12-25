@@ -1,0 +1,116 @@
+---
+interface Props {
+  title?: string;
+  keyPoints?: string[];
+}
+
+const { title = 'Summary', keyPoints = [] } = Astro.props;
+---
+
+<aside class="summary-card" aria-label={title}>
+  <div class="summary-header">
+    <span class="summary-marker" aria-hidden="true"></span>
+    <h2 class="summary-title">{title}</h2>
+  </div>
+
+  <div class="summary-body">
+    <slot />
+  </div>
+
+  {
+    keyPoints.length > 0 && (
+      <ul class="summary-points">
+        {keyPoints.map((point) => (
+          <li>{point}</li>
+        ))}
+      </ul>
+    )
+  }
+</aside>
+
+<style>
+  .summary-card {
+    position: relative;
+    margin: 2rem 0 2.75rem;
+    padding: 1.5rem 1.75rem;
+    background: linear-gradient(
+      145deg,
+      rgba(214, 165, 92, 0.06) 0%,
+      rgba(24, 24, 29, 0.92) 48%,
+      rgba(20, 20, 24, 0.96) 100%
+    );
+    border: 1px solid var(--border-subtle);
+    border-left: 2.5px solid var(--accent-gold);
+    border-radius: 6px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  }
+
+  .summary-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .summary-marker {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--accent-gold);
+    box-shadow: 0 0 10px rgba(214, 165, 92, 0.55);
+  }
+
+  .summary-title {
+    margin: 0 !important;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+  }
+
+  .summary-body {
+    font-size: 0.98rem;
+    line-height: 1.72;
+    color: var(--text-primary);
+  }
+
+  .summary-body :global(p) {
+    margin: 0 0 0.75rem;
+  }
+
+  .summary-body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .summary-points {
+    margin: 1rem 0 0;
+    padding: 0.95rem 0 0;
+    border-top: 1px solid var(--border-subtle);
+    list-style: none;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .summary-points li {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+
+  .summary-points li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent-gold-dim);
+  }
+
+  @media (max-width: 640px) {
+    .summary-card {
+      padding: 1.25rem 1.25rem;
+    }
+  }
+</style>

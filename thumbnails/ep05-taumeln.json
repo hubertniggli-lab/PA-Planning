@@ -1,0 +1,42 @@
+{
+  "episode": "EP 05",
+  "output": "src/assets/images/ep05-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "syntheticStarfield": {
+    "seed": 20270512,
+    "starCount": 950
+  },
+  "vectors": {
+    "pyramidTopDown": {
+      "cx": 885,
+      "cy": 475,
+      "halfSize": 132,
+      "tiltDeg": -8.5,
+      "axisPad": 48,
+      "northLabel": ""
+    },
+    "loop": {
+      "cx": 885,
+      "cy": 168,
+      "radius": 58,
+      "radiusY": 46,
+      "drift": 96,
+      "startAngle": -2.15,
+      "dots": 12,
+      "startLabel": "2027",
+      "endLabel": "2028"
+    }
+  },
+  "text": {
+    "position": "bottom-left",
+    "x": 76,
+    "y": 576,
+    "size": 66,
+    "lineHeight": 74,
+    "eyebrow": "GIZEH · 8 PYRAMIDEN",
+    "eyebrowSize": 34,
+    "line1": "Ich hab’s",
+    "line2": "nachgemessen."
+  }
+}

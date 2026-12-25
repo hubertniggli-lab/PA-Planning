@@ -1,0 +1,254 @@
+{
+  "schedule": [
+    {
+      "pub": "2027-01",
+      "pubLabel": "Jan 27",
+      "ep": "M31GALAX",
+      "title": "Was steckt wirklich in meinem ersten Teleskopfoto?",
+      "lastCapture": "Stack vorhanden",
+      "buffer": "Sofort",
+      "type": "Teleskop",
+      "planned": true
+    },
+    {
+      "pub": "2027-02",
+      "pubLabel": "Feb 27",
+      "ep": "CAMPER",
+      "title": "Wie viel besser ist der Alpenhimmel wirklich?",
+      "lastCapture": "KW01 (Jan 27)",
+      "buffer": "1 Mon.",
+      "type": "Teleskop",
+      "planned": true
+    },
+    {
+      "pub": "2027-03",
+      "pubLabel": "Mär 27",
+      "ep": "GRUEN",
+      "title": "Ich suche den grünen Stern",
+      "lastCapture": "KW05 (Feb 27)",
+      "buffer": "1 Mon.",
+      "type": "Teleskop",
+      "planned": true
+    },
+    {
+      "pub": "2027-04",
+      "pubLabel": "Apr 27",
+      "ep": "POLARIS",
+      "title": "Wo ist wirklich Norden? Ich hab's gemessen",
+      "lastCapture": "KW02 (Jan 27)",
+      "buffer": "3 Mon.",
+      "type": "Teleskop",
+      "planned": true
+    },
+    {
+      "pub": "2027-05",
+      "pubLabel": "Mai 27",
+      "ep": "EKLIPTIK",
+      "title": "Wir fliegen schräg durch die Milchstrasse",
+      "lastCapture": "KW09 (Mär 27)",
+      "buffer": "2 Mon.",
+      "type": "Foto",
+      "planned": true
+    },
+    {
+      "pub": "2027-06",
+      "pubLabel": "Jun 27",
+      "ep": "KREBS",
+      "title": "Warum sich diese Supernova beschleunigt",
+      "lastCapture": "KW05 (Feb 27)",
+      "buffer": "4 Mon.",
+      "type": "Teleskop",
+      "planned": true
+    },
+    {
+      "pub": "2027-07",
+      "pubLabel": "Jul 27",
+      "ep": "MARS",
+      "title": "Ich habe Mars' Rückwärtsgang fotografiert",
+      "lastCapture": "KW13 (Apr 27)",
+      "buffer": "3 Mon.",
+      "type": "Foto",
+      "planned": true
+    },
+    {
+      "pub": "2027-08",
+      "pubLabel": "Aug 27",
+      "ep": "OZON",
+      "title": "Was 2 Stunden Dämmerung im Foto zeigen",
+      "lastCapture": "KW18 (Mai 27)",
+      "buffer": "3 Mon.",
+      "type": "Foto",
+      "planned": true
+    },
+    {
+      "pub": "2027-09",
+      "pubLabel": "Sep 27",
+      "ep": "ASTEROID",
+      "title": "300 Asteroiden in einem Bild – dank diesem Trick",
+      "lastCapture": "KW10 (Mär 27)",
+      "buffer": "6 Mon.",
+      "type": "Teleskop",
+      "planned": true
+    },
+    {
+      "pub": "2027-10",
+      "pubLabel": "Okt 27",
+      "ep": "SOFI27",
+      "title": "Kann ich Einstein in 4 Minuten beweisen?",
+      "lastCapture": "KW31 (Aug 27)",
+      "buffer": "2 Mon.",
+      "type": "Teleskop",
+      "planned": true
+    },
+    {
+      "pub": "2027-11",
+      "pubLabel": "Nov 27",
+      "ep": "SATELLIT",
+      "title": "Was 1 Mio. Satelliten mit meinem Foto machen",
+      "lastCapture": "KW25 (Jun 27)",
+      "buffer": "5 Mon.",
+      "type": "Foto",
+      "planned": true
+    },
+    {
+      "pub": "2027-12",
+      "pubLabel": "Dez 27",
+      "ep": "SEESONNE",
+      "title": "Was dieser Sonnenuntergang verrät",
+      "lastCapture": "KW38 (26.09.27)",
+      "buffer": "2–3 Mon.",
+      "type": "Foto",
+      "planned": true
+    },
+    {
+      "pub": "2028-01",
+      "pubLabel": "Jan 28",
+      "ep": "BARNARD1",
+      "title": "Kann man einen Stern wandern sehen?",
+      "lastCapture": "KW42 (Okt 27)",
+      "buffer": "2–3 Mon.",
+      "type": "Teleskop",
+      "planned": true
+    },
+    {
+      "pub": "2028-02",
+      "pubLabel": "Feb 28",
+      "ep": "CEPHEID",
+      "title": "Warum Edwin Hubble bei Andromeda falsch lag",
+      "lastCapture": "KW45 (Nov 27)",
+      "buffer": "3 Mon.",
+      "type": "Teleskop",
+      "planned": true
+    },
+    {
+      "pub": "2028-03",
+      "pubLabel": "Mär 28",
+      "ep": "PYRAMID",
+      "title": "Wie die Ägypter ohne Polarstern Norden fanden",
+      "lastCapture": "KW50 (Dez 27)",
+      "buffer": "2–3 Mon.",
+      "type": "Teleskop",
+      "planned": true
+    },
+    {
+      "pub": "2028-04",
+      "pubLabel": "Apr 28",
+      "ep": "LIBRAT",
+      "title": "Wir sehen mehr als die Hälfte des Mondes",
+      "lastCapture": "KW50 (Dez 27)",
+      "buffer": "4 Mon.",
+      "type": "Foto",
+      "planned": true
+    },
+    {
+      "pub": "2028-05",
+      "pubLabel": "Mai 28",
+      "ep": "WOHNORT",
+      "title": "Kann ich meinen Wohnort aus einem Bild berechnen?",
+      "lastCapture": "KW51 (Dez 27)",
+      "buffer": "4–5 Mon.",
+      "type": "Foto",
+      "planned": true
+    },
+    {
+      "pub": "2028-06",
+      "pubLabel": "Jun 28",
+      "ep": "ANALEMMA",
+      "title": "1 Jahr lang um 12:00 Uhr fotografiert",
+      "lastCapture": "KW52 (Dez 27)",
+      "buffer": "5 Mon.",
+      "type": "Foto",
+      "planned": true
+    },
+    {
+      "pub": "2028-07",
+      "pubLabel": "Jul 28",
+      "ep": "METEOR",
+      "title": "Sternschnuppen: Warum Fotos täuschen",
+      "lastCapture": "KW32 (Aug 27)",
+      "buffer": "11 Mon.",
+      "type": "Foto",
+      "planned": false
+    },
+    {
+      "pub": "2028-08",
+      "pubLabel": "Aug 28",
+      "ep": "GAUSS",
+      "title": "Reichen 3 Fotos, um eine Bahn zu berechnen?",
+      "lastCapture": "offen",
+      "buffer": "≥ 1 Mon.",
+      "type": "Teleskop",
+      "planned": false
+    },
+    {
+      "pub": "2028-09",
+      "pubLabel": "Sep 28",
+      "ep": "BARNARD2",
+      "title": "Warum dieser Stern eine Kurve fliegt",
+      "lastCapture": "Langzeit 2027/28",
+      "buffer": "≥ 1 Mon.",
+      "type": "Teleskop",
+      "planned": false
+    },
+    {
+      "pub": "2028-10",
+      "pubLabel": "Okt 28",
+      "ep": "STAUB10",
+      "title": "Was diese 10 Monde über unsere Luft verraten",
+      "lastCapture": "offen",
+      "buffer": "≥ 1 Mon.",
+      "type": "Foto",
+      "planned": false
+    },
+    {
+      "pub": "2028-11",
+      "pubLabel": "Nov 28",
+      "ep": "TRAILS",
+      "title": "Warum diese Sternspuren gerade sind",
+      "lastCapture": "offen",
+      "buffer": "≥ 1 Mon.",
+      "type": "Foto",
+      "planned": false
+    },
+    {
+      "pub": "2028-12",
+      "pubLabel": "Dez 28",
+      "ep": "MOND50",
+      "title": "28 Tage Mond zur selben Zeit fotografiert",
+      "lastCapture": "offen",
+      "buffer": "≥ 1 Mon.",
+      "type": "Foto",
+      "planned": false
+    },
+    {
+      "pub": "2029-01",
+      "pubLabel": "Jan 29",
+      "ep": "KOMET",
+      "title": "Warum dieser Kometenschweif seitwärts zeigt",
+      "lastCapture": "opportunistisch",
+      "buffer": "≥ 1 Mon.",
+      "type": "Teleskop",
+      "planned": false
+    }
+  ]
+}

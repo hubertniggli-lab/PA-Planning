@@ -1,0 +1,178 @@
+---
+title: "POLARIS · Wo ist wirklich Norden? Ich hab's gemessen"
+subtitle: "Pilot-Episode: Unnachgeführte Polaufnahmen, ~620 px Präzession (Kreisel) und ~23 px jährliche Aberration (Regenschirm)"
+updated: "2026-12-22"
+episode: 1
+status: "In Erarbeitung"
+tags: [projekte, polaris, polarstern, praezession, aberration, astrometrie]
+---
+
+<YouTubePreview
+  name="ep01-thumbnail.png"
+  title="Wo ist wirklich Norden? Ich hab's gemessen"
+  duration="11:40"
+  channel="AstroNotizen"
+/>
+
+<Summary
+  title="Episoden-Steckbrief (Pilot)"
+  keyPoints={[
+    "Aufhänger: 'Wo ist wirklich Norden? Ich hab's gemessen' · Thumbnail: 'POLARSTERN? · Da stimmt was nicht.'",
+    "Nur 2 leicht verständliche Bilder: Taumelnder Kreisel (~620 px Versatz seit J2000) + Regenschirm im Regen (~23 px jährliche Aberration).",
+    "Ehrliche Physik nach ASTAP: Die ~54\"-Luftbrechung kürzt sich beim Plate-Solving weg – übrig bleiben genau Präzession (~620 px) und Aberration (~23 px)."
+  ]}
+>
+  Die Pilot-Episode beweist ein Phänomen mit <strong>25.800 Jahren Periode</strong> in einer <strong>einzigen Nacht</strong> – ruhig, allgemeinverständlich und ohne Jargon-Überladung. Weil der Himmelspol ganzjährig sichtbar ist und kein Leermond nötig ist, eignet sie sich perfekt als erster Praxistest für den 3-Setup-Workflow.
+</Summary>
+
+## 1. Rahmen & Verpackung
+
+| Feld | Inhalt |
+| --- | --- |
+| **Episode / YouTube-Titel** | `POLARIS:` **Wo ist wirklich Norden? Ich hab's gemessen** *(40 Zeichen)* |
+| **Status** | `In Erarbeitung` |
+| **Ziel-Länge** | `~11 Minuten` |
+| **Mitspieler** | Vertraute Person aus dem direkten Umfeld (Alltags-Intuition: *„Der Polarstern zeigt doch genau nach Norden!“*) |
+| **Standort & Jahreszeit** | Ganzjährig möglich (zirkumpolar, **`100%` Vollmond OK**, stabiler Boden, VW California) |
+
+### Finale Titel- & Thumbnail-Kombination
+- **YouTube-Titel:** **`Wo ist wirklich Norden? Ich hab's gemessen`** *(40 Zeichen – ungekürzt in Desktop-Feed & Sidebar)*
+- **Thumbnail (`thumbnails/ep01-polarstern.json`):**
+  - **Hauptmotiv:** Echte Sternspuren rund um den Himmelspol + goldenes Fadenkreuz am Drehzentrum.
+  - **Eyebrow:** **`POLARSTERN?`** · **Haupttext:** **`Da stimmt` / `was nicht.`** *(keine Doppelnennung mit dem Titel, starker Überraschungs-Haken)*
+
+---
+
+## 2. Physikalischer Kern & Messdesign
+
+### 2.1 Warum der Nordpol seit dem Jahr 2000 gewandert ist (Präzession)
+Die Erdachse taumelt wie ein Kreisel mit einer Periode von $T_{\text{Präz}} \approx 25\,772\;\text{Jahren}$ entlang eines Kegels mit Radius $\varepsilon \approx 23{,}44^\circ$. Dadurch wandert der wahre Himmelsnordpol jedes Jahr um:
+
+$$\Delta\theta_{\text{Jahr}} \approx \frac{2\pi \cdot 23{,}44^\circ \cdot 3600''}{25\,772\;\text{Jahre}} \approx 20{,}04''/\text{Jahr}$$
+
+Seit der Standard-Katalogepoche **J2000.0** (1. Januar 2000) sind rund **27 Jahre** vergangen:
+
+$$\Delta\theta_{2000 \to 2027} \approx 27 \cdot 20{,}04'' \approx 541'' \approx \mathbf{9{,}0\text{ Bogenminuten}}$$
+
+Bei unserem Setup (`~890 mm` Brennweite, `0,87"/px` Abbildungsmaßstab) entspricht dieser scheinbar winzige Winkel einem riesigen, sofort sichtbaren Versatz auf dem Sensor:
+
+$$\Delta x_{\text{px}} = \frac{541''}{0{,}87''/\text{px}} \approx \mathbf{622\text{ Pixel}}$$
+
+*(Zum Vergleich: Der Polarstern selbst steht zusätzlich noch rund $37'$ – also über **2.550 Pixel** – vom wahren Himmelspol entfernt!)*
+
+<InlineImage
+  name="polaris-praezessionskreis.png"
+  alt="Präzessionskreis des Himmelsnordpols mit Polaris, Thuban, Deneb und Wega um den Ekliptik-Nordpol (Radius 23,44°, Periode 25.772 Jahre)"
+  figure={1}
+  caption="Der Präzessionskreis (r = 23,44°, Durchmesser 46,9°) um den Ekliptik-Nordpol: Vergleich der Nordsterne Polaris (1,98 mag), Thuban (3,65 mag, ~2800 v. Chr.) und Wega (0,03 mag, ~14.000 n. Chr.)."
+/>
+
+### 2.2 Messprinzip in einer einzigen Nacht
+
+<InlineImage
+  name="ep01-nordpol-stellarium.jpg"
+  alt="Stellarium-Gesichtsfeld der Vixen SD115SII + ASI6200MM Pro am Himmelsnordpol mit Polaris und dem Versatz zwischen J2000-Kreuz und aktuellem Pol"
+  figure={2}
+  caption="Stellarium-Planung für Vixen SD115SII + ASI6200MM Pro (2°19′ × 1°33′, 0,87″/px): Sowohl der Polarstern (oben Mitte) als auch der wahre Himmelspol (Schnittpunkt der blauen RA-Linien) und der J2000-Pol passen komfortabel ins selbe Bildfeld."
+/>
+
+1. **Teleskop auf den Himmelspol richten** (Polregion inkl. J2000-Pol, aktuellem Pol und Polaris im selben Full-Frame-Feld – bei `9576 × 6388 px` und `0,87"/px` umfasst das Feld großzügige `2,3° × 1,5°`).
+2. **Nachführung bewusst AUSSCHALTEN:** Die Montierung bleibt starr stehen (keine Motorbewegung, kein Guiding). **Nicht durchgehend belichten**, sondern **kurze, scharfe Einzelbilder** aufnehmen!
+3. **Warum kurze Einzelbilder besser sind als Dauerbelichtung:**
+   - Bei `5–10 s` ohne Nachführung zieht ein Stern in Polnähe kaum Strich (selbst bei `1°` Abstand nur `1° · 15″/s · 5 s ≈ 1,3″ ≈ 1,5 px` – praktisch punktförmig!).
+   - **Jedes einzelne Bild** bleibt scharf, nicht ausgefressen, streulichtarm und lässt sich **direkt in ASTAP plate-solven**.
+   - **Null Risiko:** Wenn zwischendurch eine Wolke oder ein Flugzeug durchzieht, verwirfst du einfach diesen einen Frame statt der ganzen Nacht.
+   - Fürs **schöne visuelle Strichspur-Bild** im Video stackst du dieselben Einzelbilder später einfach mit *Maximum / Lighten* – **ein Datensatz, zwei Nutzen**.
+4. **Mathematische Bestimmung des echten Rotationszentrums (Kreisfit):**
+   - Weil alle Sterne über `1–2 Stunden` auf exakt konzentrischen Kreisbögen um das reale Drehzentrum der Erde wandern, trackst du `10–20` scharfe Sterne durch deine `60–90` Einzelbilder und fittest per **Least-Squares-Kreisfit** (z. B. kurzes Python-Skript mit `numpy`/`scipy` + `astropy`, optional per ASTAP-WCS-Mittelung verifiziert) den gemeinsamen Mittelpunkt $(x_0, y_0)$.
+   - **Tipp (noch eleganter & völlig robust):** Du brauchst nicht einmal einzelne Sterne manuell zu klicken – **ASTAP** löst *jedes* scharfe Einzelbild (WCS). Ein kleines Python-Skript sucht dann den gemeinsamen **Fixpunkt** $(x_0, y_0)$ aller Rotationen zwischen Bild `1` und Bild `N`.
+5. **Plate-Solving in ASTAP (J2000):**
+   - ASTAP liefert für jedes Bild die exakte J2000-Koordinatenlösung (WCS) und markiert exakt, wo der Nordpol **im Jahr 2000** lag ($\delta = +90^\circ$ in J2000).
+   - Der Abstand zwischen dem gemessenen Drehzentrum $(x_0, y_0)$ und dem J2000-Pol zeigt direkt die **~9 Bogenminuten (~620 Pixel) Präzession**.
+
+### 2.3 Der physikalische Konflikt (Akt 3): Warum nach ASTAP noch **`~23 Pixel`** fehlen
+*(Wichtige Korrektur für den Hauptfilm – wir bleiben bei **2 klaren Bildern** ohne Fachjargon!)*
+
+1. **Warum die Luftbrechung (Refraktion, `~54″`) *rausfällt*:**
+   Die Atmosphäre hebt **alle Sterne** im Bildfeld *und* den gesamten Drehpol gemeinsam um `~54″` nach oben. Weil ASTAP das Foto direkt an den unrefraktierten J2000-Katalog anpasst, **kürzt sich diese Verschiebung komplett weg**. *(Im Hauptfilm höchstens 1 ruhiger Nebensatz.)*
+2. **Was wirklich übrig bleibt – Jährliche Aberration (`~19″–20,5″` ≈ `22–24 Pixel`):**
+   - Die Erde rast mit **`~30 km/s`** um die Sonne. Wie Regen, der bei schneller Fahrt **scheinbar schräg von vorne** auf die Windschutzscheibe (oder den **Regenschirm**) trifft, verschiebt sich das Licht *aller* Sterne um rund **`20″` (`~23 px`)**.
+   - Die **Erdachse selbst** ist aber ein mechanischer Vektor – sie wird nicht verschoben. Nach dem Plate-Solving bleiben deshalb **`~23 Pixel`** Abstand zum heutigen wahren Pol (*True of Date*, inkl. `~10 px` Nutation)!
+3. **Mechanische Kontrolle:** Per **Split-Half-Check** (Stunde 1 vs. Stunde 2) schliessen wir Stativ-Setzung sauber aus.
+
+---
+
+## 3. 5-Akt-Skript-Gerüst *(allgemeinverständlich: Kreisel + Regenschirm)*
+
+### Akt 1 – Der Haken (`0:00 – 0:50`) · *Setup: Desk zuhause*
+- **Einstieg (ohne Begrüssungsfloskel):**
+  - *Ich:* „Wenn du dich nachts im Wald verirrst – woran erkennst du Norden?“
+  - *Mitspieler:* „Klar, am Polarstern.“
+  - *Ich:* „Das Problem: Der Polarstern steht gar nicht im Norden. Und selbst der offizielle Nordpol aus den Sternkarten vom Jahr 2000 stimmt heute Nacht nicht mehr. Ich will das in einer einzigen Nacht mit meinem Teleskop nachmessen.“
+
+### Akt 2 – Brücke, Geschichte & Mission (`0:50 – 2:45`) · *Desk → Auto → Teleskop*
+- **10-Sekunden-Trick am Desk:** „Wie findet man Norden, ohne einem Kompass zu vertrauen? Indem ich die Nachführung einfach **ausschalte**. Dann ziehen alle Sterne Kreise – und genau der Mittelpunkt ist Norden.“
+- **Kurzer historischer Einschub (~20 s, keine Vorlesung!):**
+  > *„Jahrhundertelang war der Polarstern das wichtigste Werkzeug überhaupt: Ohne Kompass und ohne GPS konnten sich Seefahrer auf offenem Meer nur an diesem einen Punkt orientieren. Aber lustigerweise hatten wir damit einfach Glück: Als die Pyramiden gebaut wurden, war noch gar nicht Polaris der Nordstern – und bald schon entfernt er sich wieder von Norden.“* *(Perfekter kleiner Teaser für **`PYRAMID`**!)*
+- **Roadtrip-Sequenz:** Einladen, Hund in den VW California, Fahrt in die Winternacht, Aufbau auf **stabilem Boden**.
+- **Stehend neben dem Teleskop (Blaue Stunde):** „In den nächsten 2 Stunden mache ich `60` kurze Fotos – ohne Nachführung.“
+
+### Akt 3 – Die Nacht & der Konflikt (`2:45 – 6:30`) · *Setup: VW California (warmes Licht, Hund)*
+- **Atmosphäre:** Zeitraffer, kalte Luft, erster Blick auf die scharfen Einzelbilder im warmen Bus.
+- **Erster Wow-Moment:** Die Sterne ziehen saubere Bögen; im Vergleich mit dem **Kartennetz aus dem Jahr 2000** liegt der Pol **`~620 Pixel`** daneben!
+- **Der Twist (echtes Staunen):** „Also rechne ich aus, wo der Pol *heute Nacht* liegen müsste…“ → Zoom auf beide Kreuze: **Es fehlen immer noch `23 Pixel`!**
+- **Denkpause (6–8 s):** Kaffee, Hund schläft, Blick nach draussen. *„Hat sich das Stativ bewegt? Oder steckt da noch etwas Grösseres dahinter?“*
+
+### Akt 4 – Auflösung der zwei Rätsel (`6:30 – 9:30`) · *Setup: Desk zuhause*
+- **Rätsel 1 (`~620 px`) – Der Kreisel:** Die Erdachse eiert ganz langsam wie ein auslaufender Kreisel (`25.800` Jahre pro Runde). Seit `2000` sind das **`~620 Pixel`** auf unserem Sensor. *(Das Wort *Präzession* fällt nur einmal ruhig nebenbei.)*
+- **Rätsel 2 (`~23 px`) – Der Regenschirm:** Kurzer **Split-Half-Check** (`Stunde 1` vs. `Stunde 2` deckungsgleich → kein Stativfehler!). Dann das **Regenschirm-Bild**: Wer bei senkrechtem Regen schnell läuft, muss den Schirm **schräg nach vorne** halten. Genauso rast die Erde mit **`30 km/s`** um die Sonne – das Sternenlicht fällt leicht schräg ein (*Aberration*).
+- **Aha-Moment:** Wir ziehen diese **`~23 Pixel`** ab → **beide Kreuze rasten exakt aufeinander.** *(Kleines Info-Fähnchen am Rand für Nerds: „Refraktion kürzt sich im ASTAP-Fit weg; Nutation ist im wahren Pol enthalten.“)*
+
+### Akt 5 – Schlussbild (`9:30 – 11:00`) · *Setup: Desk / Rückkehr zum Mitspieler*
+- **Finales Bild** mit 3 ruhigen goldenen Markierungen:
+  1. `Polaris` *(weit daneben)*
+  2. `Nordpol 2000` *(`~620 px` verschoben – Erde taumelt)*
+  3. `Gemessener Nordpol` *(Treffer nach `23 px`-Regenschirm-Korrektur)*
+- **Nachhallender Schlusssatz:** „Selbst der festeste Punkt unseres Himmels steht nicht still – und eine einzige Winternacht reicht aus, um sowohl das Taumeln der Erde als auch ihre Reise um die Sonne in einem Foto zu sehen.“
+
+---
+
+## 4. Bildmaterial & N.I.N.A.-Sequenz *(Standard-Format)*
+
+| Feld | Vorgabe für `POLARIS` |
+| --- | --- |
+| **Ziel / Koordinaten** | Himmelsnordpol (`RA ~01h–03h, Dec +89°45′` J2000, Polaris oben im Frame) |
+| **Bedingung / Mond** | **`100%`** *(zirkumpolar, ganzjährig, **auch bei Vollmond** – ideal als Füllmaterial mit `R`-Filter!)* |
+| **Setup & Filter** | `Vixen SD115SII` + `ASI6200MM Pro` (`~890 mm`, `0,87″/px`), Filter **`L`** *(bei Vollmond **`R`**)* |
+| **Nachführung** | **AUS** *(Tracking explizit deaktivieren, kein Guiding, **zwischendurch NICHT schwenken**!)* |
+| **N.I.N.A.-Sequenz** | **Messung:** `60 × 5 s` *(Gain 100, Bin 1×1)*, **Pause `115 s`** zwischen den Frames → **`2 h`** Zeitspanne ≈ **`30°`** Kreisbogen *(+ optional `1 × 5 s` sofort zu Beginn mit **ASTAP-Test-Solve**)* |
+| **Zeitaufwand / Nacht** | **`~3,5 h` (1 Nacht, großzügig gerechnet):** `~30 min` Aufbau/Fokus/Test-Solve + **`2,5 h`** für die ungestörte `2 h`-Serie + `~30 min` Reserve/Abbau |
+| **Visuals / Bonus** | Dieselben `60` Frames im *Lighten/Max*-Stack ergeben saubere Sternspur-Bögen; zusätzlich `5 × 0,2–0,5 s` (`Gain 0`) für **`Polaris B`** (`~21 px` neben `Polaris A`!) und optional `30 × 5 s` dicht für flüssigen Zeitraffer |
+| **Neben-Daten** | Exakter Standort (GPS) & **UTC-Zeit** im FITS-Header *(Barometer/Thermometer für ASTAP **nicht** nötig, da Refraktion sich im WCS-Fit wegkürzt)* |
+| **Auswertung / Tool** | **ASTAP** (Batch-Plate-Solve → `.wcs` für jedes Frame) + **Python-Skript** (`astropy` + `numpy`/`scipy`: Least-Squares-Kreisfit **und** WCS-Fixpunkt-Check) |
+| **Wichtig** | **Stabiler Boden** *(Asphalt/Schotter statt Wiese/Schnee)* – Stativ & Kabel während der `2 h`-Serie nicht berühren, sonst verschiebt sich der Kreismittelpunkt! |
+
+## 5. Spezifische Nacht-Dreh-Checkliste (POLARIS)
+
+### Astro-Messung
+- [ ] **Gesichtsfeld-Check in N.I.N.A.:** Sowohl J2000-Pol als auch aktueller Pol und Polaris komfortabel im Frame (`2,3° × 1,5°`).
+- [ ] **Nachführung (Tracking) explizit AUS** – prüfen, dass keine Driftkorrektur/Guiding läuft; **zwischendurch nicht schwenken**.
+- [ ] **Sequenz:** `60 × 5 s` alle `2 Minuten` (gesamt `2 h`, ergibt `~30°` Kreisbogen → stabiler Kreisfit + WCS-Fixpunkt).
+- [ ] **Stativ-Stabilität:** Fester Untergrund (Asphalt/Schotter statt Wiese/Schnee), Stativbeine & Kabel während der `2 h`-Serie nicht berühren.
+- [ ] **Visual-Bonus:** `5 × 0,2–0,5 s` (`Gain 0`) für **`Polaris B`** (`21 px` neben `Polaris A`).
+
+### Video & Audio
+- [ ] **Akt 1 (Desk):** Gespräch mit Mitspieler + 2× 32-Bit-Float Funkmikrofon.
+- [ ] **Akt 2 (Bus / Teleskop):** Einladen, Hund im VW California, Dämmerungsaufbau + kurzer `20 s`-Historien-Einschub.
+- [ ] **Akt 3 (Bus, warmes Licht):** O-Ton beim Ausschalten der Nachführung + ehrliche Reaktion beim Blick auf die `~23 px` Restabweichung.
+- [ ] **Denkpausen:** Kaffee im Camper, Hund, stilles Teleskop vor dem Nordhimmel, 30 s reine Nacht-Atmo.
+- [ ] **Akt 5 (Desk / Mitspieler):** Rückkehr-Szene nach der Auswertung (inkl. Split-Half-Check & Regenschirm-Grafik).
+
+---
+
+## 6. Nachbereitung & Messwerte *(nach dem Dreh ausfüllen)*
+- *Datum & Standort (GPS):* …
+- *Gemessener Versatz zu J2000:* … px / … arcsec *(erwartet: ~622 px)*
+- *Split-Half-Check (Stunde 1 vs. Stunde 2):* … px
+- *Abweichung vor / nach Aberrationskorrektur:* … px *(erwartet: ~23 px → ~0 px)*
+- *Lernnotiz für `GRUEN`:* …

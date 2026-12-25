@@ -1,0 +1,54 @@
+---
+title: "SOFI27 · Kann ich Einstein in 4 Minuten beweisen?"
+subtitle: "Am 2. August 2027 verdunkelt sich die Sonne für 4–6 Minuten über Südspanien und Nordafrika. Reicht ein einziger Versuch mit meinem Teleskop, um die Lichtablenkung von 1,75″ zu messen?"
+updated: "2026-12-24"
+episode: 7
+status: "Idee"
+tags: [projekte, ep07]
+---
+
+<YouTubePreview
+  name="ep11-thumbnail.png"
+  title="Kann ich Einstein in 4 Minuten beweisen?"
+  duration="14:20"
+  channel="AstroNotizen"
+/>
+
+<Summary
+  title="Episoden-Steckbrief (SOFI27)"
+  keyPoints={["Bedingung: Fixdatum","Saison / Fenster: Staffel 1 · 02.08.2027","Setup: Vixen RED + Sony A7R VI"]}
+>
+  <strong>Leitfrage:</strong> Am 2. August 2027 verdunkelt sich die Sonne für 4–6 Minuten über Südspanien und Nordafrika. Reicht ein einziger Versuch mit meinem Teleskop, um die Lichtablenkung von 1,75″ zu messen?
+</Summary>
+
+## 1. Rahmen & Bedingungen
+
+| Feld | Inhalt |
+| --- | --- |
+| **Episode / Titel** | `SOFI27:` **Kann ich Einstein in 4 Minuten beweisen?** |
+| **Status** | `Idee` |
+| **Bedingung** | `Fixdatum` |
+| **Saison / Fenster** | Staffel 1 · 02.08.2027 |
+| **Setup** | `Vixen RED` (`623 mm, f/5.4`) + `Sony A7R VI` |
+| **Ziel-Länge** | `14:20` |
+
+## 2. 5-Akt-Übersicht
+
+- **Akt 1 · Haken:** 1919 reiste Arthur Eddington um die halbe Welt, um Einsteins Relativitätstheorie bei einer Sonnenfinsternis zu testen. Am 2. August 2027 gibt es die längste Totalität unserer Generation – wir haben exakt einen Versuch.
+- **Akt 2 · Mission:** VW-California-Roadtrip nach Südspanien/Tarifa (`~4 min 40 s` Totalität ab `10:44 MESZ`) mit `Vixen SD115SII + 0,7×`-Reducer (`623 mm, f/5.4`) + `ASI6200MM Pro` (`R`-Filter gegen Korona-Streulicht). Vorbereitende Referenzaufnahme des Krebs-Sternfeldes bereits im Februar 2027 (`KW06`), Trockenübung im März 2027 (`KW12`).
+- **Akt 3 · Konflikt:** Das Signal ist winzig (`1,75″ ≈ 1,41 px` am Sonnenrand bei `1,24″/px`, Newton `0,71 px`; bei `2 R_☉` noch `~0,71 px`). Die Sonne steht 2027 im sternarmen Krebs statt in den Hyaden, dazu drohen Hitze-Seeing, Fokusdrift oder eine einzige Wolke.
+- **Akt 4 · Messung:** Dutzende Kurzbelichtungen während der Totalität (Vorbild: Donald G. Bruns 2017 mit `101 mm f/5.3` Refraktor, `±3 %` – https://arxiv.org/abs/1802.00343), ASTAP Plate-Solve gegen `Gaia DR3` und Fit der radialen Verschiebung `∝ 1/r` für Newton vs. Einstein.
+- **Akt 5 · Auflösung:** Egal ob Einstein innerhalb weniger Prozent bestätigt wird oder das Wetter den Test kippt: ehrlicher Rückblick auf den Countdown eines Experiments ohne zweite Chance.
+
+## 3. Bildmaterial & Aufnahme-Plan *(Standard-Format)*
+
+| Feld | Vorgabe für `SOFI27` |
+| --- | --- |
+| **Fixdatum & Ort** | **Montag, `02.08.2027` · Tarifa, Südspanien** (`08:44 UTC` = **`10:44 MESZ`**, Totalität **`~4 min 38–41 s`**, Sonnenhöhe **`~38°`**) |
+| **Warum `Vixen RED`?** | **`0,7×`-Reducer (`623 mm, f/5.4`, `3,31° × 2,21°`, `1,24″/px`)**: **2× mehr Himmelsfläche** (mehr äussere Referenzsterne bis `~6 R_☉` gegen Brennweiten-/Temperaturdrift) & **2× schneller** als `890 mm` (`f/7.7`). Sehr nah am Setup von **Donald G. Bruns (2017)**: `101 mm f/5.3`, `540 mm` |
+| **Rig 1 · Wissenschaft** | **`Vixen RED` + `ASI6200MM Pro` + `R`-Filter** *(Vollautomatik via N.I.N.A.!)* · **Kein Filterwechsel, kein Autofokus während C2–C3** · Alternierend **`0,25 s` / `1,0 s` / `2,0 s`**, `Gain 0`, `RAW`, durchgehend `~4 min` + Tubus-Temperaturlog |
+| **Rig 2 · Kino & Hero** | **`Sony A7R VI` + `70–200 mm`** *(oder `24–70 mm`)* auf **eigenem Stativ**: HDR-Korona (`1/4000 s` → `2 s`), Diamantring, Baily's Beads, 360°-Dämmerung + **iPhone** für Reaktionen / Audio |
+| **Meilenstein 1 · `KW06`** | **Referenzfeld Krebs** (`Feb 27`, `0%` Mond, `2 h`, `Alpen / Dunkel`) – **exakt mit `Vixen RED` + `R`-Filter & identischem Kamerawinkel** (eigene Verzeichnungskarte!) |
+| **Meilenstein 2 · `KW12`** | **Trockenübung (`Mär 27`, `TAG`, `1 h`, `Zuhause / Garten`)** – komplette `4:40 min` N.I.N.A.-Sequenz blind durchspielen inkl. Filter runter bei C2, Stopp `10 s` vor C3 & Filter wieder rauf |
+| **Meilenstein 3 · `KW31`** | **Tarifa (`01./02.08.2027`, `TAG`, `4 h`)** – **Vorabend `01.08.`** Polar Alignment & Montierung stehen lassen; **Morgen `02.08.`** Sonnenfilter-Fokuscheck → Totalität → danach `10 min` Flats/Darks |
+| **Signal & Auswertung** | Einstein am Sonnenrand `1,75″ ≈ 1,41 px` (Newton `0,71 px`), Centroid-Genauigkeit `~0,05–0,10 px` → **ASTAP** WCS gegen **`Gaia DR3`** + Python-Fit der radialen Verschiebung `∝ 1/r` vs. `s · r` |

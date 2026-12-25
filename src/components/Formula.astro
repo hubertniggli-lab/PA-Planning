@@ -1,0 +1,245 @@
+---
+import { getFormula } from '../lib/formulas';
+import { getPageContext } from '../lib/toc';
+
+interface Props {
+  id: string;
+  file?: string;
+  number?: string | number;
+  showVariables?: boolean;
+}
+
+const { id, file, number, showVariables = true } = Astro.props;
+
+function resolveFormulaFileKey(): string {
+  if (file) return file;
+
+  const paramSlug = typeof Astro.params.slug === 'string' ? Astro.params.slug : undefined;
+  const pathSlug = Astro.url.pathname
+    .replace(/^\/notes\//, '')
+    .replace(/\/$/, '')
+    .trim();
+
+  const slug = paramSlug || pathSlug;
+  if (!slug) {
+    throw new Error(
+      `[Formula] Unable to determine formula file automatically for id="${id}". Pass the "file" prop explicitly.`,
+    );
+  }
+
+  const ctx = getPageContext(slug);
+  return ctx?.current.page.formulaFile ?? slug;
+}
+
+const fileKey = resolveFormulaFileKey();
+const resolved = getFormula(fileKey, id, number);
+const { formula, equationNumber, renderedLatex, renderedVariables } = resolved;
+const anchorId = `eq-${formula.id}`;
+---
+
+<figure class="formula-block" id={anchorId} aria-label={formula.title ?? `Equation ${equationNumber}`}>
+  {
+    formula.title && (
+      <div class="formula-header">
+        <span class="formula-label">{formula.title}</span>
+        <a href={`#${anchorId}`} class="formula-ref" title={`Link to Equation (${equationNumber})`}>
+          Eq. ({equationNumber})
+        </a>
+      </div>
+    )
+  }
+
+  <div class="formula-equation-row">
+    <div class="formula-math" set:html={renderedLatex} />
+    <span class="formula-number" aria-label={`Equation ${equationNumber}`}>({equationNumber})</span>
+  </div>
+
+  {
+    showVariables && renderedVariables.length > 0 && (
+      <div class="formula-variables">
+        <div class="formula-variables-heading">Variables</div>
+        <dl class="formula-var-list">
+          {renderedVariables.map((v) => (
+            <div class="formula-var-row">
+              <dt class="formula-var-symbol" set:html={v.symbolHtml} />
+              <dd class="formula-var-desc">
+                <span>{v.meaning}</span>
+                {v.unitHtml && (
+                  <span class="formula-var-unit">
+                    [<span set:html={v.unitHtml} />]
+                  </span>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    )
+  }
+
+  {formula.note && <figcaption class="formula-note">{formula.note}</figcaption>}
+</figure>
+
+<style>
+  .formula-block {
+    margin: 2.25rem 0;
+    padding: 1.25rem 1.5rem;
+    background: var(--surface-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    transition: border-color 0.2s ease;
+  }
+
+  .formula-block:hover {
+    border-color: var(--border-warm);
+  }
+
+  .formula-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+  }
+
+  .formula-label {
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    font-style: italic;
+    color: var(--text-primary);
+    letter-spacing: 0.01em;
+  }
+
+  .formula-ref {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .formula-ref:hover {
+    color: var(--accent-gold);
+  }
+
+  .formula-equation-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.5rem 0;
+  }
+
+  .formula-math {
+    overflow-x: auto;
+    padding: 0.35rem 0.25rem;
+    color: var(--text-bright);
+    scrollbar-width: thin;
+  }
+
+  .formula-math :global(.katex-display) {
+    margin: 0.2rem 0;
+    text-align: center;
+  }
+
+  .formula-math :global(.katex) {
+    font-size: 1.12rem;
+  }
+
+  .formula-number {
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    color: var(--accent-gold);
+    white-space: nowrap;
+    letter-spacing: 0.03em;
+  }
+
+  .formula-variables {
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .formula-variables-heading {
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .formula-var-list {
+    margin: 0;
+    display: grid;
+    gap: 0.42rem;
+  }
+
+  .formula-var-row {
+    display: grid;
+    grid-template-columns: minmax(4.5rem, auto) 1fr;
+    align-items: baseline;
+    gap: 0.85rem;
+    font-size: 0.87rem;
+    line-height: 1.5;
+  }
+
+  .formula-var-symbol {
+    margin: 0;
+    color: var(--accent-gold-soft);
+    text-align: right;
+    padding-right: 0.35rem;
+  }
+
+  .formula-var-symbol :global(.katex) {
+    font-size: 0.94rem;
+  }
+
+  .formula-var-desc {
+    margin: 0;
+    color: var(--text-secondary);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+
+  .formula-var-unit {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .formula-var-unit :global(.katex) {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .formula-note {
+    margin-top: 0.95rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed rgba(214, 165, 92, 0.18);
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 640px) {
+    .formula-block {
+      padding: 1rem 1rem;
+    }
+
+    .formula-var-row {
+      grid-template-columns: minmax(3.2rem, auto) 1fr;
+      gap: 0.6rem;
+    }
+
+    .formula-math :global(.katex) {
+      font-size: 1rem;
+    }
+  }
+</style>

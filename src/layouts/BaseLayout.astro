@@ -1,0 +1,310 @@
+---
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/newsreader/400.css';
+import '@fontsource/newsreader/400-italic.css';
+import '@fontsource/newsreader/500.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+import Sidebar from '../components/Sidebar.astro';
+import { toc } from '../lib/toc';
+
+interface Props {
+  title?: string;
+  description?: string;
+  showBackToContents?: boolean;
+}
+
+const {
+  title,
+  description = toc.subtitle,
+  showBackToContents = false,
+} = Astro.props;
+
+const pageTitle = title ? `${title} · ${toc.title}` : toc.title;
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="app-header__inner">
+        <div class="app-header__left">
+          <button
+            type="button"
+            class="nav-toggle"
+            id="sidebar-toggle"
+            aria-label="Sidebar ein- oder ausblenden"
+            aria-controls="site-sidebar"
+            aria-expanded="true"
+            title="Sidebar ein-/ausblenden"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 3.5h12M2 8h12M2 12.5h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+            </svg>
+          </button>
+
+          <a href="/" class="app-brand">
+            <svg class="app-brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="16" cy="16" r="11" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2" />
+              <path d="M16 4.5L18.1 13.9L27.5 16L18.1 18.1L16 27.5L13.9 18.1L4.5 16L13.9 13.9L16 4.5Z" fill="#d6a55c" />
+            </svg>
+            <span>{toc.title}</span>
+          </a>
+        </div>
+
+        {
+          showBackToContents ? (
+            <a href="/" class="app-nav-link">
+              <span aria-hidden="true">&larr;</span>
+              <span>Inhaltsverzeichnis</span>
+            </a>
+          ) : (
+            <span class="app-nav-link app-nav-link--muted">Inhaltsverzeichnis</span>
+          )
+        }
+      </div>
+    </header>
+
+    <div class="nav-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <div class="app-shell" id="app-shell">
+      <Sidebar currentPath={currentPath} />
+
+      <div class="app-content-col">
+        <main class="app-main">
+          <slot />
+        </main>
+
+        <footer class="app-footer">
+          {toc.title} &middot; {toc.subtitle}
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      const DESKTOP_MQ = window.matchMedia('(min-width: 1024px)');
+      const STORAGE_KEY = 'astronotes.sidebar.collapsed';
+      const toggle = document.getElementById('sidebar-toggle');
+      const shell = document.getElementById('app-shell');
+      const sidebar = document.getElementById('site-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+
+      function applyDesktopCollapsed(collapsed: boolean) {
+        shell?.classList.toggle('is-sidebar-collapsed', collapsed);
+        toggle?.setAttribute('aria-expanded', String(!collapsed));
+      }
+
+      function applyMobileOpen(open: boolean) {
+        sidebar?.classList.toggle('is-open', open);
+        backdrop?.classList.toggle('is-open', open);
+        toggle?.setAttribute('aria-expanded', String(open));
+      }
+
+      if (DESKTOP_MQ.matches && localStorage.getItem(STORAGE_KEY) === '1') {
+        applyDesktopCollapsed(true);
+      } else if (!DESKTOP_MQ.matches) {
+        toggle?.setAttribute('aria-expanded', 'false');
+      }
+
+      toggle?.addEventListener('click', () => {
+        if (DESKTOP_MQ.matches) {
+          const nextCollapsed = !shell?.classList.contains('is-sidebar-collapsed');
+          applyDesktopCollapsed(nextCollapsed);
+          localStorage.setItem(STORAGE_KEY, nextCollapsed ? '1' : '0');
+        } else {
+          const nextOpen = !sidebar?.classList.contains('is-open');
+          applyMobileOpen(nextOpen);
+        }
+      });
+
+      backdrop?.addEventListener('click', () => applyMobileOpen(false));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !DESKTOP_MQ.matches) {
+          applyMobileOpen(false);
+        }
+      });
+
+      DESKTOP_MQ.addEventListener('change', (e) => {
+        if (e.matches) {
+          applyMobileOpen(false);
+          applyDesktopCollapsed(localStorage.getItem(STORAGE_KEY) === '1');
+        } else {
+          shell?.classList.remove('is-sidebar-collapsed');
+          applyMobileOpen(false);
+        }
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: 3.65rem;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(13, 13, 16, 0.88);
+    backdrop-filter: blur(12px);
+  }
+
+  .app-header__inner {
+    width: 100%;
+    max-width: 98rem;
+    margin: 0 auto;
+    padding: 0 1.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .app-header__left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.15rem;
+    height: 2.15rem;
+    padding: 0;
+    border-radius: 6px;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-elevated);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .nav-toggle:hover {
+    border-color: var(--border-warm);
+    color: var(--accent-gold-soft);
+    background: var(--surface-hover);
+  }
+
+  .app-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text-bright);
+    font-family: var(--font-serif);
+    font-size: 1.18rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  .app-brand:hover {
+    color: var(--accent-gold-soft);
+  }
+
+  .app-brand__mark {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .app-nav-link {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+  }
+
+  .app-nav-link:hover {
+    color: var(--accent-gold-soft);
+  }
+
+  .app-nav-link--muted {
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  .nav-backdrop {
+    display: none;
+    position: fixed;
+    inset: 3.65rem 0 0 0;
+    background: rgba(0, 0, 0, 0.62);
+    z-index: 30;
+  }
+
+  .nav-backdrop.is-open {
+    display: block;
+  }
+
+  .app-shell {
+    flex: 1;
+    width: 100%;
+    max-width: 98rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 18.5rem minmax(0, 1fr);
+    min-height: calc(100vh - 3.65rem);
+    transition: grid-template-columns 0.22s ease;
+  }
+
+  .app-shell.is-sidebar-collapsed {
+    grid-template-columns: 0 minmax(0, 1fr);
+  }
+
+  .app-shell.is-sidebar-collapsed :global(.sidebar) {
+    overflow: hidden;
+    border-right-color: transparent;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .app-content-col {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .app-main {
+    flex: 1;
+    width: 100%;
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 2.75rem 2.75rem 5rem;
+  }
+
+  .app-footer {
+    border-top: 1px solid var(--border-subtle);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    letter-spacing: 0.03em;
+  }
+
+  @media (max-width: 1023px) {
+    .app-shell {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .app-main {
+      padding: 2.15rem 1.35rem 4rem;
+    }
+  }
+</style>

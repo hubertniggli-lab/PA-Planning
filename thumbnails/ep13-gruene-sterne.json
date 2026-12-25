@@ -1,0 +1,22 @@
+{
+  "episode": "GRUEN",
+  "input": "src/assets/images/gruen-doppelhaufen-base.png",
+  "output": "src/assets/images/ep13-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "grade": {
+    "brightness": 0.96,
+    "saturation": 1.18
+  },
+  "text": {
+    "position": "bottom-left",
+    "x": 76,
+    "y": 564,
+    "size": 74,
+    "lineHeight": 80,
+    "eyebrow": "STERNFARBEN",
+    "eyebrowSize": 36,
+    "line1": "Gibt es ihn",
+    "line2": "wirklich?"
+  }
+}

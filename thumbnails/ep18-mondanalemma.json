@@ -1,0 +1,28 @@
+{
+  "episode": "EP 18",
+  "input": "src/assets/images/ep18-mondanalemma-base.jpg",
+  "output": "src/assets/images/ep18-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "extract": {
+    "left": 0,
+    "top": 0,
+    "width": 705,
+    "height": 396
+  },
+  "grade": {
+    "brightness": 0.96,
+    "saturation": 1.06
+  },
+  "text": {
+    "position": "bottom-left",
+    "x": 76,
+    "y": 566,
+    "size": 74,
+    "lineHeight": 80,
+    "eyebrow": "GLEICHE UHRZEIT",
+    "eyebrowSize": 34,
+    "line1": "Keine",
+    "line2": "Acht."
+  }
+}

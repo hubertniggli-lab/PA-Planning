@@ -1,0 +1,28 @@
+{
+  "name": "astronotes",
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "anki:export": "node scripts/anki-sync.mjs export",
+    "anki:sync": "node scripts/anki-sync.mjs sync",
+    "thumbnail": "node scripts/generate-thumbnail.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.0.0",
+    "@fontsource/inter": "^5.1.0",
+    "@fontsource/jetbrains-mono": "^5.1.0",
+    "@fontsource/newsreader": "^5.1.0",
+    "astro": "^5.0.0",
+    "katex": "^0.16.11",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.7",
+    "typescript": "^5.7.0"
+  }
+}

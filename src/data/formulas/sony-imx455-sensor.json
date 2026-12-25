@@ -1,0 +1,137 @@
+{
+  "page": "sony-imx455-sensor",
+  "formulas": [
+    {
+      "id": "plate-scale",
+      "title": "Angular Pixel Scale",
+      "latex": "\\theta_{\\text{px}} = 206.265 \\cdot \\frac{p}{f}",
+      "note": "With p = 3.76 µm on the IMX455, a 1000 mm focal length telescope yields 0.78\"/px — well matched to typical 2\"–3\" astronomical seeing under Nyquist sampling.",
+      "variables": [
+        {
+          "symbol": "\\theta_{\\text{px}}",
+          "meaning": "Angular sky coverage per pixel (plate scale)",
+          "unit": "\\text{arcsec}\\,\\text{px}^{-1}"
+        },
+        {
+          "symbol": "p",
+          "meaning": "Physical pixel pitch of the sensor (3.76 µm for IMX455)",
+          "unit": "\\mu\\text{m}"
+        },
+        {
+          "symbol": "f",
+          "meaning": "Effective focal length of the optical system",
+          "unit": "\\text{mm}"
+        },
+        {
+          "symbol": "206.265",
+          "meaning": "Conversion factor from radians to arcseconds (180 × 3600 / π)",
+          "unit": "\\text{arcsec}\\,\\text{rad}^{-1}"
+        }
+      ]
+    },
+    {
+      "id": "photoelectron-signal",
+      "title": "Accumulated Photoelectron Signal",
+      "latex": "S = \\int_{\\lambda_1}^{\\lambda_2} \\Phi(\\lambda)\\, \\eta(\\lambda)\\, T(\\lambda)\\, A_{\\text{eff}}\\, t_{\\text{exp}}\\, \\mathrm{d}\\lambda",
+      "note": "Back-illuminated (BSI) architecture raises peak quantum efficiency η(λ) above 80% by removing metal wiring from the optical path above the photodiode.",
+      "variables": [
+        {
+          "symbol": "S",
+          "meaning": "Total integrated signal in electrons",
+          "unit": "\\text{e}^-"
+        },
+        {
+          "symbol": "\\Phi(\\lambda)",
+          "meaning": "Incident spectral photon flux density from the target",
+          "unit": "\\text{ph}\\,\\text{s}^{-1}\\,\\text{m}^{-2}\\,\\text{nm}^{-1}"
+        },
+        {
+          "symbol": "\\eta(\\lambda)",
+          "meaning": "Sensor quantum efficiency (QE) as a function of wavelength",
+          "unit": "\\text{e}^-\\,\\text{ph}^{-1}"
+        },
+        {
+          "symbol": "T(\\lambda)",
+          "meaning": "Combined atmospheric and optical system transmission",
+          "unit": "\\text{dimensionless}"
+        },
+        {
+          "symbol": "A_{\\text{eff}}",
+          "meaning": "Effective telescope collecting aperture area",
+          "unit": "\\text{m}^2"
+        },
+        {
+          "symbol": "t_{\\text{exp}}",
+          "meaning": "Integration (exposure) duration",
+          "unit": "\\text{s}"
+        }
+      ]
+    },
+    {
+      "id": "dynamic-range",
+      "title": "Sensor Dynamic Range",
+      "latex": "\\mathrm{DR} = \\log_2\\!\\left(\\frac{N_{\\mathrm{FW}}}{\\sigma_{\\mathrm{read}}}\\right)",
+      "note": "At base gain (LCG), ~51,400 e⁻ full well and ~3.5 e⁻ read noise deliver ~13.8 stops; in HCG mode, lower read noise (~1.5 e⁻) preserves nearly 14 stops despite reduced full-well capacity.",
+      "variables": [
+        {
+          "symbol": "\\mathrm{DR}",
+          "meaning": "Usable dynamic range expressed in photographic stops (bits)",
+          "unit": "\\text{stops}"
+        },
+        {
+          "symbol": "N_{\\mathrm{FW}}",
+          "meaning": "Pixel full-well capacity before saturation",
+          "unit": "\\text{e}^-"
+        },
+        {
+          "symbol": "\\sigma_{\\mathrm{read}}",
+          "meaning": "RMS readout noise per pixel at the selected conversion gain",
+          "unit": "\\text{e}^-"
+        }
+      ]
+    },
+    {
+      "id": "detector-snr",
+      "title": "Point-Source Signal-to-Noise Ratio",
+      "latex": "\\mathrm{SNR} = \\frac{S}{\\sqrt{S + n_{\\text{px}}\\left(B_{\\text{sky}} + I_{\\text{dark}}\\,t_{\\text{exp}} + \\sigma_{\\text{read}}^2\\right)}}",
+      "note": "Because the cooled IMX455 exhibits negligible dark current (~0.002 e⁻/px/s at −10 °C) and low read noise in HCG mode, broadband exposures quickly reach the sky-background-limited regime.",
+      "variables": [
+        {
+          "symbol": "\\mathrm{SNR}",
+          "meaning": "Resulting signal-to-noise ratio within the photometric aperture",
+          "unit": "\\text{dimensionless}"
+        },
+        {
+          "symbol": "S",
+          "meaning": "Source signal integrated over the aperture",
+          "unit": "\\text{e}^-"
+        },
+        {
+          "symbol": "n_{\\text{px}}",
+          "meaning": "Number of pixels enclosed by the photometric aperture",
+          "unit": "\\text{px}"
+        },
+        {
+          "symbol": "B_{\\text{sky}}",
+          "meaning": "Sky background counts accumulated per pixel during exposure",
+          "unit": "\\text{e}^-\\,\\text{px}^{-1}"
+        },
+        {
+          "symbol": "I_{\\text{dark}}",
+          "meaning": "Thermal dark current generation rate per pixel",
+          "unit": "\\text{e}^-\\,\\text{px}^{-1}\\,\\text{s}^{-1}"
+        },
+        {
+          "symbol": "t_{\\text{exp}}",
+          "meaning": "Single-frame exposure time",
+          "unit": "\\text{s}"
+        },
+        {
+          "symbol": "\\sigma_{\\text{read}}",
+          "meaning": "RMS readout noise per pixel",
+          "unit": "\\text{e}^-\\,\\text{px}^{-1}"
+        }
+      ]
+    }
+  ]
+}
