@@ -2,19 +2,6 @@
   "year": 2027,
   "entries": [
     {
-      "uid": "EP20-kw01",
-      "kw": 1,
-      "moon": "TAG",
-      "ep": "ANALEMMA",
-      "label": "ANALEMMA",
-      "slug": "04-projekte/analemma",
-      "setup": "Sony",
-      "hours": 0.2,
-      "nights": 1,
-      "note": "12:00 MEZ · ohne DST",
-      "loc": "Michaelskreuz (ZG)"
-    },
-    {
       "uid": "EP16-kw01",
       "kw": 1,
       "moon": "0%",
@@ -106,19 +93,6 @@
       "loc": "Zuhause / Garten"
     },
     {
-      "uid": "EP20-kw02",
-      "kw": 2,
-      "moon": "TAG",
-      "ep": "ANALEMMA",
-      "label": "ANALEMMA",
-      "slug": "04-projekte/analemma",
-      "setup": "Sony",
-      "hours": 0.2,
-      "nights": 1,
-      "note": "12:00 MEZ · ohne DST",
-      "loc": "Michaelskreuz (ZG)"
-    },
-    {
       "uid": "KREBS-s147-p1",
       "kw": 2,
       "moon": "50%",
@@ -132,19 +106,6 @@
       "loc": "Alpen / Dunkel"
     },
     {
-      "uid": "EP03-kw02",
-      "kw": 2,
-      "moon": "50%",
-      "ep": "MARS",
-      "label": "MARS",
-      "slug": "04-projekte/mars",
-      "setup": "Sony",
-      "hours": 0.2,
-      "nights": 1,
-      "note": "Start 10.01. · ~50 mm",
-      "loc": "Zuhause / Balkon"
-    },
-    {
       "uid": "EP01-kw02",
       "kw": 2,
       "moon": "100%",
@@ -156,19 +117,6 @@
       "nights": 1,
       "note": "Stabiler Boden · Tracking AUS",
       "loc": "Asphalt / Pass"
-    },
-    {
-      "uid": "EP20-kw03",
-      "kw": 3,
-      "moon": "TAG",
-      "ep": "ANALEMMA",
-      "label": "ANALEMMA",
-      "slug": "04-projekte/analemma",
-      "setup": "Sony",
-      "hours": 0.2,
-      "nights": 1,
-      "note": "12:00 MEZ · ohne DST",
-      "loc": "Michaelskreuz (ZG)"
     },
     {
       "uid": "EP02-kw03",
@@ -203,23 +151,10 @@
       "ep": "LIBRAT",
       "label": "LIBRAT",
       "slug": "04-projekte/librat",
-      "setup": "Sony",
+      "setup": "Vixen",
       "hours": 0.2,
       "nights": 1,
-      "note": "Vollmond 01-22 · >25° · fixes Tele",
-      "loc": "Zuhause / Balkon"
-    },
-    {
-      "uid": "EP03-kw03",
-      "kw": 3,
-      "moon": "50%",
-      "ep": "MARS",
-      "label": "MARS",
-      "slug": "04-projekte/mars",
-      "setup": "Sony",
-      "hours": 0.2,
-      "nights": 1,
-      "note": "~50 mm · 10 min",
+      "note": "Vollmond 01-22 · >25° · Vixen 890 mm (~2.150 px)",
       "loc": "Zuhause / Balkon"
     },
     {
@@ -234,19 +169,6 @@
       "nights": 1,
       "note": "P02/24 · Pol (10×5s / 2–3h)",
       "loc": "Zuhause / Asphalt"
-    },
-    {
-      "uid": "EP20-kw04",
-      "kw": 4,
-      "moon": "TAG",
-      "ep": "ANALEMMA",
-      "label": "ANALEMMA",
-      "slug": "04-projekte/analemma",
-      "setup": "Sony",
-      "hours": 0.2,
-      "nights": 1,
-      "note": "12:00 MEZ · ohne DST",
-      "loc": "Michaelskreuz (ZG)"
     },
     {
       "uid": "KOMET-kw04-encke",
@@ -301,19 +223,6 @@
       "loc": "Alpen / Dunkel"
     },
     {
-      "uid": "EP03-kw04",
-      "kw": 4,
-      "moon": "50%",
-      "ep": "MARS",
-      "label": "MARS",
-      "slug": "04-projekte/mars",
-      "setup": "Sony",
-      "hours": 0.2,
-      "nights": 1,
-      "note": "~50 mm · 10 min",
-      "loc": "Zuhause / Balkon"
-    },
-    {
       "uid": "GAUSS-kw04-n2",
       "kw": 4,
       "moon": "100%",
@@ -325,19 +234,6 @@
       "nights": 1,
       "note": "N2/4 · Ceres Tag ~20 (L, NTP-Zeit)",
       "loc": "Zuhause / Garten"
-    },
-    {
-      "uid": "EP20-kw05",
-      "kw": 5,
-      "moon": "TAG",
-      "ep": "ANALEMMA",
-      "label": "ANALEMMA",
-      "slug": "04-projekte/analemma",
-      "setup": "Sony",
-      "hours": 0.2,
-      "nights": 1,
-      "note": "12:00 MEZ · ohne DST",
-      "loc": "Michaelskreuz (ZG)"
     },
     {
       "uid": "EP13-kw05",
@@ -392,19 +288,6 @@
       "loc": "Alpen / Dunkel"
     },
     {
-      "uid": "EP03-kw05",
-      "kw": 5,
-      "moon": "50%",
-      "ep": "MARS",
-      "label": "MARS",
-      "slug": "04-projekte/mars",
-      "setup": "Sony",
-      "hours": 0.2,
-      "nights": 1,
-      "note": "~50 mm · 10 min",
-      "loc": "Zuhause / Balkon"
-    },
-    {
       "uid": "PYRAMID-kw05-p03",
       "kw": 5,
       "moon": "100%",
@@ -416,45 +299,6 @@
       "nights": 1,
       "note": "P03/24 · Pol (10×5s / 2–3h)",
       "loc": "Zuhause / Asphalt"
-    },
-    {
-      "uid": "EP20-kw06",
-      "kw": 6,
-      "moon": "TAG",
-      "ep": "ANALEMMA",
-      "label": "ANALEMMA",
-      "slug": "04-projekte/analemma",
-      "setup": "Sony",
-      "hours": 0.2,
-      "nights": 1,
-      "note": "12:00 MEZ · ohne DST",
-      "loc": "Michaelskreuz (ZG)"
-    },
-    {
-      "uid": "EP04-kw09",
-      "kw": 6,
-      "moon": "0%",
-      "ep": "EKLIPTIK",
-      "label": "EKLIPTIK",
-      "slug": "04-projekte/ekliptik",
-      "setup": "Sony",
-      "hours": 3,
-      "nights": 1,
-      "note": "Saturn+Uranus · West frei",
-      "loc": "Alpenpass (W)"
-    },
-    {
-      "uid": "EP03-kw06",
-      "kw": 6,
-      "moon": "50%",
-      "ep": "MARS",
-      "label": "MARS",
-      "slug": "04-projekte/mars",
-      "setup": "Sony",
-      "hours": 0.2,
-      "nights": 1,
-      "note": "~50 mm · 10 min",
-      "loc": "Zuhause / Balkon"
     },
     {
       "uid": "EP07-kw06",
@@ -483,42 +327,16 @@
       "loc": "Alpen / Südblick"
     },
     {
-      "uid": "EP20-kw07",
-      "kw": 7,
-      "moon": "TAG",
-      "ep": "ANALEMMA",
-      "label": "ANALEMMA",
-      "slug": "04-projekte/analemma",
-      "setup": "Sony",
-      "hours": 0.2,
-      "nights": 1,
-      "note": "12:00 MEZ · ohne DST",
-      "loc": "Michaelskreuz (ZG)"
-    },
-    {
       "uid": "EP14-kw07-m2",
       "kw": 7,
       "moon": "100%",
       "ep": "LIBRAT",
       "label": "LIBRAT",
       "slug": "04-projekte/librat",
-      "setup": "Sony",
+      "setup": "Vixen",
       "hours": 0.2,
       "nights": 1,
-      "note": "Vollmond 02-21 · >25° · fixes Tele",
-      "loc": "Zuhause / Balkon"
-    },
-    {
-      "uid": "EP03-kw07",
-      "kw": 7,
-      "moon": "50%",
-      "ep": "MARS",
-      "label": "MARS",
-      "slug": "04-projekte/mars",
-      "setup": "Sony",
-      "hours": 0.2,
-      "nights": 1,
-      "note": "Opp. 19.02. · ~50 mm",
+      "note": "Vollmond 02-21 · >25° · Vixen 890 mm (~2.150 px)",
       "loc": "Zuhause / Balkon"
     },
     {
@@ -548,30 +366,17 @@
       "loc": "Zuhause / Garten"
     },
     {
-      "uid": "EP20-kw08",
-      "kw": 8,
-      "moon": "TAG",
-      "ep": "ANALEMMA",
-      "label": "ANALEMMA",
-      "slug": "04-projekte/analemma",
+      "uid": "EP04-kw09",
+      "kw": 9,
+      "moon": "0%",
+      "ep": "EKLIPTIK",
+      "label": "EKLIPTIK",
+      "slug": "04-projekte/ekliptik",
       "setup": "Sony",
-      "hours": 0.2,
+      "hours": 3,
       "nights": 1,
-      "note": "12:00 MEZ · ohne DST",
-      "loc": "Michaelskreuz (ZG)"
-    },
-    {
-      "uid": "EP03-kw08",
-      "kw": 8,
-      "moon": "50%",
-      "ep": "MARS",
-      "label": "MARS",
-      "slug": "04-projekte/mars",
-      "setup": "Sony",
-      "hours": 0.2,
-      "nights": 1,
-      "note": "~50 mm · 10 min",
-      "loc": "Zuhause / Balkon"
+      "note": "Sony ab Mär 27 · West frei · ~3 h (Reserve KW10)",
+      "loc": "Alpenpass (W)"
     },
     {
       "uid": "EP20-kw09",
@@ -596,7 +401,7 @@
       "setup": "Sony",
       "hours": 0.2,
       "nights": 1,
-      "note": "~50 mm · 10 min",
+      "note": "Start Sony ab Mär 27 (Opp. war 19.02. — Wende 01.04.) · ~50 mm",
       "loc": "Zuhause / Balkon"
     },
     {
@@ -723,10 +528,10 @@
       "ep": "LIBRAT",
       "label": "LIBRAT",
       "slug": "04-projekte/librat",
-      "setup": "Sony",
+      "setup": "Vixen",
       "hours": 0.2,
       "nights": 1,
-      "note": "Vollmond 03-22 · >25° · fixes Tele",
+      "note": "Vollmond 03-22 · >25° · Vixen 890 mm (~2.150 px)",
       "loc": "Zuhause / Balkon"
     },
     {
@@ -766,7 +571,7 @@
       "hours": 1,
       "nights": 1,
       "note": "Äquin. 20.03.",
-      "loc": "Fix-Spot CH"
+      "loc": "Michaelskreuz (ZG)"
     },
     {
       "uid": "SOFI27-kw12-probe",
@@ -918,10 +723,10 @@
       "ep": "LIBRAT",
       "label": "LIBRAT",
       "slug": "04-projekte/librat",
-      "setup": "Sony",
+      "setup": "Vixen",
       "hours": 0.2,
       "nights": 1,
-      "note": "Vollmond 04-21 · >25° · fixes Tele",
+      "note": "Vollmond 04-21 · >25° · Vixen 890 mm (~2.150 px)",
       "loc": "Zuhause / Balkon"
     },
     {
@@ -1074,10 +879,10 @@
       "ep": "LIBRAT",
       "label": "LIBRAT",
       "slug": "04-projekte/librat",
-      "setup": "Sony",
+      "setup": "Vixen",
       "hours": 0.2,
       "nights": 1,
-      "note": "Vollmond 05-20 · >25° · fixes Tele",
+      "note": "Vollmond 05-20 · >25° · Vixen 890 mm (~2.150 px)",
       "loc": "Zuhause / Balkon"
     },
     {
@@ -1178,10 +983,10 @@
       "ep": "LIBRAT",
       "label": "LIBRAT",
       "slug": "04-projekte/librat",
-      "setup": "Sony",
+      "setup": "Vixen",
       "hours": 0.2,
       "nights": 1,
-      "note": "Vollmond 06-19 · >25° · fixes Tele",
+      "note": "Vollmond 06-19 · >25° · Vixen 890 mm (~2.150 px)",
       "loc": "Zuhause / Balkon"
     },
     {
@@ -1247,7 +1052,7 @@
       "hours": 1,
       "nights": 1,
       "note": "So.Wende 21.06.",
-      "loc": "Fix-Spot CH"
+      "loc": "Michaelskreuz (ZG)"
     },
     {
       "uid": "PYRAMID-kw25-p13",
@@ -1334,10 +1139,10 @@
       "ep": "LIBRAT",
       "label": "LIBRAT",
       "slug": "04-projekte/librat",
-      "setup": "Sony",
+      "setup": "Vixen",
       "hours": 0.2,
       "nights": 1,
-      "note": "Vollmond 07-18 · >25° · fixes Tele",
+      "note": "Vollmond 07-18 · >25° · Vixen 890 mm (~2.150 px)",
       "loc": "Zuhause / Balkon"
     },
     {
@@ -1490,10 +1295,10 @@
       "ep": "LIBRAT",
       "label": "LIBRAT",
       "slug": "04-projekte/librat",
-      "setup": "Sony",
+      "setup": "Vixen",
       "hours": 0.2,
       "nights": 1,
-      "note": "Vollmond 08-17 · >25° · fixes Tele",
+      "note": "Vollmond 08-17 · >25° · Vixen 890 mm (~2.150 px)",
       "loc": "Zuhause / Balkon"
     },
     {
@@ -1620,10 +1425,10 @@
       "ep": "LIBRAT",
       "label": "LIBRAT",
       "slug": "04-projekte/librat",
-      "setup": "Sony",
+      "setup": "Vixen",
       "hours": 0.2,
       "nights": 1,
-      "note": "Vollmond 09-15 · >25° · fixes Tele",
+      "note": "Vollmond 09-15 · >25° · Vixen 890 mm (~2.150 px)",
       "loc": "Zuhause / Balkon"
     },
     {
@@ -1828,10 +1633,10 @@
       "ep": "LIBRAT",
       "label": "LIBRAT",
       "slug": "04-projekte/librat",
-      "setup": "Sony",
+      "setup": "Vixen",
       "hours": 0.2,
       "nights": 1,
-      "note": "Vollmond 11-13 · >25° · fixes Tele",
+      "note": "Vollmond 11-13 · >25° · Vixen 890 mm (~2.150 px)",
       "loc": "Zuhause / Balkon"
     },
     {
@@ -1958,10 +1763,10 @@
       "ep": "LIBRAT",
       "label": "LIBRAT",
       "slug": "04-projekte/librat",
-      "setup": "Sony",
+      "setup": "Vixen",
       "hours": 0.2,
       "nights": 1,
-      "note": "Vollmond 12-13 · >25° · fixes Tele",
+      "note": "Vollmond 12-13 · >25° · Vixen 890 mm (~2.150 px)",
       "loc": "Zuhause / Balkon"
     },
     {
@@ -2001,7 +1806,7 @@
       "hours": 1,
       "nights": 1,
       "note": "Wi.Wende 21.12.",
-      "loc": "Fix-Spot CH"
+      "loc": "Michaelskreuz (ZG)"
     },
     {
       "uid": "METEOR-kw51-urs",
