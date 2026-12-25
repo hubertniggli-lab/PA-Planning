@@ -185,64 +185,74 @@
       "pubLabel": "Jul 28",
       "ep": "METEOR",
       "title": "Sternschnuppen: Warum Fotos täuschen",
-      "lastCapture": "KW32 (Aug 27)",
-      "buffer": "11 Mon.",
+      "lastCapture": "04.01.28 (Jan 28)",
+      "buffer": "6 Mon.",
       "type": "Foto",
-      "planned": false
+      "planned": true
     },
     {
       "pub": "2028-08",
       "pubLabel": "Aug 28",
-      "ep": "GAUSS",
-      "title": "Reichen 3 Fotos, um eine Bahn zu berechnen?",
-      "lastCapture": "offen",
-      "buffer": "≥ 1 Mon.",
-      "type": "Teleskop",
-      "planned": false
+      "ep": "NORDHIMMEL",
+      "title": "Ich habe den gesamten Nordhimmel fotografiert (2 Gigapixel)",
+      "lastCapture": "KW48 (Nov 27 / Res. Q1 28)",
+      "buffer": "5–8 Mon.",
+      "type": "Foto",
+      "planned": true
     },
     {
       "pub": "2028-09",
       "pubLabel": "Sep 28",
-      "ep": "BARNARD2",
-      "title": "Warum dieser Stern eine Kurve fliegt",
-      "lastCapture": "Langzeit 2027/28",
-      "buffer": "≥ 1 Mon.",
+      "ep": "GAUSS",
+      "title": "Wie Gauss einen verlorenen Planeten wiederfand",
+      "lastCapture": "KW15 (Apr 27)",
+      "buffer": "16+ Mon.",
       "type": "Teleskop",
-      "planned": false
+      "planned": true
     },
     {
       "pub": "2028-10",
       "pubLabel": "Okt 28",
-      "ep": "STAUB10",
-      "title": "Was diese 10 Monde über unsere Luft verraten",
-      "lastCapture": "offen",
-      "buffer": "≥ 1 Mon.",
-      "type": "Foto",
-      "planned": false
+      "ep": "BARNARD2",
+      "title": "Warum dieser Stern eine Kurve fliegt",
+      "lastCapture": "KW38 (Sep 28)",
+      "buffer": "1 Mon.",
+      "type": "Teleskop",
+      "planned": true
     },
     {
       "pub": "2028-11",
       "pubLabel": "Nov 28",
-      "ep": "TRAILS",
-      "title": "Warum diese Sternspuren gerade sind",
-      "lastCapture": "offen",
-      "buffer": "≥ 1 Mon.",
+      "ep": "STAUB10",
+      "title": "Was diese 10 Monde über unsere Luft verraten",
+      "lastCapture": "KW20 (Mai 27)",
+      "buffer": "17+ Mon.",
       "type": "Foto",
-      "planned": false
+      "planned": true
     },
     {
       "pub": "2028-12",
       "pubLabel": "Dez 28",
-      "ep": "MOND50",
-      "title": "28 Tage Mond zur selben Zeit fotografiert",
-      "lastCapture": "offen",
-      "buffer": "≥ 1 Mon.",
+      "ep": "TRAILS",
+      "title": "Warum diese Sternspuren gerade sind",
+      "lastCapture": "KW06 (Feb 27)",
+      "buffer": "21+ Mon.",
       "type": "Foto",
-      "planned": false
+      "planned": true
     },
     {
       "pub": "2029-01",
       "pubLabel": "Jan 29",
+      "ep": "MOND50",
+      "title": "28 Tage Mond zur selben Zeit fotografiert",
+      "lastCapture": "KW30 (Jul 27)",
+      "buffer": "17+ Mon.",
+      "type": "Foto",
+      "planned": true
+    },
+    {
+      "pub": "2029-02",
+      "pubLabel": "Feb 29",
       "ep": "KOMET",
       "title": "Warum dieser Kometenschweif seitwärts zeigt",
       "lastCapture": "opportunistisch",

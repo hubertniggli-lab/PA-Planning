@@ -1,0 +1,22 @@
+{
+  "episode": "NORDHIMMEL",
+  "input": "src/assets/images/ep26-nordhimmel-base.png",
+  "output": "src/assets/images/ep26-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "grade": {
+    "brightness": 1.0,
+    "saturation": 1.08
+  },
+  "text": {
+    "position": "bottom-left",
+    "x": 76,
+    "y": 566,
+    "size": 70,
+    "lineHeight": 76,
+    "eyebrow": "4 JAHRESZEITEN · 40 FELDER",
+    "eyebrowSize": 32,
+    "line1": "2 Gigapixel.",
+    "line2": "Ein Himmel."
+  }
+}

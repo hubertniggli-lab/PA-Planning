@@ -24,11 +24,11 @@
     "position": "bottom-left",
     "x": 76,
     "y": 566,
-    "size": 76,
-    "lineHeight": 82,
-    "eyebrow": "GAUSS · 1801",
-    "eyebrowSize": 36,
-    "line1": "3 Punkte",
-    "line2": "reichen?"
+    "size": 68,
+    "lineHeight": 74,
+    "eyebrow": "GAUSS · 1801 → 2027",
+    "eyebrowSize": 32,
+    "line1": "3 Punkte.",
+    "line2": "Selbst getestet."
   }
 }

@@ -47,6 +47,11 @@
           "subtitle": "Sony A7R VI, iPhone B-Roll, 32-Bit-Float Funkmikrofone, Mini-LED und Deep-Sky-Ausrüstung"
         },
         {
+          "slug": "02-technik/equipment",
+          "title": "Equipment",
+          "subtitle": "Festbrennweiten-Set für die Sony Alpha 7 R VI inkl. Schweizer Preise (CHF) und Episoden-Abdeckung"
+        },
+        {
           "slug": "02-technik/workflow-dreh-und-schnitt",
           "title": "Workflow: Dreh und Schnitt",
           "subtitle": "Von der Nachtaufnahme über N.I.N.A./ASTAP-Auswertung bis zu DaVinci Resolve und Vektor-Overlays"
@@ -179,7 +184,7 @@
         },
         {
           "slug": "04-projekte/gauss",
-          "title": "GAUSS · Reichen 3 Fotos, um eine Bahn zu berechnen?",
+          "title": "GAUSS · Wie Gauss einen verlorenen Planeten wiederfand",
           "subtitle": "1801 verschwand der neu entdeckte Zwergplanet Ceres hinter der Sonne und galt als verloren. Der 24-jährige Carl Friedrich Gauss fand ihn allein mit Mathematik wieder. Schaffe ich das mit 3 eigenen Fotos?"
         },
         {
@@ -216,6 +221,11 @@
           "slug": "04-projekte/mond50",
           "title": "MOND50 · 28 Tage Mond zur selben Zeit fotografiert",
           "subtitle": "Wenn man die Sonne 1 Jahr lang zur selben Uhrzeit fotografiert, zeichnet sie eine Acht. Was passiert, wenn man den Mond 29 Tage lang zur selben Uhrzeit fotografiert – und warum entsteht dabei keine geschlossene Acht?"
+        },
+        {
+          "slug": "04-projekte/nordhimmel",
+          "title": "NORDHIMMEL · Ich habe den gesamten Nordhimmel fotografiert (2 Gigapixel)",
+          "subtitle": "4 Jahreszeiten, ~40 Felder mit der Sony Alpha 7 R VI + 50 mm f/1.4 GM: eine 2-Gigapixel-Karte des gesamten Nordhimmels im Vergleich mit Mellinger 2.0."
         }
       ]
     },

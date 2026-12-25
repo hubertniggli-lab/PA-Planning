@@ -366,7 +366,7 @@
     },
     {
       "id": "GAUSS",
-      "title": "Reichen 3 Fotos, um eine Bahn zu berechnen?",
+      "title": "Wie Gauss einen verlorenen Planeten wiederfand",
       "hookQuestion": "1801 verschwand der neu entdeckte Zwergplanet Ceres hinter der Sonne und galt als verloren. Der 24-jährige Carl Friedrich Gauss fand ihn allein mit Mathematik wieder. Schaffe ich das mit 3 eigenen Fotos?",
       "status": "Idee",
       "thumbnail": "ep12-thumbnail.png",
@@ -496,6 +496,25 @@
       "condition": "Mondhell OK",
       "gear": "Sony A7R VI (14–24 mm)",
       "season": "Bonus · 29 Tage"
+    },
+    {
+      "id": "NORDHIMMEL",
+      "title": "Ich habe den gesamten Nordhimmel fotografiert (2 Gigapixel)",
+      "hookQuestion": "Wie fotografiert man den gesamten Nordhimmel in einem einzigen, nahtlosen 2-Gigapixel-Bild – und lässt sich damit Axel Mellingers legendäres All-Sky-Panorama 2.0 heute aus den Alpen übertreffen?",
+      "status": "Idee",
+      "thumbnail": "ep26-thumbnail.png",
+      "videoDuration": "13:30",
+      "projectSlug": "04-projekte/nordhimmel",
+      "acts": {
+        "act1Hook": "Die fertige runde Polprojektion des gesamten Nordhimmels – und ein nahtloser Live-Zoom von 180° Himmelsübersicht bis hinein in Andromeda (M31) bei 15,5″/px.",
+        "act2Mission": "4 Neumondnächte über 4 Jahreszeiten (KW14, KW35, KW44, KW48) auf Alpenpässen im VW Bus: ~35–40 Felder à 50 mm f/1.4 GM auf der Vixen-Montierung (nachgeführt, ohne Guiding).",
+        "act3Conflict": "Das Mellinger-/Pioneer-Problem: Normale Gradienten-Entferner radieren zusammen mit Lichtverschmutzung, Airglow & Zodiakallicht auch die echten galaktischen Staubwolken weg.",
+        "act4Measurement": "Astrometrische Registrierung & Gaia-DR3-Farbkalibration (PixInsight SPCC + MosaicByCoordinates + PhotometricMosaic), 2-Stufen-HDR (60 s + 3 s) → ~1,8–2,0 Gigapixel bis ~16–17 mag.",
+        "act5Resolution": "Die fertige 2-Gigapixel-Nordhimmel-Karte (Pol- & Mollweide-Projektion) im Zoom-Vergleich mit Mellinger 2.0 – plus interaktive Zoom-Karte auf der Website."
+      },
+      "condition": "Leermond nötig",
+      "gear": "Sony A7R VI (50 mm f/1.4 GM)",
+      "season": "Staffel 2 · Aug 2028 (4 Jahreszeiten)"
     }
   ]
 }

@@ -93,6 +93,19 @@
       "loc": "Zuhause / Asphalt"
     },
     {
+      "uid": "GAUSS-kw01-n1",
+      "kw": 1,
+      "moon": "100%",
+      "ep": "GAUSS",
+      "label": "GAUSS",
+      "slug": "04-projekte/gauss",
+      "setup": "Vixen",
+      "hours": 0.5,
+      "nights": 1,
+      "note": "N1/4 · Ceres Tag 0 (Opp. 07.01., 6,8 mag)",
+      "loc": "Zuhause / Garten"
+    },
+    {
       "uid": "EP20-kw02",
       "kw": 2,
       "moon": "TAG",
@@ -301,6 +314,19 @@
       "loc": "Zuhause / Balkon"
     },
     {
+      "uid": "GAUSS-kw04-n2",
+      "kw": 4,
+      "moon": "100%",
+      "ep": "GAUSS",
+      "label": "GAUSS",
+      "slug": "04-projekte/gauss",
+      "setup": "Vixen",
+      "hours": 0.5,
+      "nights": 1,
+      "note": "N2/4 · Ceres Tag ~20 (L, NTP-Zeit)",
+      "loc": "Zuhause / Garten"
+    },
+    {
       "uid": "EP20-kw05",
       "kw": 5,
       "moon": "TAG",
@@ -444,6 +470,19 @@
       "loc": "Alpen / Dunkel"
     },
     {
+      "uid": "TRAILS-kw06-orion",
+      "kw": 6,
+      "moon": "50%",
+      "ep": "TRAILS",
+      "label": "TRAILS",
+      "slug": "04-projekte/trails",
+      "setup": "Sony",
+      "hours": 2,
+      "nights": 1,
+      "note": "Orion-Gürtel (δ=0°) · 14–24mm · 30s-Serie",
+      "loc": "Alpen / Südblick"
+    },
+    {
       "uid": "EP20-kw07",
       "kw": 7,
       "moon": "TAG",
@@ -494,6 +533,19 @@
       "nights": 1,
       "note": "P04/24 · Pol (10×5s / 2–3h)",
       "loc": "Zuhause / Asphalt"
+    },
+    {
+      "uid": "GAUSS-kw07-n3",
+      "kw": 7,
+      "moon": "100%",
+      "ep": "GAUSS",
+      "label": "GAUSS",
+      "slug": "04-projekte/gauss",
+      "setup": "Vixen",
+      "hours": 0.5,
+      "nights": 1,
+      "note": "N3/4 · Ceres Tag ~41 (Piazzi-Bogen!)",
+      "loc": "Zuhause / Garten"
     },
     {
       "uid": "EP20-kw08",
@@ -583,7 +635,7 @@
       "setup": "Vixen",
       "hours": 1,
       "nights": 1,
-      "note": "E1/4 · R-Filter · 05:15 MEZ (39°)",
+      "note": "E1/4 · R-Filter · Extrem A (98%)",
       "loc": "Zuhause / Garten"
     },
     {
@@ -795,6 +847,19 @@
       "loc": "Zuhause / Nordblick"
     },
     {
+      "uid": "NORDHIMMEL-kw14-fruehling",
+      "kw": 14,
+      "moon": "0%",
+      "ep": "NORDHIMMEL",
+      "label": "NORDHIMMEL (N1/4 Frühling)",
+      "slug": "04-projekte/nordhimmel",
+      "setup": "Sony",
+      "hours": 3,
+      "nights": 1,
+      "note": "~10 Felder (50 mm f/2.5, 5×60s+5×3s) · Löwe/Jungfrau/Ursa Major · nachgeführt ohne Guiding",
+      "loc": "Alpen / Dunkel"
+    },
+    {
       "uid": "EP20-kw15",
       "kw": 15,
       "moon": "TAG",
@@ -819,6 +884,19 @@
       "nights": 1,
       "note": "P08/24 · Pol (10×5s / 2–3h)",
       "loc": "Zuhause / Asphalt"
+    },
+    {
+      "uid": "GAUSS-kw15-n4",
+      "kw": 15,
+      "moon": "100%",
+      "ep": "GAUSS",
+      "label": "GAUSS",
+      "slug": "04-projekte/gauss",
+      "setup": "Vixen",
+      "hours": 0.5,
+      "nights": 1,
+      "note": "N4/4 · BLINDER SCHUSS (Gauss-Vorhersage)",
+      "loc": "Zuhause / Garten"
     },
     {
       "uid": "EP20-kw16",
@@ -871,6 +949,19 @@
       "nights": 1,
       "note": "Plan B: Soma Bay 25.04. · Aufgang · Tele",
       "loc": "Soma Bay (EG)"
+    },
+    {
+      "uid": "STAUB10-kw16-staub",
+      "kw": 16,
+      "moon": "100%",
+      "ep": "STAUB10",
+      "label": "STAUB10",
+      "slug": "04-projekte/staub10",
+      "setup": "Sony",
+      "hours": 1.5,
+      "nights": 1,
+      "note": "Saharastaub-Trigger (Mär–Mai, 135–200mm)",
+      "loc": "See / Aussicht (O)"
     },
     {
       "uid": "EP20-kw17",
@@ -990,6 +1081,19 @@
       "loc": "Zuhause / Balkon"
     },
     {
+      "uid": "STAUB10-kw20-klar",
+      "kw": 20,
+      "moon": "100%",
+      "ep": "STAUB10",
+      "label": "STAUB10",
+      "slug": "04-projekte/staub10",
+      "setup": "Sony",
+      "hours": 1.5,
+      "nights": 1,
+      "note": "Klare Luft nach Kaltfront (135–200mm)",
+      "loc": "See / Aussicht (O)"
+    },
+    {
       "uid": "EP20-kw21",
       "kw": 21,
       "moon": "TAG",
@@ -1027,19 +1131,6 @@
       "nights": 1,
       "note": "12:00 MEZ · ohne DST",
       "loc": "Michaelskreuz (ZG)"
-    },
-    {
-      "uid": "EP08-kw22",
-      "kw": 22,
-      "moon": "100%",
-      "ep": "BARNARD1",
-      "label": "BARNARD1",
-      "slug": "04-projekte/barnard1",
-      "setup": "Vixen",
-      "hours": 1,
-      "nights": 1,
-      "note": "E2/4 · R-Filter · Max-Höhe (47,5°)",
-      "loc": "Zuhause / Garten"
     },
     {
       "uid": "EP20-kw23",
@@ -1092,6 +1183,19 @@
       "nights": 1,
       "note": "Vollmond 06-19 · >25° · fixes Tele",
       "loc": "Zuhause / Balkon"
+    },
+    {
+      "uid": "EP08-kw22",
+      "kw": 25,
+      "moon": "100%",
+      "ep": "BARNARD1",
+      "label": "BARNARD1",
+      "slug": "04-projekte/barnard1",
+      "setup": "Vixen",
+      "hours": 1,
+      "nights": 1,
+      "note": "E2/4 · R-Filter · Nulldurchgang (~20.06.)",
+      "loc": "Zuhause / Garten"
     },
     {
       "uid": "EP20-kw25",
@@ -1157,6 +1261,19 @@
       "nights": 1,
       "note": "P13/24 · Pol (10×5s / 2–3h)",
       "loc": "Zuhause / Asphalt"
+    },
+    {
+      "uid": "MOND50-kw26-wallis",
+      "kw": 26,
+      "moon": "100%",
+      "ep": "MOND50",
+      "label": "MOND50",
+      "slug": "04-projekte/mond50",
+      "setup": "Sony",
+      "hours": 4.5,
+      "nights": 29,
+      "note": "29 Tage (28.06.–27.07.) · +50m29s/Tag",
+      "loc": "Wallis (Südterrasse)"
     },
     {
       "uid": "EP20-kw26",
@@ -1263,6 +1380,19 @@
       "loc": "Michaelskreuz (ZG)"
     },
     {
+      "uid": "METEOR-kw30-daq",
+      "kw": 30,
+      "moon": "0%",
+      "ep": "METEOR",
+      "label": "METEOR",
+      "slug": "04-projekte/meteor",
+      "setup": "Sony",
+      "hours": 3,
+      "nights": 1,
+      "note": "Südl. Delta-Aquariiden 30.07. (13%)",
+      "loc": "Alpenpass"
+    },
+    {
       "uid": "EP20-kw31",
       "kw": 31,
       "moon": "TAG",
@@ -1304,14 +1434,14 @@
     {
       "uid": "EP16-kw32",
       "kw": 32,
-      "moon": "0%",
+      "moon": "50%",
       "ep": "METEOR",
       "label": "METEOR",
       "slug": "04-projekte/meteor",
       "setup": "Sony",
       "hours": 4,
       "nights": 2,
-      "note": "Perseiden 12.–14.08.",
+      "note": "Perseiden 12.–14.08. (82%, ab ~02:00)",
       "loc": "Alpenpass"
     },
     {
@@ -1352,19 +1482,6 @@
       "nights": 1,
       "note": "12:00 MEZ · ohne DST",
       "loc": "Michaelskreuz (ZG)"
-    },
-    {
-      "uid": "EP08-kw33",
-      "kw": 33,
-      "moon": "100%",
-      "ep": "BARNARD1",
-      "label": "BARNARD1",
-      "slug": "04-projekte/barnard1",
-      "setup": "Vixen",
-      "hours": 1,
-      "nights": 1,
-      "note": "E3/4 · R-Filter · Max-Höhe (47,5°)",
-      "loc": "Zuhause / Garten"
     },
     {
       "uid": "EP14-kw33-m8",
@@ -1432,6 +1549,19 @@
       "loc": "Michaelskreuz (ZG)"
     },
     {
+      "uid": "NORDHIMMEL-kw35-sommer",
+      "kw": 35,
+      "moon": "0%",
+      "ep": "NORDHIMMEL",
+      "label": "NORDHIMMEL (N2/4 Sommer)",
+      "slug": "04-projekte/nordhimmel",
+      "setup": "Sony",
+      "hours": 3,
+      "nights": 1,
+      "note": "~10 Felder (50 mm f/2.5) · Sommer-Milchstrasse (Schwan/Adler/Leier) · nachgeführt ohne Guiding",
+      "loc": "Alpen / Dunkel"
+    },
+    {
       "uid": "EP20-kw36",
       "kw": 36,
       "moon": "TAG",
@@ -1495,6 +1625,19 @@
       "nights": 1,
       "note": "Vollmond 09-15 · >25° · fixes Tele",
       "loc": "Zuhause / Balkon"
+    },
+    {
+      "uid": "EP08-kw33",
+      "kw": 38,
+      "moon": "100%",
+      "ep": "BARNARD1",
+      "label": "BARNARD1",
+      "slug": "04-projekte/barnard1",
+      "setup": "Vixen",
+      "hours": 1,
+      "nights": 1,
+      "note": "E3/4 · R-Filter · Extrem B (vor Ferien!)",
+      "loc": "Zuhause / Garten"
     },
     {
       "uid": "EP20-kw38",
@@ -1571,7 +1714,7 @@
       "setup": "Vixen",
       "hours": 1,
       "nights": 1,
-      "note": "E4/4 · R-Filter · nach Ferien",
+      "note": "E4/4 · R-Filter · Bonus nach Ferien (89%)",
       "loc": "Zuhause / Garten"
     },
     {
@@ -1651,6 +1794,19 @@
       "nights": 1,
       "note": "P21/24 · Pol (10×5s / 2–3h)",
       "loc": "Zuhause / Asphalt"
+    },
+    {
+      "uid": "NORDHIMMEL-kw44-herbst",
+      "kw": 44,
+      "moon": "0%",
+      "ep": "NORDHIMMEL",
+      "label": "NORDHIMMEL (N3/4 Herbst)",
+      "slug": "04-projekte/nordhimmel",
+      "setup": "Sony",
+      "hours": 3,
+      "nights": 1,
+      "note": "~10 Felder (50 mm f/2.5) · Pegasus/Andromeda/Kassiopeia/Perseus · nachgeführt ohne Guiding",
+      "loc": "Alpen / Dunkel"
     },
     {
       "uid": "EP20-kw45",
@@ -1757,6 +1913,19 @@
       "loc": "Zuhause / Asphalt"
     },
     {
+      "uid": "NORDHIMMEL-kw48-winter",
+      "kw": 48,
+      "moon": "0%",
+      "ep": "NORDHIMMEL",
+      "label": "NORDHIMMEL (N4/4 Winter)",
+      "slug": "04-projekte/nordhimmel",
+      "setup": "Sony",
+      "hours": 3,
+      "nights": 1,
+      "note": "~10 Felder (50 mm f/2.5) · Orion/Stier/Fuhrmann + Polregion (Wetter-Res. Q1 28)",
+      "loc": "Alpen / Dunkel"
+    },
+    {
       "uid": "EP20-kw49",
       "kw": 49,
       "moon": "TAG",
@@ -1835,6 +2004,19 @@
       "loc": "Fix-Spot CH"
     },
     {
+      "uid": "METEOR-kw51-urs",
+      "kw": 51,
+      "moon": "50%",
+      "ep": "METEOR",
+      "label": "METEOR",
+      "slug": "04-projekte/meteor",
+      "setup": "Sony",
+      "hours": 3,
+      "nights": 1,
+      "note": "Ursiden 23.12. (23% Mond)",
+      "loc": "Alpenpass"
+    },
+    {
       "uid": "EP20-kw52",
       "kw": 52,
       "moon": "TAG",
@@ -1859,6 +2041,19 @@
       "nights": 3,
       "note": "Neuentdeckung C/2027–28 · opportunistisch",
       "loc": "Alpen / Dunkel"
+    },
+    {
+      "uid": "METEOR-2028-kw01-qua",
+      "kw": 53,
+      "moon": "50%",
+      "ep": "METEOR",
+      "label": "METEOR",
+      "slug": "04-projekte/meteor",
+      "setup": "Sony",
+      "hours": 3,
+      "nights": 1,
+      "note": "Quadrant. 04.01.28 (44%, nach Mittern.)",
+      "loc": "Alpenpass"
     }
   ]
 }

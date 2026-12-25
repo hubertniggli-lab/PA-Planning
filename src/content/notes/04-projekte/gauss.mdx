@@ -1,7 +1,7 @@
 ---
-title: "GAUSS · Reichen 3 Fotos, um eine Bahn zu berechnen?"
+title: "GAUSS · Wie Gauss einen verlorenen Planeten wiederfand"
 subtitle: "1801 verschwand der neu entdeckte Zwergplanet Ceres hinter der Sonne und galt als verloren. Der 24-jährige Carl Friedrich Gauss fand ihn allein mit Mathematik wieder. Schaffe ich das mit 3 eigenen Fotos?"
-updated: "2026-12-22"
+updated: "2026-12-25"
 episode: 17
 status: "Idee"
 tags: [projekte, ep17]
@@ -9,14 +9,14 @@ tags: [projekte, ep17]
 
 <YouTubePreview
   name="ep12-thumbnail.png"
-  title="Reichen 3 Fotos, um eine Bahn zu berechnen?"
+  title="Wie Gauss einen verlorenen Planeten wiederfand"
   duration="12:20"
   channel="AstroNotizen"
 />
 
 <Summary
   title="Episoden-Steckbrief (GAUSS)"
-  keyPoints={["Bedingung: Mondhell OK","Saison / Fenster: Bonus · flexibel","Setup: Vixen SD115SII"]}
+  keyPoints={["Bedingung: 100% Vollmond OK (6,8–8,2 mag)","Saison / Fenster: KW01–KW15 (Jan–Apr 2027, Opp. 07.01.!)","Setup: Vixen ohne Reducer (890 mm)"]}
 >
   <strong>Leitfrage:</strong> 1801 verschwand der neu entdeckte Zwergplanet Ceres hinter der Sonne und galt als verloren. Der 24-jährige Carl Friedrich Gauss fand ihn allein mit Mathematik wieder. Schaffe ich das mit 3 eigenen Fotos?
 </Summary>
@@ -25,17 +25,29 @@ tags: [projekte, ep17]
 
 | Feld | Inhalt |
 | --- | --- |
-| **Episode / Titel** | `GAUSS:` **Reichen 3 Fotos, um eine Bahn zu berechnen?** |
+| **Episode / Titel** | `GAUSS:` **Wie Gauss einen verlorenen Planeten wiederfand** |
 | **Status** | `Idee` |
-| **Bedingung** | `Mondhell OK` |
-| **Saison / Fenster** | Bonus · flexibel |
-| **Setup** | Vixen SD115SII |
+| **Bedingung** | **`100%` Vollmond OK** *(Ceres `~6,8–8,2 mag`)* |
+| **Saison / Fenster** | **`KW01–KW15` (Jan–Apr 2027)** · Opposition **`07.01.2027`** in Zwillingen! |
+| **Setup** | `Vixen` ohne Reducer (`890 mm`, `0,87″/px`) + `ASI6200MM Pro` (`L`-Filter) |
 | **Ziel-Länge** | `12:20` |
 
 ## 2. 5-Akt-Übersicht
 
-- **Akt 1 · Haken:** 1801: Giuseppe Piazzi entdeckt Ceres – dann verschwindet er nach einem winzigen Bahnbogen hinter der Sonne. Alle halten ihn für verloren, bis der 24-jährige Carl Friedrich Gauss seine Methode der Bahnbestimmung und kleinsten Quadrate erfindet und voraussagt, wo Ceres exakt wieder auftaucht.
-- **Akt 2 · Mission:** 3 kurze Sessions à 15 min auf (1) Ceres (oder (4) Vesta) im Abstand von je 1–2 Wochen mit dem Vixen SD115SII (~890 mm, 0,87"/px) – plus 1 Kontroll-Foto 4–6 Wochen später.
-- **Akt 3 · Konflikt:** Die brutale Empfindlichkeit kleiner Bahnbögen: Winzige ±0,3″ Messfehler blähen sich zu grossen Unsicherheiten in Exzentrizität und Zukunftsposition auf – genau das Kernproblem moderner Planetary Defense in der ersten Woche nach einer Entdeckung.
-- **Akt 4 · Messung:** ASTAP-Astrometrie der 3 Positionen (α, δ), eigene Python-Implementierung der Gauss-Bahnbestimmung (a, e, i, Ω, ω, M) und Vorhersage des exakten Treffpunkts für Nacht 4 – inkl. Bewunderung für die Eleganz von Gauss’ 1801er Trick.
-- **Akt 5 · Auflösung:** Nacht 4: Teleskop blind auf die selbst berechnete Koordinate richten und abdrücken – sitzt Ceres im Fadenkreuz?
+- **Akt 1 · Haken (Die echte Geschichte von `1801`):** Am **`01.01.1801`** entdeckt Giuseppe Piazzi in Palermo zufällig Ceres – bis zu seiner Erkrankung am **`11.02.1801`** schafft er **`24` Messungen in nur `41` Tagen** (`~3°` winziger Bahnbogen), dann verschwindet Ceres hinter der Sonne. Europa gibt auf – bis der **24-jährige Carl Friedrich Gauss** eine völlig neue Methode erfindet und Ceres **ein halbes Grad abseits** aller anderen voraussagt (`07.12.1801` von Zach, **`01.01.1802`** Olbers – exakt 1 Jahr nach der Entdeckung!).
+- **Akt 2 · Mission (1:1-Nachstellung am selben Jahrestag!):** Exakt **`07.01.2027`** steht **`(1) Ceres`** wieder in Opposition (`6,8 mag`, Zwillinge!). **3 kurze `15 min`-Sessions** über exakt **`41` Tage** (`KW01`, `KW04`, `KW07`) am `Vixen SD115SII` (`0,87″/px`, `100%` Mond OK, Garten!) – plus **`1` blinder Schuss** in `KW15` (`Apr 27`, *optional zusätzlich nach der Konjunktion Anfang 2028!*).
+- **Akt 3 · Konflikt (Die grausame Geometrie kleiner Bögen):** Winzige `±0,1–0,3″`-Messfehler blähen sich bei so kurzen Bögen massiv auf. Eine **`1.000×` Monte-Carlo-Simulation** zeigt die wachsende **goldene Unsicherheits-Ellipse** – exakt dasselbe Problem wie heute bei **Planetary Defense** in der ersten Woche nach einer Asteroiden-Entdeckung!
+- **Akt 4 · Messung (Gauss' Trick):** ASTAP-Astrometrie der 3 eigenen Positionen `(RA, Dec)` → Python implementiert **Gauss' 3-Beobachtungen-Methode (Polynom 8. Grades, volle Ellipse ohne Kreis-/Parabel-Annahme!)** → alle **6 Keplerschen Bahnelemente** `(a, e, i, Ω, ω, M)`. **Gratis-Bonus:** Piazzis echte `24` Originaldaten von `1801` durch dasselbe Skript jagen (*Methode der kleinsten Quadrate*) → trifft Olbers' Fundort vom `01.01.1802`!
+- **Akt 5 · Auflösung (Der „blinde Schuss“):** In **`N4` (`KW15`)** nicht in Stellarium spicken – die eigene Gauss-Koordinate auf einen Zettel schreiben, Teleskop **blind** genau dorthin fahren, abdrücken – **sitzt `(1) Ceres` im Fadenkreuz?**
+
+## 3. Bildmaterial & Aufnahme-Plan *(Standard-Format)*
+
+| Feld | Vorgabe für `GAUSS` |
+| --- | --- |
+| **Ziel-Objekt** | **`(1) Ceres`** · Opposition **`07.01.2027`** (`~6,8 mag`, Sternbild **Zwillinge / Gemini**, **`~65°–70°` hoch!**) – *exakter Jahrestag zu Piazzis Entdeckung am `01.01.1801`!* |
+| **Die `4` Sessions (`41`-Tage-Bogen)** | **N1 · `KW01` (`~01.–05.01.27`):** Tag `0` (Punkt 1)<br/>**N2 · `KW04` (`~25.01.27`):** Tag `~20` (Punkt 2)<br/>**N3 · `KW07` (`~15.02.27`):** Tag `~41` (Punkt 3 → **Gauss-Bahn + Monte-Carlo-Ellipse!**)<br/>**N4 · `KW15` (`~12.–18.04.27`):** **`~8–9` Wochen später → BLINDER SCHUSS** *(Abendhimmel W, `~7,8–8,2 mag`; optional zusätzliche Kür nach Konjunktion Anfang 2028!)* |
+| **Bedingung / Mond** | **`100%` Vollmond OK!** *(Bei `6,8–8,2 mag` im `L`-Filter überhaupt kein Problem)* |
+| **Location** | **`Zuhause / Garten`** |
+| **Setup & Sequenz** | **`Vixen` ohne Reducer** (`890 mm`, `0,87″/px`) + `ASI6200MM Pro` + `L`-Filter · **`15 × 60 s`** (`Gain 0`, **nicht sättigen!**) · **NTP-Zeitsync (`DATE-OBS` sekundengenau!)** |
+| **Zeitaufwand** | **`~0,5 h` aktiv × `4` Sessions** = **`2,0 h` gesamt** |
+| **Auswertung** | `ASTAP` WCS-Astrometrie `(α, δ)` → Python **Gauss-Bahnbestimmung (Gleichung 8. Grades)** + **`1.000×` Monte-Carlo-Fehlerellipse** + Gegenprobe mit **Piazzis echten 1801-Daten** |

@@ -1,7 +1,7 @@
 ---
 title: "TRAILS · Warum diese Sternspuren gerade sind"
 subtitle: "Jeder kennt Sternspuren als Kreise um den Polarstern. Was passiert aber, wenn du die Kamera Richtung Orion statt nach Norden drehst – und welche Grenze zeichnet sich mitten im Foto ab?"
-updated: "2026-12-22"
+updated: "2026-12-25"
 episode: 21
 status: "Idee"
 tags: [projekte, ep21]
@@ -34,8 +34,19 @@ tags: [projekte, ep21]
 
 ## 2. 5-Akt-Übersicht
 
-- **Akt 1 · Haken:** Kontrast zu EP 01: Statt der bekannten Kreise am Polarstern zeigt ein einziges Weitwinkelfoto Richtung Süden/Osten schnurgerade Linien – links krümmen sie sich nach oben, rechts nach unten.
+- **Akt 1 · Haken:** Kontrast zu `POLARIS`: Statt der bekannten Kreise am Polarstern zeigt ein einziges Weitwinkelfoto Richtung Süden/Osten schnurgerade Linien – links krümmen sie sich nach oben, rechts nach unten.
 - **Akt 2 · Mission:** 1 klare Winternacht mit der Sony A7R VI + Weitwinkel (14–24 mm) auf den Himmelsäquator (z. B. Orion-Gürtel) halten und 1–2 Stunden belichten.
 - **Akt 3 · Konflikt:** Warum sind die Spuren im Zentrum gerade, an den Rändern aber gebogen? Auf einem flachen Sensor wird eine 3D-Himmelskugel gnomonisch abgebildet – genau wie Kegelschnitte (Ellipsen, Parabeln, Hyperbeln).
 - **Akt 4 · Messung:** Krümmung der Spuren über das Bildfeld vermessen und per ASTAP den exakten Himmelsäquator (δ = 0°) als feine goldene Linie über das Foto legen: Er trennt Nord- und Südhimmel exakt dort, wo die Krümmung verschwindet.
 - **Akt 5 · Auflösung:** Das fertige Nachtfoto als hyperbolische Sanduhr – mit dem eigenen Beweis, dass auch die „geraden“ Spuren nur ein Projektionseffekt unserer runden Erde sind.
+
+## 3. Bildmaterial & Aufnahme-Plan *(Standard-Format)*
+
+| Feld | Vorgabe für `TRAILS` |
+| --- | --- |
+| **Ziel / Blickrichtung** | **Himmelsäquator ($\delta = 0^\circ$) · `Orion-Gürtel`** (Süden/Südosten, `~42°` Höhe) + schöner Vordergrund (Baum/Alpengrat) |
+| **Zeitfenster** | **`KW06` (Feb 27)** · `1` klare Winternacht (`Pub Nov 28`) |
+| **Bedingung / Mond** | **`50%` OK** *(die hellen Orion-Sterne brennen sich auch bei leichtem Mondlicht sauber durch)* |
+| **Location** | **`Alpen / Südblick`** |
+| **Setup & Sequenz** | **`Sony A7R VI` + `14–24 mm`** (`f/2.8`, `ISO 800–1600`, `RAW`, `MF`, `IBIS = AUS`, **`Long Exposure NR = AUS`**) · **`240 × 30 s`** lückenlos (`32 s`-Intervall) = **`~2,0 h`** |
+| **Auswertung** | `StarStaX` / Python `Max-Stack` + **`ASTAP` Plate-Solve** auf 1 Frame → exakte **`δ = 0°`-Linie** (goldenes Overlay) trennt Nord- & Südhimmel |

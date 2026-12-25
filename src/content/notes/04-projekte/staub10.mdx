@@ -1,7 +1,7 @@
 ---
 title: "STAUB10 · Was diese 10 Monde über unsere Luft verraten"
 subtitle: "In einer einzigen Stunde wechselt der aufgehende Vollmond von tiefrot zu weiss. Wie stark unterscheidet sich diese Farbkette zwischen einer klaren Nacht und einer Saharastaub-Nacht – und lässt sich daraus die Partikelgrösse in der Luft messen?"
-updated: "2026-12-22"
+updated: "2026-12-25"
 episode: 19
 status: "Idee"
 tags: [projekte, ep19]
@@ -39,3 +39,15 @@ tags: [projekte, ep19]
 - **Akt 3 · Konflikt:** Typische Belichtungsfalle: Ist der rote Mond am Horizont korrekt belichtet, brennt der weisse Mond oben komplett aus und verliert sein echtes R/G/B-Verhältnis. Zudem sind die untersten Monde durch Refraktion sichtbar abgeplattet (~15–20 %).
 - **Akt 4 · Messung:** Aus ln(I) vs. Luftmasse X(h) die optische Dicke τ(λ) getrennt für R, G und B bestimmen und daraus den Ångström-Exponenten α berechnen: α ≈ 4 (reine Luft / Rayleigh 1/λ⁴), α ≈ 1,5–2 (Rauch/Dunst), α ≈ 0–0,5 (grober Saharastaub / Mie). Danach Direktvergleich mit MeteoSchweiz/AERONET – plus kurzer Bonus-Check von Abplattung und Mondgrösse (+1,5 % breiter in Höhe).
 - **Akt 5 · Auflösung:** Beide Mond-Ketten nebeneinander (klar vs. Saharastaub): Ein stimmungsvolles Abendfoto wird zum echten Atmosphären-Messgerät über der Schweiz.
+
+## 3. Bildmaterial & Aufnahme-Plan *(Standard-Format)*
+
+| Feld | Vorgabe für `STAUB10` |
+| --- | --- |
+| **Die `2` Vollmond-Abende** | **1. `KW16` (`~21.04.27`, Trigger Mär–Mai):** **Saharastaub-Lage** *(MeteoSchweiz / Windy Dust beobachten, `±2` Tage um Vollmond!)*<br/>**2. `KW20` (`~20.05.27`):** **Klare Luft nach Kaltfront** *(Referenz)* |
+| **Bedingung / Mond** | **`100%` Vollmond** (`±1–2` Tage) |
+| **Location** | **`See / Aussicht (O)`** – freier **Osthorizont** *(z. B. Vierwaldstättersee, Zugersee-Westufer)* |
+| **Setup & Brennweite** | **`Sony A7R VI` + `135–200 mm`** *(Querformat: alle `10` Monde über `~60 min` / `~16–19°` Diagonale in einem Bild)* |
+| **Kamera-Settings** | **FIX:** `WB 5.500 K`, `f/8`, `ISO 100`, `MF`, `IBIS = AUS`, `14-Bit-RAW` · Alle **`5–6 min` Belichtungsreihe** (`1/1000 s` → `1/4 s`) gegen Ausbrennen! |
+| **Zeitaufwand** | **`~1,5 h` × `2` Abende** = **`3,0 h` gesamt** |
+| **Auswertung** | Lineare RAW-Flüsse durch EXIF-$t_{\text{exp}}$ teilen → $\ln I$ vs. Luftmasse $X(h)$ → **Ångström-Exponent $\alpha$** (`~4` Rayleigh vs. `~0–0,5` Saharastaub) + Vergleich mit **MeteoSchweiz / AERONET** + Abplattungs-Check (`~15–20 %`) |
