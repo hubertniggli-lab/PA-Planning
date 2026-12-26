@@ -1367,6 +1367,19 @@
       "loc": "Alpen / Dunkel"
     },
     {
+      "uid": "M31ANAT-kw35-ha",
+      "kw": 35,
+      "moon": "0%",
+      "ep": "M31ANAT",
+      "label": "M31ANAT (Hα-Start)",
+      "slug": "04-projekte/m31anat",
+      "setup": "Vixen",
+      "hours": 4,
+      "nights": 1,
+      "note": "M31 Hα-Kanal (1/2) · Spätsommer-Start · ab ~23:00 hoch",
+      "loc": "Zuhause / Alpen"
+    },
+    {
       "uid": "EP20-kw36",
       "kw": 36,
       "moon": "TAG",
@@ -1611,6 +1624,19 @@
       "hours": 3,
       "nights": 1,
       "note": "~10 Felder (50 mm f/2.5) · Pegasus/Andromeda/Kassiopeia/Perseus · nachgeführt ohne Guiding",
+      "loc": "Alpen / Dunkel"
+    },
+    {
+      "uid": "M31ANAT-kw44-lrgb",
+      "kw": 44,
+      "moon": "0%",
+      "ep": "M31ANAT",
+      "label": "M31ANAT (LRGB + Rest-Hα)",
+      "slug": "04-projekte/m31anat",
+      "setup": "Vixen",
+      "hours": 8,
+      "nights": 2,
+      "note": "M31 Deep-Stack · 29.–31.10. Leermond-WE · Synergie mit CEPHEID",
       "loc": "Alpen / Dunkel"
     },
     {

@@ -1,0 +1,58 @@
+---
+title: "M31ANAT · Andromeda nachgemessen: Staub, Gas & Sterne im eigenen Foto"
+subtitle: "Zweite Andromeda-Episode mit neuem, tiefem LRGB + Hα-Stack (Spätsommer/Herbst 2027) – eine physikalische Anatomie von Sternentstehung, Staubbändern und Sternpopulationen"
+updated: "2026-12-26"
+episode: 2
+status: "Idee"
+tags: [projekte, m31, andromeda, halpha, staub, farbe, herschel, galex]
+---
+
+<YouTubePreview
+  name="ep08-thumbnail.png"
+  title="Andromeda nachgemessen: Staub, Gas & Sterne im eigenen Foto"
+  duration="12:30"
+  channel="Pedestrian Astrophysics"
+/>
+
+<Summary
+  title="Episoden-Steckbrief (M31ANAT)"
+  keyPoints={[
+    "Aufnahme: Spätsommer/Herbst 2027 (KW35 & KW44 Neumond, ideal zusammen mit CEPHEID)",
+    "Publikation: Feb 2029 (Vorschlag, nach 15 Mon. Puffer; KOMET flexibel auf Mär 2029)",
+    "Thumbnail: Schicht-Schnitt (LRGB · Hα · Staub · B−R) · 'LRGB + Hα' / 'Schicht für Schicht.'"
+  ]}
+>
+  <strong>Leitfrage:</strong> Was sehen wir in einem tiefen Andromeda-Foto eigentlich wirklich? Statt einer Distanzreise wie in <code>M31GALAX</code> zerlegt diese Episode das Bild Schicht für Schicht in Sternentstehung (<code>Hα</code>), Staubbänder und Sternpopulationen – und gleicht jede Ebene gegen unabhängige Kataloge und Surveys ab.
+</Summary>
+
+## 1. Rahmen & Abgrenzung zu `M31GALAX`
+
+| Feld | Inhalt |
+| --- | --- |
+| **Episode / Titel** | `M31ANAT:` **Andromeda nachgemessen: Staub, Gas & Sterne im eigenen Foto** |
+| **Abgrenzung** | `M31GALAX` (Pilot #1) = *Tiefenreise / Distanz- & Zeitschichtung* im ersten Mondlicht-Foto (Gaia DR3, Kugelsternhaufen, Hintergrundgalaxien, Quasare). **`M31ANAT`** = *physikalische Anatomie von M31 selbst* mit einem neuen, mondfreien **`LRGB + Hα`-Deep-Stack**. |
+| **Thumbnail** | **Schicht-Schnitt** (3–4 schräge Streifen durch eine einzige Andromeda: `LRGB` · `Hα`-Knoten · isoliertes Staub-Netz · `B−R`-Farbkarte) · Eyebrow: **`LRGB + Hα`** · Headline: **`Schicht für Schicht.`** *(Platzhalter-Grafik oben bis zur eigenen Thumbnail-JSON)* |
+| **Status** | `Idee` *(Aufnahme Spätsommer/Herbst 2027 · Publikation `Feb 2029`)* |
+| **Setup** | `Vixen SD115SII + ASI6200MM Pro` (`LRGB + Hα`, ohne Mond) + `Sony A7R VI` für B-Roll |
+| **Ziel-Länge** | `12:30` |
+
+## 2. 5-Akt-Übersicht *(Schicht-für-Schicht-Anatomie)*
+
+- **Akt 1 · Haken:** Ein tiefes `LRGB + Hα`-Foto von Andromeda sieht auf den ersten Blick nach einem einzigen Motiv aus. Aber hinter dem vertrauten Leuchten überlagern sich völlig verschiedene physikalische Welten: heisse Stern-Geburtsstätten, dunkle Staubfilamente und milliardenjahrealte Sternpopulationen.
+- **Akt 2 · Mission:** Das eigene, linear kalibrierte Bild nicht nur schön strecken, sondern in **physikalische Einzelschichten zerlegen** — und jede Ebene unabhängig gegen Forschungskataloge und Weltraum-Surveys prüfen.
+- **Akt 3 · Konflikt:** Im Breitband-Bild täuscht das Auge — und die Physik selbst: Im `Hα`-Filter steckt immer auch Kontinuumslicht normaler Sterne, und eine **rötliche Farbe** kann sowohl *ältere, kühlere Sterne* als auch *Staubrötung* bedeuten. Erst saubere Trennung löst die Mehrdeutigkeit auf.
+- **Akt 4 · Messung (die Schichten im Detail):**
+  1. **Schicht 1 · Sternentstehung (`Hα`):** Continuum-Subtraktion (`Hα − k · R`) und Abgleich der `H-II`-Knoten (inkl. `NGC 206` und `10-kpc-Ring`) gegen den Katalog von **`Azimlu et al. (2011)`** *(bzw. Baade & Arp 1964)*.
+  2. **Schicht 2 · Staubbänder:** Eigene Extraktion über `B − R` und lokales Kontrastverhältnis (`I / I_smooth`). WCS-genaues Overlay mit **`Herschel` (`HELGA`) / Draine et al. (2014)** — im Optischen dunkel (Absorption), im Ferninfrarot hell (thermische Eigenstrahlung). Zeigt zugleich, welche Seite von M31 uns näher ist.
+  3. **Schicht 3 · Stern-Alter & Farbe:** Farbkalibrierte `B − R`-Karte (`Kern/Bulge` gelb = ältere Riesensterne vs. `Spiralarme` blau = junge heisse Sterne), gegengeprüft mit **`GALEX` (UV)** und der Staubkarte gegen die Rötungs-Falle. *(Bonus: Neigungswinkel `~77°` direkt aus dem Achsenverhältnis `b/a`.)*
+- **Akt 5 · Auflösung:** Alle Einzelschichten legen sich wieder exakt übereinander — aus einem vertrauten Galaxienfoto wird eine selbst vermessene physikalische Karte.
+
+## 3. Bildmaterial & Produktions-Plan *(Standard-Format)*
+
+| Feld | Vorgabe für `M31ANAT` |
+| --- | --- |
+| **Astro-Daten** | **Neu in Spätsommer/Herbst 2027:** **`~12 h` `LRGB + Hα`** (`Vixen SD115SII + ASI6200MM Pro`, ohne Mond) — **`KW35`** (`~4 h` `Hα`, Spätsommer) + **`KW44`** (`~8 h` `LRGB` + Rest-`Hα`, `29.–31.10.2027` Leermond-WE, Synergie mit `CEPHEID`). *Ferien-Regel (`KW39–KW41` Sardinien) ist sauber ausgespart.* |
+| **B-Roll (`Herbst 27`)** | **`~1,0 h`** (`Sony A7R VI`, Location `Zuhause / Alpen`): Aufbau, Filterrad, Laptop-Overlays |
+| **Auswertung / Pipeline** | **1.** `ASTAP` WCS Plate-Solve & Farbkalibration (`Gaia DR3` / `SPCC`) · **2.** Continuum-Subtraktion (`Hα − k·R`) + Overlay `Azimlu et al. (2011)` (`VizieR`) · **3.** Staub-Extrakt (`B−R` / `I/I_smooth`) + `reproject`-Overlay auf `Herschel/HELGA` bzw. `Draine et al. (2014)` FITS · **4.** Farbindex-Vergleich (`Bulge` vs. `Arm` vs. `NGC 206`) + `GALEX`-UV-Check · **5.** Geometrie: Neigungswinkel aus `b/a` |
+| **Hinweis `PHAT`** | **`PHAT`** deckt nur ~1/3 von M31 ab (zusammen mit `PHAST` über 100 Mio. Einzelsterne) — optional nur als winziges Referenz-Kästchen für spätere Vertiefungen, kein Voll-Mosaik in dieser Episode. |
+| **Optional: `[S II]` / `[O III]`** | Nur bei freien Rest-Stunden im Herbst 2027 (kein Pflichtprogramm!): **`[S II]` (`671,6/673,1 nm`)** erlaubt über das Linienverhältnis **`[S II] / Hα ≥ 0,4`** die Trennung von Supernova-Überresten (`Lee & Lee 2014`, Schockfront-Ionisation) und `H-II`-Regionen (`< 0,4`, Photoionisation) — realistisch auf die hellsten 1–3 Knoten beschränkt. **`[O III]` (`500,7 nm`)** zielt auf einzelne helle Planetarische Nebel (`Merrett et al.`), **nicht** auf den riesigen, extrem schwachen `[O III]`-Bogen neben M31 (`50–100+ h`). |

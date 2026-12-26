@@ -232,6 +232,25 @@
       "season": "Staffel 1 · Pilot #1 (Jan 2027)"
     },
     {
+      "id": "M31ANAT",
+      "title": "Andromeda nachgemessen: Staub, Gas & Sterne im eigenen Foto",
+      "hookQuestion": "Was sehen wir in einem tiefen Andromeda-Foto eigentlich wirklich? Hinter dem vertrauten Leuchten liegen Sternentstehungsgebiete (Hα), dunkle Staubbänder und völlig unterschiedlich alte Sternpopulationen – Schicht für Schicht im eigenen Bild vermessen.",
+      "status": "Idee",
+      "thumbnail": "ep08-thumbnail.png",
+      "videoDuration": "12:30",
+      "projectSlug": "04-projekte/m31anat",
+      "acts": {
+        "act1Hook": "Ein tiefes LRGB + Hα-Foto von Andromeda wirkt wie ein einziges Motiv. Doch darin überlagern sich völlig verschiedene physikalische Schichten: Stern-Geburtsstätten, kaltes Staub-Netz und verschieden alte Sternpopulationen.",
+        "act2Mission": "Mit einem neuen, mondfreien LRGB + Hα-Deep-Stack (Spätsommer/Herbst 2027) jede Ebene sauber aus dem eigenen Bild extrahieren und gegen unabhängige Kataloge und Surveys (Azimlu, Herschel/Draine, GALEX) abgleichen.",
+        "act3Conflict": "Breitband allein täuscht: Im Hα-Filter steckt auch Stern-Kontinuum, und rote Farbe kann sowohl ältere, kühlere Sterne als auch Staubrötung bedeuten. Erst saubere Trennung und Referenzdaten machen die Messung eindeutig.",
+        "act4Measurement": "Drei Schichten nacheinander aufdecken: (1) Continuum-subtrahiertes Hα (Hα − k·R) gegen Azimlu et al. (2011) & 10-kpc-Ring, (2) eigenes Staub-Extrakt (B−R / I/I_smooth) als WCS-Overlay auf Herschel/Draine-IR, (3) B−R-Farbindex (Kern vs. Arm vs. NGC 206) mit GALEX-UV-Check plus Neigungswinkel aus b/a.",
+        "act5Resolution": "Alle Einzelschichten legen sich wieder exakt übereinander: Aus einem vertrauten Foto wird eine selbst vermessene physikalische Karte von Andromeda."
+      },
+      "condition": "Neumond (Herbst)",
+      "gear": "Vixen SD115SII",
+      "season": "Staffel 2 · Herbst 2027 / Pub Feb 2029"
+    },
+    {
       "id": "PYRAMID",
       "title": "Wie die Ägypter ohne Polarstern Norden fanden",
       "hookQuestion": "Die Cheops-Pyramide steht auf 3 Bogenminuten genau nach Norden – obwohl dort vor 4.500 Jahren gar kein Polarstern stand. Kann ich das Taumeln der Erde in einem Jahr selbst nachmessen?",

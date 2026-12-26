@@ -253,6 +253,16 @@
     {
       "pub": "2029-02",
       "pubLabel": "Feb 29",
+      "ep": "M31ANAT",
+      "title": "Andromeda nachgemessen: Staub, Gas & Sterne im eigenen Foto",
+      "lastCapture": "KW44 (Okt 27)",
+      "buffer": "15 Mon.",
+      "type": "Teleskop",
+      "planned": true
+    },
+    {
+      "pub": "2029-03",
+      "pubLabel": "Mär 29",
       "ep": "KOMET",
       "title": "Warum dieser Kometenschweif seitwärts zeigt",
       "lastCapture": "opportunistisch",

@@ -260,14 +260,14 @@
     {
       "id": "okt-we",
       "shortLabel": "29.–31.10. M31-Kampagne",
-      "project": "M31GALAX & CEPHEID · Andromeda-Kampagne (Herbst-WE)",
-      "projectSlug": null,
+      "project": "M31ANAT & CEPHEID · Andromeda-Kampagne (Herbst-WE)",
+      "projectSlug": "04-projekte/m31anat",
       "category": "window",
       "stars": 3,
       "startDate": "2027-10-29",
       "endDate": "2027-10-31",
       "dateText": "Fr 29.10. – So 31.10.2027 (Leermond Fr 29.10.)",
-      "details": "Zeitumstellung auf MEZ (extra Stunde Dunkelheit!). Synergie: 5–10 h LRGB auf M31 für M31GALAX (Hintergrundgalaxien) + Test-Stack & Epochen für CEPHEID (Hubbles V1-Cepheide)."
+      "details": "Zeitumstellung auf MEZ (extra Stunde Dunkelheit!). Synergie: tiefer LRGB + Hα-Stack auf M31 für M31ANAT (Staub, Gas & Sterne) + Epochen für CEPHEID (Hubbles V1-Cepheide)."
     },
     {
       "id": "leoniden",
