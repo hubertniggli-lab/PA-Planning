@@ -20,7 +20,7 @@ export async function getStaticPaths() {
     const mdxEntry = entryMap.get(tocEntry.page.slug);
     if (!mdxEntry) {
       throw new Error(
-        `[AstroNotes] Page "${tocEntry.page.slug}" is listed in src/data/toc.json, but "src/content/notes/${tocEntry.page.slug}.mdx" was not found.`,
+        `[PA-Planning] Page "${tocEntry.page.slug}" is listed in src/data/toc.json, but "src/content/notes/${tocEntry.page.slug}.mdx" was not found.`,
       );
     }
     return {
@@ -35,7 +35,7 @@ const slug = Astro.params.slug ?? '';
 const ctx = getPageContext(slug);
 
 if (!ctx) {
-  throw new Error(`[AstroNotes] Missing TOC context for slug "${slug}".`);
+  throw new Error(`[PA-Planning] Missing TOC context for slug "${slug}".`);
 }
 
 const { current, prev, next } = ctx;

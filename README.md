@@ -1,4 +1,4 @@
-# AstroNotes
+# PA-Planning
 
 A minimal, dark-themed astrophysics and observational instrumentation notebook built with **Astro**, **MDX**, and **KaTeX**.
 
@@ -8,8 +8,6 @@ A minimal, dark-themed astrophysics and observational instrumentation notebook b
 npm run dev         # Start local dev server (http://localhost:4321)
 npm run build       # Build static site into dist/
 npm run preview     # Preview the production build locally
-npm run anki:export # Export all Anki cards to anki/dist/astronotes-anki.tsv
-npm run anki:sync   # Push cards to Anki Desktop via AnkiConnect + sync to AnkiWeb
 ```
 
 ## Project Structure

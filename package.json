@@ -7,8 +7,6 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "anki:export": "node scripts/anki-sync.mjs export",
-    "anki:sync": "node scripts/anki-sync.mjs sync",
     "thumbnail": "node scripts/generate-thumbnail.mjs"
   },
   "dependencies": {
