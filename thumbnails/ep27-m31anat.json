@@ -1,0 +1,25 @@
+{
+  "episode": "EP 27",
+  "id": "M31ANAT",
+  "input": "src/assets/images/ep09-andromeda-plate.jpg",
+  "output": "src/assets/images/ep27-thumbnail.png",
+  "width": 1280,
+  "height": 720,
+  "slices": [
+    { "label": "LRGB", "mode": "lrgb" },
+    { "label": "Hα", "mode": "halpha" },
+    { "label": "STAUB", "mode": "dust" },
+    { "label": "FARBE", "mode": "color" }
+  ],
+  "text": {
+    "position": "bottom-left",
+    "x": 76,
+    "y": 566,
+    "size": 72,
+    "lineHeight": 78,
+    "eyebrow": "LRGB + Hα",
+    "eyebrowSize": 35,
+    "line1": "Schicht für",
+    "line2": "Schicht."
+  }
+}
