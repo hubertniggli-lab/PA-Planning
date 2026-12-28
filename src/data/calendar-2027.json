@@ -114,6 +114,18 @@
       "details": "Ende der Mars-Schleife im Löwen → ASTAP-Overlay und Schnitt von MARS für Q2 2027."
     },
     {
+      "id": "photon-apr",
+      "shortLabel": "02.–12.04. PHOTON (Twin Quasar)",
+      "project": "PHOTON · Q0957+561 + NGC 3079 (Leermond-Fenster)",
+      "projectSlug": "04-projekte/photon",
+      "category": "window",
+      "stars": 3,
+      "startDate": "2027-04-02",
+      "endDate": "2027-04-12",
+      "dateText": "Fr 02.04. – Mo 12.04.2027 (Leermond Mi 07.04.)",
+      "details": "Frühlings-Hauptaufnahme für PHOTON (~5 h LRGB auf den Twin Quasar Q0957+561 + NGC 3079 bei 0,87″/px). Gleichzeitig Epoche 0 für das optionale 417-Tage-Langzeit-Tracking PHOTON417."
+    },
+    {
       "id": "lyriden",
       "shortLabel": "22.–23.04. Lyriden",
       "project": "Lyriden (Meteorstrom)",

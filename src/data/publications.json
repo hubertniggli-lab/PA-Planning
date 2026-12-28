@@ -263,10 +263,30 @@
     {
       "pub": "2029-03",
       "pubLabel": "Mär 29",
+      "ep": "PHOTON",
+      "title": "Die Reise eines Photons: 9 Mrd. Jahre bis heute Nacht",
+      "lastCapture": "KW14 (Apr 27)",
+      "buffer": "23 Mon.",
+      "type": "Teleskop",
+      "planned": true
+    },
+    {
+      "pub": "2029-04",
+      "pubLabel": "Apr 29",
       "ep": "KOMET",
       "title": "Warum dieser Kometenschweif seitwärts zeigt",
       "lastCapture": "opportunistisch",
       "buffer": "≥ 1 Mon.",
+      "type": "Teleskop",
+      "planned": false
+    },
+    {
+      "pub": "2029-05",
+      "pubLabel": "Mai 29",
+      "ep": "PHOTON417",
+      "title": "Ein Quasar-Ausbruch, zweimal gesehen – 2 Jahre Messung",
+      "lastCapture": "2027–2029 (monatlich)",
+      "buffer": "Langzeit",
       "type": "Teleskop",
       "planned": false
     }

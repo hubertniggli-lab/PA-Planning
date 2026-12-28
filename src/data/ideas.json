@@ -534,6 +534,44 @@
       "condition": "Leermond nötig",
       "gear": "Sony A7R VI (50 mm f/1.4 GM)",
       "season": "Staffel 2 · Aug 2028 (4 Jahreszeiten)"
+    },
+    {
+      "id": "PHOTON",
+      "title": "Die Reise eines Photons: 9 Mrd. Jahre bis heute Nacht",
+      "hookQuestion": "Zwei kleine Lichtpunkte, nur 6,17″ getrennt – aber es ist ein einziger Quasar (Q0957+561). Wie verfolgt man ein Photon von seiner quantenmechanischen Geburt über zwei Wege durch gekrümmte Raumzeit bis auf 3,76 µm Silizium?",
+      "status": "Idee",
+      "thumbnail": "ep28-thumbnail.png",
+      "videoDuration": "12:30",
+      "projectSlug": "04-projekte/photon",
+      "acts": {
+        "act1Hook": "Zwei unscheinbare Punkte neben NGC 3079 sind derselbe Quasar (Q0957+561, z = 1,41) – sein Licht flog vor 9,1 Milliarden Jahren los und nahm zwei Wege durch gekrümmte Raumzeit.",
+        "act2Mission": "Im Frühlings-Neumondfenster (KW14, April 2027) ~5 h LRGB auf Q0957+561 + NGC 3079: beide Komponenten bei 0,87″/px (~7 px) sauber trennen, Abstand & Helligkeitsverhältnis A/B selbst messen.",
+        "act3Conflict": "Seeing & Doppelspalt-Falle: Verschwimmen die 7 px? Und warum gibt es trotz 'zwei Wegen' keine Interferenzstreifen? Weil 417 Tage (> 1 Lj.) jede Kohärenzlänge sprengen.",
+        "act4Measurement": "Von der Quanten-Wiege (Dehnung UV→sichtbar) über die eigene Einstein-Massenabschätzung (~2×10¹² M☉ aus 6,17″!) und PSF-Photometrie A/B bis zum inneren Photoeffekt im IMX455-Silizium (1,12 eV, 3,76 µm).",
+        "act5Resolution": "Zoom zurück vom einen Pixel auf NGC 3079 & das weite Feld: Ein Photon, das die Erde verpasst hat, endet heute Nacht auf meinem Chip. Ausblick: Start von PHOTON417 (monatliches R-Tracking)."
+      },
+      "condition": "Leermond (Frühling)",
+      "gear": "Vixen SD115SII",
+      "season": "Staffel 2 · KW14 2027 / Pub Mär 2029"
+    },
+    {
+      "id": "PHOTON417",
+      "title": "Ein Quasar-Ausbruch, zweimal gesehen – 2 Jahre Messung",
+      "hookQuestion": "Lässt sich mit einem 115-mm-Refraktor über 2–3 Jahre wirklich nachweisen, dass Bild B des Twin Quasars Q0957+561 exakt 417 Tage hinter Bild A hinterherläuft?",
+      "status": "Idee",
+      "thumbnail": "ep29-thumbnail.png",
+      "videoDuration": "11:00",
+      "projectSlug": "04-projekte/photon",
+      "acts": {
+        "act1Hook": "Rückblick auf PHOTON: Die 6,17″-Spaltung war in einer Nacht bewiesen – aber der berühmte Zeitversatz von 417 Tagen verlangt Geduld über Jahre.",
+        "act2Mission": "2–3 Saisons lang (~1× pro Monat, 30–60 Min. R-Filter) Q0957+561 aufnehmen und differenzielle PSF-Photometrie gegen 5–10 konstante Vergleichssterne fahren.",
+        "act3Conflict": "Ziel σ ≤ 0,02–0,04 mag bei nur 0,05–0,30 mag Variation, Seeing-Flügel bei 6,17″ und die Linsen-Galaxie G1 direkt neben B.",
+        "act4Measurement": "Zwei Lichtkurven A(t) und B(t) per Kreuzkorrelation verschieben – ehrlicher Test gegen die Literatur (417 Tage) mit sauberen Fehlerbalken.",
+        "act5Resolution": "Ein eigenes Langzeit-Echo aus 9,1 Milliarden Jahren – egal ob gestochen scharfer Peak oder ruhige Phase."
+      },
+      "condition": "Mondhell OK (50%)",
+      "gear": "Vixen SD115SII",
+      "season": "Langzeit · 2027–2029 (Ende)"
     }
   ]
 }

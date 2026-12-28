@@ -652,6 +652,19 @@
       "loc": "Zuhause / Nordblick"
     },
     {
+      "uid": "PHOTON-kw14-twinqso",
+      "kw": 14,
+      "moon": "0%",
+      "ep": "PHOTON",
+      "label": "PHOTON (Q0957+561 + NGC 3079)",
+      "slug": "04-projekte/photon",
+      "setup": "Vixen",
+      "hours": 5,
+      "nights": 1,
+      "note": "02.–12.04. Leermond · LRGB · zugleich Epoche 0 für PHOTON417",
+      "loc": "Alpen / Dunkel"
+    },
+    {
       "uid": "NORDHIMMEL-kw14-fruehling",
       "kw": 14,
       "moon": "0%",
