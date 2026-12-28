@@ -847,6 +847,19 @@
       "loc": "Jura / Mittelland (OSO)"
     },
     {
+      "uid": "PHOTON417-kw18-e1",
+      "kw": 18,
+      "moon": "50%",
+      "ep": "PHOTON417",
+      "label": "PHOTON417",
+      "slug": "04-projekte/photon",
+      "setup": "Vixen",
+      "hours": 0.75,
+      "nights": 1,
+      "note": "E1/5 (2027) · Q0957+561 · R-Filter (Epoche 0 = KW14)",
+      "loc": "Zuhause / Garten"
+    },
+    {
       "uid": "EP20-kw19",
       "kw": 19,
       "moon": "TAG",
@@ -949,6 +962,19 @@
       "nights": 1,
       "note": "12:00 MEZ · ohne DST",
       "loc": "Michaelskreuz (ZG)"
+    },
+    {
+      "uid": "PHOTON417-kw22-e2",
+      "kw": 22,
+      "moon": "50%",
+      "ep": "PHOTON417",
+      "label": "PHOTON417",
+      "slug": "04-projekte/photon",
+      "setup": "Vixen",
+      "hours": 0.75,
+      "nights": 1,
+      "note": "E2/5 (2027) · Q0957+561 · R-Filter (vor Sommer-Tiefstand)",
+      "loc": "Zuhause / Garten"
     },
     {
       "uid": "EP20-kw23",
@@ -1601,6 +1627,19 @@
       "loc": "Zuhause / Garten"
     },
     {
+      "uid": "PHOTON417-kw43-e3",
+      "kw": 43,
+      "moon": "50%",
+      "ep": "PHOTON417",
+      "label": "PHOTON417",
+      "slug": "04-projekte/photon",
+      "setup": "Vixen",
+      "hours": 0.75,
+      "nights": 1,
+      "note": "E3/5 (2027) · Q0957+561 · R-Filter (nach Ferien)",
+      "loc": "Zuhause / Garten"
+    },
+    {
       "uid": "EP20-kw44",
       "kw": 44,
       "moon": "TAG",
@@ -1731,6 +1770,19 @@
       "loc": "Michaelskreuz (ZG)"
     },
     {
+      "uid": "PHOTON417-kw47-e4",
+      "kw": 47,
+      "moon": "50%",
+      "ep": "PHOTON417",
+      "label": "PHOTON417",
+      "slug": "04-projekte/photon",
+      "setup": "Vixen",
+      "hours": 0.75,
+      "nights": 1,
+      "note": "E4/5 (2027) · Q0957+561 · R-Filter",
+      "loc": "Zuhause / Garten"
+    },
+    {
       "uid": "EP20-kw48",
       "kw": 48,
       "moon": "TAG",
@@ -1859,6 +1911,19 @@
       "nights": 1,
       "note": "Ursiden 23.12. (23% Mond)",
       "loc": "Alpenpass"
+    },
+    {
+      "uid": "PHOTON417-kw51-e5",
+      "kw": 51,
+      "moon": "50%",
+      "ep": "PHOTON417",
+      "label": "PHOTON417",
+      "slug": "04-projekte/photon",
+      "setup": "Vixen",
+      "hours": 0.75,
+      "nights": 1,
+      "note": "E5/5 (2027) · Q0957+561 · R-Filter (weiter 2028/29)",
+      "loc": "Zuhause / Garten"
     },
     {
       "uid": "EP20-kw52",
