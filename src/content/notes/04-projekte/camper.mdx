@@ -1,7 +1,7 @@
 ---
 title: "CAMPER · Wie viel besser ist der Alpenhimmel wirklich?"
 subtitle: "Folge #2: Ausbau des VW-Bus zum mobilen Observatorium – und der harte, quantitative Bortle-6-vs.-Bortle-2-Beweis an M81, M82 und NGC 3077"
-updated: "2026-12-30"
+updated: "2027-01-01"
 episode: 2
 status: "In Erarbeitung"
 tags: [projekte, camper, bortle, m81, m82, lichtverschmutzung, lrgb]
@@ -82,10 +82,33 @@ import lichtverschmutzungRef from '../../../assets/images/camper-lichtverschmutz
 | Feld | Vorgabe für `CAMPER` |
 | --- | --- |
 | **Ziel-Trio** | **`M81` + `M82` + `NGC 3077`** (Grosser Bär, zirkumpolar, im Jan/Feb ganze Nacht bei **`55°–70°` Höhe**!) |
-| **Zeitfenster** | **`KW01` · Jan 27** *(Neumond `07.01.2027`, Wetter-Backup `KW02`; Pub `Feb 27`)* |
+| **Zeitfenster** | **`KW01` · Jan 27** *(Neumond `07.01.2027`, Wetter-Backup `KW02`; Pub `Feb 27`)*<br/>**Backup-Fenster Rotkreuz:** **`KW10` · Mär 27** *(Neumond `08.03.2027`, Fotofenster `03.–13.03.` · `M81/M82` weiter bei `55°–68°` Höhe! Nicht in den Sommer schieben.)* |
 | **Die 2 Vergleichsnächte** | **1. Zuhause (`Bortle 5–6`, `Zuhause / Garten`):** `1` Nacht (`~5 h`)<br/>**2. Alpen (`Bortle 2–3`, `Alpen / Dunkel`):** `1` Nacht (`~5 h`) – **exakt identische Sequenz & Höhe!** |
 | **Bedingung / Mond** | **`0%` Leermond** *(zwingend an beiden Orten, damit Mondlicht den Bortle-Vergleich nicht verfälscht!)* |
 | **Setup & Filter** | **`Vixen` ohne Reducer** (`890 mm`, `0,87″/px`, Drehung `~341°`) + `ASI6200MM Pro` + **`Ha-LRGB`** *(**KEIN `OIII` / `SII`** – Galaxien sind Kontinuumsstrahler!)* |
 | **Identische Sequenz pro Ort** | **`L`:** `2,0 h` (`40 × 180 s`, `Gain 0`) · **`R/G/B`:** je `30 min` (`10 × 180 s`, `Gain 0`) · **`Hα`:** `1,0 h` (`12 × 300 s`, `Gain 100`) → **`4,5 h` Belichtung** (`~5 h` brutto/Nacht) |
 | **B-Roll (laufend)** | Eigenausbau des VW-Bus, Einladen von Teleskop & Hund, Fahrt über das Nebelmeer in die Alpen (`Sony A7R VI` + iPhone) |
 | **Auswertung** | Lineare `L`-Stacks per `ASTAP` + Python gegen `Gaia DR3` kalibrieren → `mag/arcsec²`, $\sigma_{\text{BG}}$, SNR-Verhältnis (`L` vs. `Hα`), Äquivalenzfaktor + 50/50-Splitscreen |
+
+### Standort-Vorabschätzung: Bosco Gurin vs. Rotkreuz
+
+*Richtwerte für klare, mondlose Nächte (`0%` Mond) – im Video ersetzen die eigenen `ASTAP`/`Gaia DR3`-Messungen diese Vorabschätzung.*
+
+| Kennzahl | Rotkreuz (`~430 m`, ZG) | Bosco Gurin (`~1.500 m`, TI) | Differenz / Effekt |
+| --- | --- | --- | --- |
+| **Bortle-Klasse** | `5–6` *(Vorstadt / Mittelland)* | `2–3` *(Hochtal, Alpen)* | `~3` Klassen |
+| **Himmelshelligkeit (SQM)** | `~18,8–19,5` *(typ. `19,2`)* `mag/arcsec²` | `~21,5–21,8` *(typ. `21,6`)* `mag/arcsec²` | **`Δμ ≈ 2,0–3,0`** *(typ. `2,4`)* `mag/arcsec²` |
+| **Hintergrund & Belichtungsfaktor (`L/RGB`)** | `1×` *(Referenz)* | **`~6×–16×`** dunkler *(typ. **`~9×`**)* | `1 h` Alpen ≈ `6–16 h` Rotkreuz |
+| **Hintergrund & Faktor (`Hα` auf `M82`)** | `1×` *(Referenz)* | nur `~1,5×–3×` Vorteil | Schmalband filtert Lichtglocke stark |
+| **Grenzgrösse Sterne (Foto, `Δμ / 2`)** | Referenz | **`+1,0` bis `+1,5 mag`** *(typ. `+1,2 mag`)* | hintergrundlimitiert, gleiches Seeing & Zeit |
+| **Grenzgrösse (blosses Auge, NELM)** | `~4,8–5,5 mag` | `~6,6–7,1 mag` | **`+1,5` bis `+2,0 mag`** |
+
+> **Praxis-Notizen für Bosco Gurin:**
+> - **Blickrichtung:** Im Süden schimmert die Lichtglocke von Locarno/Po-Ebene; **`M81`/`M82` stehen im Norden** und profitieren dort maximal. Bei Neuschnee kann zurückgeworfenes Restlicht den Vorteil leicht dämpfen.
+> - **Nordföhn-Trade-off:** Sehr trockene, klare Luft (**exzellente Transparenz** für schwache `M81`-Spiralarme & `IFN`), aber oft **unruhigeres Seeing** durch Lee-Turbulenzen und Windscherung. Springt das FWHM z. B. von `2″` auf `4″`, verliert die Stern-Grenzgrösse auf Punktquellen wieder **`~0,75 mag`**.
+> - **Kamera- & Wind-Check:** VW-Bus gezielt als Windschutz parken und bei der Auswertung neben `mag/arcsec²` auch das **mittlere FWHM (`″`)** beider Nächte ehrlich nebeneinander ausweisen.
+
+> **Story-Bonus für Akt 4 – Warum die Karte täuscht (`lightpollutionmap.info` 2025):**
+> - **Beide Orte als `Bortle 4` gelabelt:** Bosco Gurin (`46.315° N, 8.495° E`, `1.489 m`) wird mit **`21.68 mag/arcsec²`** (`59.1 μcd/m²` Kunstlicht, **`-1.7 %/Jahr`**) geführt, Rotkreuz (`47.153° N, 8.440° E`, `445 m`) mit **`20.76 mag/arcsec²`** (`366 μcd/m²` Kunstlicht, **`-2.77 %/Jahr`**). Modell-Differenz im Zenit: nur **`Δμ = 0.92 mag/arcsec²`** (`2,3×` Gesamthelligkeit, `6,2×` Kunstlicht, `~+0,46 mag` Stern-Grenzgrösse).
+> - **Der VIIRS-LED-Blindfleck:** Die Zeitreihe suggeriert eine jährliche *Verbesserung*, weil der Satellitensensor **`VIIRS DNB`** erst ab **`~500 nm`** empfindlich ist und den **blauen Peak (~450 nm) moderner LEDs** kaum sieht. Für eine breitbandige **`L/RGB`-Astrokamera** (und echte Streuung im Mittelland-Dunst) kann Rotkreuz deutlich heller sein.
+> - **Ehrlichere Alternativen:** Echtfarben-RGB vom All (`SDGSAT-1` mit `40 m` RGB, `ISS`-DSLR-Aufnahmen) oder Bodenmessungen (`SQM` / *Dark-Sky Switzerland*) erfassen den Blauanteil – und unser eigener, gegen **`Gaia DR3`** kalibrierter **`L/RGB`-Stack** prüft direkt im Bildfeld von `M81/M82`, wie weit Modell und Realität auseinanderliegen.

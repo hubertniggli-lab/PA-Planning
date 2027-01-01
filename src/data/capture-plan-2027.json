@@ -457,6 +457,19 @@
       "loc": "Alpen / Dunkel"
     },
     {
+      "uid": "CAMPER-kw10-home-backup",
+      "kw": 10,
+      "moon": "0%",
+      "ep": "CAMPER",
+      "label": "CAMPER (Backup)",
+      "slug": "04-projekte/camper",
+      "setup": "Vixen",
+      "hours": 5,
+      "nights": 1,
+      "note": "Backup Rotkreuz: M81/M82/NGC3077 · Ha-LRGB (nur falls KW01 ausfällt; Neumond 08.03.)",
+      "loc": "Zuhause / Garten"
+    },
+    {
       "uid": "EP03-kw10",
       "kw": 10,
       "moon": "50%",
