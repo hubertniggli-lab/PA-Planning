@@ -1,0 +1,61 @@
+---
+title: "Pre-Publish-Checkliste (YouTube-Episoden)"
+subtitle: "Strukturierte, abhakbare Qualitätskontrolle vor dem Release – zugeschnitten auf M31GALAX und zukünftige Astro-Videos"
+updated: "2026-12-31"
+tags: [technik, workflow, youtube, release, checkliste]
+---
+
+import ChecklistEnhancer from '../../../components/ChecklistEnhancer.astro';
+
+<Summary
+  title="Release-Gate vor „Öffentlich“"
+  keyPoints={[
+    "Alle Haken werden lokal im Browser gespeichert (localStorage) – für die nächste Episode einfach über „Alle zurücksetzen“ neu starten.",
+    "Export grundsätzlich in 4K (3840×2160), um bei YouTube den besseren VP9/AV1-Codec zu erzwingen.",
+    "Immer zuerst als „Nicht gelistet“ hochladen, Copyright-Check und Codec-Verarbeitung abwarten, dann auf Handy + Monitor prüfen."
+  ]}
+>
+  Diese Checkliste wird vor jeder Veröffentlichung einmal vollständig durchgegangen. Die Quellen-Credits in Abschnitt 3 enthalten den Stand für <strong><code>M31GALAX</code></strong> und werden pro Episode entsprechend angepasst.
+</Summary>
+
+<ChecklistEnhancer storageKey="pa-pre-publish-checklist-v1" />
+
+### 1. Bild & Export
+- [ ] In `4K (3840×2160)` exportiert (sorgt bei YouTube für den besseren `VP9/AV1`-Codec, auch für 1080p-Zuschauer).
+- [ ] Export-Bitrate `45–60 Mbit/s` (oder ProRes/DNxHR), konstante Bildrate (`25` oder `30 fps`).
+- [ ] Keine schwarzen Blitz-Frames / harten Schnittfehler an Übergängen.
+- [ ] Dunkle Verläufe & feine 3D-Punktwolken (`SolarSystem Sim`, `MilkyWay Sim`, Andromeda-Core) ohne starkes Banding oder Flimmern (bei Bedarf `~1%` Film-Grain oder Punktgrösse leicht erhöhen).
+- [ ] Texte & Overlays auf Smartphone-Grösse lesbar und nicht in der unteren rechten Ecke (YouTube-Zeitstempel).
+
+### 2. Ton
+- [ ] Stimme klar & laut genug: Ziel-Lautheit ca. `-14 LUFS`, Spitzen unter `-1 dB`.
+- [ ] Musik deutlich unter der Stimme (`-18` bis `-24 dB` leiser), keine plötzlichen Lautstärke-Sprünge.
+- [ ] Kurzer Test über Kopfhörer UND Handy-Lautsprecher (Zischlaute, Rauschen, Schnitt-Knackser).
+
+### 3. Rechte, Lizenzen & Quellenangaben (Videobeschreibung)
+- [ ] Musik & Soundeffekte: lizenzfrei / bezahlte Quelle korrekt eingetragen.
+- [ ] Bild-, Video- und Daten-Credits vollständig in der Videobeschreibung:
+  - Pan-STARRS1 (R. Ratkowski, Public Domain, Wikimedia Commons)
+  - Hubble ACS/HRC `B023-G078` (NASA/ESA, HLA Prop. 9719)
+  - NASA Black Hole Accretion Disk Visualization (Public Domain, NASA/GSFC)
+  - Pechetti et al. (2022), ApJ 924:48
+  - IAU Minor Planet Center (`MPCORB`) & Hipparcos (`HIP`) für die 3D-Simulationen
+  - Aladin Lite / Pan-STARRS DR1 (`PGC 2174839` & `B023-G078`)
+
+### 4. Inhalt & Zuschauer-Blick
+- [ ] Die ersten 10 Sekunden klar: Worum geht es und warum lohnt sich Dranbleiben?
+- [ ] Keine unerklärten Fachbegriffe oder Abkürzungen im Sprechertext.
+- [ ] Rechtschreibung auf allen Bauchbinden, Labels und im Thumbnail geprüft.
+
+### 5. YouTube-Packaging & Upload
+- [ ] Thumbnail-Test auf `200 px` Breite (Smartphone-Vorschau): sofort lesbar & neugierig machend.
+- [ ] Titel und Thumbnail ergänzen sich (kein doppelter Text).
+- [ ] Kapitelmarken ab `00:00` in der Beschreibung (Akt 1–5).
+- [ ] Automatische YouTube-Untertitel nach Upload kurz auf Fachbegriffe korrigiert (`Andromeda`, `Quasar`, `MPCORB`, `B023-G078`).
+
+### 6. Finaler Härtetest vor „Öffentlich“
+- [ ] Video zuerst als **„Nicht gelistet“ (Unlisted)** hochladen (optional vorab lokaler `ffmpeg`-Test: `ffmpeg -i test_4k.mp4 -c:v libx264 -b:v 14M -pix_fmt yuv420p test_yt_sim.mp4`).
+- [ ] Copyright-Check in YouTube Studio abwarten („Keine Einschränkungen gefunden“).
+- [ ] `30–90 Min.` warten, bis `4K VP9/AV1` fertig verarbeitet ist.
+- [ ] Einmal am Monitor (`4K` & `1080p`, unter „Statistiken für Interessierte“ prüfen ob `vp09`/`av01`) und einmal am Smartphone bei ~50% Helligkeit komplett ansehen.
+- [ ] Erst danach auf **„Öffentlich“** (oder „Geplant“) stellen.

@@ -572,6 +572,82 @@
       "condition": "Mondhell OK (50%)",
       "gear": "Vixen SD115SII",
       "season": "Langzeit · 2027–2029 (Ende)"
+    },
+    {
+      "id": "BEWEIS",
+      "title": "Niemand war je dort – woher wissen wir das?",
+      "hookQuestion": "Wenn auf einem einzigen Foto Sterne, Galaxien und Quasare zu sehen sind – woher wissen wir dann wirklich, dass ein Stern 5.000 °C heiss und ein kleiner Punkt 10 Milliarden Jahre alt ist?",
+      "status": "Idee",
+      "thumbnail": "ep30-thumbnail.png",
+      "videoDuration": "12:30",
+      "projectSlug": "04-projekte/beweis",
+      "acts": {
+        "act1Hook": "Echtes Alltagsgespräch: Die Frau schaut aufs Andromeda-Foto und fragt beim Anblick der Quasare: 'Niemand war je dort – woher weiss man eigentlich, dass das alles stimmt?'",
+        "act2Mission": "Genau 3 Behauptungen an einem einzigen Foto prüfen: Sterntemperatur (~5.000 °C), Entfernung (Mio. Lj.) und kosmische Zeit (~10 Mrd. Lj.).",
+        "act3Conflict": "Warum ein einzelnes Farbbild allein trügt: Ein kühler, naher roter Stern und eine ferne rotverschobene Galaxie können farblich täuschend ähnlich wirken.",
+        "act4Measurement": "Schwarzkörperstrahlung / eigene RGB-Farbmessung + Spektroskopie (chemischer Barcode), Distanzleiter (Parallaxe → Cepheiden → Rotverschiebung z) mit ehrlicher Trennung von Eigenmessung und Gross-Teleskop-Spektren.",
+        "act5Resolution": "Wir müssen nie dorthin fliegen – das Licht selbst liefert Temperatur, Chemie und Reisezeit als lesbaren Code bis auf unseren Sensor."
+      },
+      "condition": "Noch offen (Evergreen)",
+      "gear": "Vorhandenes Foto (offen)",
+      "season": "Konzept / noch nicht eingeplant"
+    },
+    {
+      "id": "HRD",
+      "title": "11'689 Sterne vermessen – bei Vollmond",
+      "hookQuestion": "Wie liest man das Alter von Sternen direkt aus eigenen Fotos ab – und warum reicht dafür ein Vollmond-Gartenfoto mit zwei Sternhaufen als Eich-Vergleich?",
+      "status": "Idee",
+      "thumbnail": "ep31-thumbnail.png",
+      "videoDuration": "12:30",
+      "projectSlug": "04-projekte/hrd",
+      "acts": {
+        "act1Hook": "Ein Vollmond-Foto aus dem Garten: scheinbar schlechtes Astrowetter – doch darin stecken 11'689 Sterne für ein eigenes Hertzsprung-Russell-Diagramm.",
+        "act2Mission": "Eigene R/G/B-Farben (0,054 mag vs. ESA Gaia) mit Gaia-Parallaxe kombinieren und dieselbe Messung auf M35 + NGC 2158 (1 Foto) sowie M13 ausweiten.",
+        "act3Conflict": "Im Feld-Mix liegen alle Alter und Distanzen übereinander; im dichten Kugelsternhaufen M13 täuscht Crowding im Kern (ehrlich ausmaskieren!).",
+        "act4Measurement": "Hauptreihe, Unterriesen, Rote Riesen und 65 Weisse Zwerge direkt gegen Gaia überblenden – dann M35 (~150 Mio. J.), NGC 2158 (~2 Mrd. J.) und M13 (~12 Mrd. J.) am Turn-Off-Punkt vergleichen.",
+        "act5Resolution": "3 eigene Fotos in 1 Diagramm machen Sternentwicklung als kosmische Uhr sichtbar – und bauen die Brücke zum eigenen 1D-Sternmodell."
+      },
+      "condition": "Mondhell OK (Konzept)",
+      "gear": "Vixen SD115SII (RGB)",
+      "season": "Konzept / noch nicht eingeplant"
+    },
+    {
+      "id": "STERNMODELL",
+      "title": "Ich habe einen Stern gebaut",
+      "hookQuestion": "Reichen vier physikalische Gleichungen am Laptop aus, um die Hauptreihe meines eigenen Gartenfotos (11'689 Sterne) von Grund auf vorherzusagen?",
+      "status": "Idee",
+      "thumbnail": "ep32-thumbnail.png",
+      "videoDuration": "12:45",
+      "projectSlug": "04-projekte/sternmodell",
+      "acts": {
+        "act1Hook": "Blick auf das selbst gemessene Garten-HRD: Tausende Punkte auf einer scharfen Diagonale. Frage: Lässt sich diese Linie rein aus Physik im Computer nachbauen?",
+        "act2Mission": "Schlankes 1D-Sternmodell mit 4 Grundgleichungen, pp-/CNO-Fusion, OPAL-Opazitäten & Konvektion für 0,4–15 M☉ programmieren (optional MESA für spätere Phasen).",
+        "act3Conflict": "Ehrlicher Test gegen die echten Daten: Wo trifft das einfache Gleichgewichtsmodell – und warum fehlen Rote Riesen & Weisse Zwerge ohne zeitliche Evolution?",
+        "act4Measurement": "Die goldene Modell-Kurve legt sich über die 11'689 Punkte und liefert nebenbei Random-Walk (~100'000 J.), Malmquist-Bias, Hα-Ionisationsgrenze und Stern-Lebensdauern.",
+        "act5Resolution": "Vier Gleichungen auf dem Laptop treffen echte Photonen aus dem Garten – Physik als überprüfbare Vorhersage."
+      },
+      "condition": "Kein neues Foto nötig",
+      "gear": "Daten aus M31GALAX / HRD",
+      "season": "Konzept / noch nicht eingeplant"
+    },
+    {
+      "id": "STERNENZOO",
+      "title": "Was sich zwischen den Sternen versteckt",
+      "hookQuestion": "Mitten in der Milchstrasse um den Sichelnebel (NGC 6888) und den Seifenblasennebel (PN G75.5+1.7) warten zehntausende Sterne – welche extremsten Ausreisser, Weissen Zwerge und Wolf-Rayet-Sterne verstecken sich wirklich in einem einzigen Bild?",
+      "status": "Idee",
+      "thumbnail": "ep33-thumbnail.png",
+      "videoDuration": "12:15",
+      "projectSlug": "04-projekte/sternenzoo",
+      "acts": {
+        "act1Hook": "Ein HOO/RGB-Bild von NGC 6888 (Crescent Nebula): Alle schauen auf den Nebel – dabei sitzen die extremsten Sterntypen als unscheinbare Punkte mitten darin und im Vordergrund.",
+        "act2Mission": "Neues Vollformat-Feld (NGC 6888 + Seifenblasennebel PN G75.5+1.7, ~42′ getrennt) gegen Gaia DR3/DR4 & SIMBAD auswerten.",
+        "act3Conflict": "Im extrem dichten Milchstrassen-Feld (b ≈ +2°) täuschen enge Nachbarsterne schnell – erst ein sauberer Blend-Check isoliert echte Funde.",
+        "act4Measurement": "Fokus auf 3–4 Highlights: WR 136 im Zentrum von NGC 6888, Seifenblase & isolierte Weisse Zwerge, die schnellsten Ausreisser/RUWE-Doppelsterne und kurzer Ausblick auf LMXB/HMXB-Systeme.",
+        "act5Resolution": "Rückzoom auf beide Nebel im Sternenmeer: Ein eigenes Foto als Schaufenster der extremsten Lebensphasen von Sternen."
+      },
+      "condition": "Neumond / Schmalband (Sommer/Herbst)",
+      "gear": "Vixen SD115SII (HOO + RGB)",
+      "season": "Konzept / noch nicht eingeplant"
     }
   ]
 }

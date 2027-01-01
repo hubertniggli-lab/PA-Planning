@@ -1,0 +1,164 @@
+---
+interface Props {
+  storageKey?: string;
+}
+
+const { storageKey = 'pa-pre-publish-v1' } = Astro.props;
+---
+
+<div class="checklist-toolbar" data-checklist-toolbar data-storage-key={storageKey}>
+  <div class="checklist-progress">
+    <span class="checklist-count" data-checklist-count>0 / 0 erledigt</span>
+    <div class="checklist-bar" aria-hidden="true">
+      <div class="checklist-bar-fill" data-checklist-fill></div>
+    </div>
+  </div>
+  <button type="button" class="checklist-reset" data-checklist-reset>
+    Alle zurücksetzen
+  </button>
+</div>
+
+<script>
+  const toolbar = document.querySelector<HTMLElement>('[data-checklist-toolbar]');
+  const article = document.querySelector<HTMLElement>('.note-article');
+  if (toolbar && article) {
+    const key = toolbar.dataset.storageKey || 'pa-checklist-v1';
+    const countEl = toolbar.querySelector<HTMLElement>('[data-checklist-count]');
+    const fillEl = toolbar.querySelector<HTMLElement>('[data-checklist-fill]');
+    const resetBtn = toolbar.querySelector<HTMLButtonElement>('[data-checklist-reset]');
+
+    const checkboxes = Array.from(
+      article.querySelectorAll<HTMLInputElement>('li input[type="checkbox"]'),
+    );
+
+    let saved: Record<string, boolean> = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(key) || '{}') || {};
+    } catch {
+      saved = {};
+    }
+
+    const updateUI = () => {
+      const done = checkboxes.filter((cb) => cb.checked).length;
+      const total = checkboxes.length;
+      if (countEl) countEl.textContent = `${done} / ${total} erledigt`;
+      if (fillEl) fillEl.style.width = total > 0 ? `${Math.round((done / total) * 100)}%` : '0%';
+      checkboxes.forEach((cb) => {
+        const li = cb.closest('li');
+        if (li) li.classList.toggle('checklist-done', cb.checked);
+      });
+    };
+
+    checkboxes.forEach((cb, idx) => {
+      cb.disabled = false;
+      cb.dataset.checklistIdx = String(idx);
+      if (saved[String(idx)]) cb.checked = true;
+      const li = cb.closest('li');
+      if (li) li.classList.add('checklist-item');
+
+      cb.addEventListener('change', () => {
+        saved[String(idx)] = cb.checked;
+        try {
+          localStorage.setItem(key, JSON.stringify(saved));
+        } catch {
+          // ignore storage errors
+        }
+        updateUI();
+      });
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      saved = {};
+      checkboxes.forEach((cb) => {
+        cb.checked = false;
+      });
+      try {
+        localStorage.removeItem(key);
+      } catch {
+        // ignore storage errors
+      }
+      updateUI();
+    });
+
+    updateUI();
+  }
+</script>
+
+<style is:global>
+  .checklist-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    margin: 1rem 0 1.75rem;
+    padding: 0.85rem 1.1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(232, 188, 114, 0.25);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .checklist-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 220px;
+    flex: 1;
+  }
+
+  .checklist-count {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: var(--accent-gold-soft, #f5d495);
+  }
+
+  .checklist-bar {
+    height: 6px;
+    width: 100%;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+  }
+
+  .checklist-bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #e8bc72, #f5d495);
+    transition: width 0.2s ease;
+  }
+
+  .checklist-reset {
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: transparent;
+    color: inherit;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    cursor: pointer;
+    opacity: 0.85;
+    transition: opacity 0.15s ease, border-color 0.15s ease;
+  }
+
+  .checklist-reset:hover {
+    opacity: 1;
+    border-color: rgba(232, 188, 114, 0.6);
+  }
+
+  .note-article li.checklist-item {
+    list-style: none;
+  }
+
+  .note-article li.checklist-item input[type='checkbox'] {
+    cursor: pointer;
+    accent-color: #e8bc72;
+    transform: scale(1.1);
+    margin-right: 0.45rem;
+  }
+
+  .note-article li.checklist-done {
+    opacity: 0.58;
+  }
+</style>
